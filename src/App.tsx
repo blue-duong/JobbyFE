@@ -14,6 +14,7 @@ import OrderHistory from "./Pages/Order";
 import PaymentSuccess from "./Pages/PaymentStatus/PaymentSuccess";
 import PaymentFail from "./Pages/PaymentStatus/PaymentFail";
 import ChatPage from "./Pages/Chat";
+import AboutUs from "./Pages/AboutUs";
 
 const App = () => {
   return (
@@ -33,6 +34,7 @@ const App = () => {
         <Route path="payment-success" element={<PaymentSuccess />} />
         <Route path="payment-fail" element={<PaymentFail />} />
         <Route path="chat" element={<ChatPage />} />
+        <Route path="ve-chung-toi" element={<AboutUs />} />
         <Route path="*" element={<Page404 />} />
       </Route>
     </Routes>
