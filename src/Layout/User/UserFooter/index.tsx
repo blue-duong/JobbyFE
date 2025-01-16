@@ -31,7 +31,10 @@ const UserFooter: React.FC = () => {
           <h3 className="text-xl font-bold mb-4">Hỗ trợ khách hàng</h3>
           <ul className="space-y-2">
             <li>
-              <a href="#" className="text-gray-400 hover:text-white">
+              <a
+                href="https://www.facebook.com/profile.php?id=61563060067339"
+                className="text-gray-400 hover:text-white"
+              >
                 Liên hệ với JOBBY
               </a>
             </li>

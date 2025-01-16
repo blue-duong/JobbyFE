@@ -65,40 +65,41 @@ const JobList: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         {/* Search Section */}
         <div className="bg-white p-6 rounded-lg shadow-md mb-6">
-          <h1 className="text-3xl font-bold mb-4 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-center">
             Tìm Kiếm Công Việc
           </h1>
-          <p className="text-center mb-4">
+          <p className="text-center mb-4 text-sm sm:text-base">
             Tìm công việc phù hợp với kỹ năng của bạn
           </p>
-          <div className="flex justify-center space-x-4">
+          <div className="flex flex-col sm:flex-row justify-center sm:space-x-4 space-y-4 sm:space-y-0">
             <input
               type="text"
               placeholder="Nhập Tiêu đề Công việc"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="border p-3 w-64 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 w-full sm:w-auto"
             />
             <input
               type="text"
               placeholder="Nhập Địa điểm"
               value={locationSearch}
               onChange={(e) => setLocationSearch(e.target.value)}
-              className="border p-3 w-64 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 w-full sm:w-auto"
             />
             <input
               type="text"
               placeholder="Danh mục Công việc"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="border p-3 w-64 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 w-full sm:w-auto"
             />
+            {/* Uncomment and add functionality if needed */}
             {/* <button
-              className="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600"
-              onClick={handleSearch} // Gọi hàm tìm kiếm
-            >
-              Tìm kiếm
-            </button> */}
+      className="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 w-full sm:w-auto"
+      onClick={handleSearch}
+    >
+      Tìm kiếm
+    </button> */}
           </div>
         </div>
 

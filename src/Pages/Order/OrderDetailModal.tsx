@@ -41,7 +41,7 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
         )) as unknown as PaymentResponse;
 
         if (response.paymentUrl) {
-          openCheckoutPopup(response.paymentUrl, "Thanh toán PayOS");
+          openCheckoutPopup(response.paymentUrl, "Thanh toán QR code");
         } else {
           setError("Failed to generate payment link. Please try again.");
         }

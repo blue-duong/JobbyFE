@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "../../../node_modules/swiper/swiper-bundle.min.css";
 import { Autoplay } from "swiper/modules";
 import { applyForJob } from "../../utils/jobUtils";
+import logo from "../../../../FindJobReact/src/assets/logo/logo.png";
 const Home: React.FC = () => {
   const nav = useNavigate();
   const [featuredJobs, setFeaturedJobs] = useState<JobList_Response[]>([]);
@@ -83,9 +84,10 @@ const Home: React.FC = () => {
   return (
     <div className="pt-20 bg-white min-h-screen flex flex-col items-center justify-center text-center">
       {/* Header Section */}
-      <h1 className="text-5xl font-extrabold text-gray-800 mt-10 font-big-shoulders">
+      {/* <h1 className="text-5xl font-extrabold text-gray-800 mt-10 font-big-shoulders">
         Jobby
-      </h1>
+      </h1> */}
+      <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
       <p className="text-3xl font-bold text-gray-800 mt-2 font-big-shoulders">
         Việc làm mê ly
       </p>

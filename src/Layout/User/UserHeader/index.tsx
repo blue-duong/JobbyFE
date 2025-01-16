@@ -1,7 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { memo, useState } from "react";
 import useUser from "../../../Hooks/useUser";
-
+import logo from "../../../assets/logo/logo.png";
+import smallLogo from "../../../assets/logo/logo.png";
 const UserHeader: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -22,8 +23,12 @@ const UserHeader: React.FC = () => {
       <div className="container mx-auto flex justify-between items-center p-4 px-6 lg:px-[10%]">
         {/* Logo Section */}
         <div className="flex items-center">
-          <Link to="/" className="text-2xl font-bold">
-            Jobby
+          <Link to="/">
+            <img
+              src={logo}
+              alt="logo"
+              className="max-w-20 mb-[-24px] mt-[-20px]"
+            />
           </Link>
         </div>
 
