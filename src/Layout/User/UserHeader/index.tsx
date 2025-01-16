@@ -2,7 +2,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { memo, useState } from "react";
 import useUser from "../../../Hooks/useUser";
 import logo from "../../../assets/logo/logo.png";
-import smallLogo from "../../../assets/logo/logo.png";
 const UserHeader: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
