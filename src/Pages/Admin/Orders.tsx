@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiEdit2, FiTrash2, FiSearch } from 'react-icons/fi';
+import { FiEdit2,  FiSearch } from 'react-icons/fi';
 
 interface Order {
     orderId: number;
