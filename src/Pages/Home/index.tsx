@@ -9,7 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "../../../node_modules/swiper/swiper-bundle.min.css";
 import { Autoplay } from "swiper/modules";
 import { applyForJob } from "../../utils/jobUtils";
-import logo from "../../../../FindJobReact/src/assets/logo/logo.png";
+import logo from "../../assets/logo/logo.png";
 const Home: React.FC = () => {
   const nav = useNavigate();
   const [featuredJobs, setFeaturedJobs] = useState<JobList_Response[]>([]);

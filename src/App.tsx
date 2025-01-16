@@ -15,10 +15,23 @@ import PaymentSuccess from "./Pages/PaymentStatus/PaymentSuccess";
 import PaymentFail from "./Pages/PaymentStatus/PaymentFail";
 import ChatPage from "./Pages/Chat";
 import AboutUs from "./Pages/AboutUs";
+import AdminLayout from "./Components/Admin/Layout";
+import Dashboard from "./Pages/Admin/Dashboard";
+import AdminUsers from "./Pages/Admin/Users";
+import AdminPage404 from "./Pages/Admin/Page404";
+import AdminJobs from "./Pages/Admin/Jobs";
+import AdminOrders from "./Pages/Admin/Orders";
 
 const App = () => {
   return (
     <Routes>
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="jobs" element={<AdminJobs />} />
+        <Route path="orders" element={<AdminOrders />} />
+        <Route path="*" element={<AdminPage404 />} />
+      </Route>
       <Route path="/" element={<UserLayout />}>
         <Route index element={<Home />} />
         <Route path="tim-cong-viec" element={<JobList />} />
