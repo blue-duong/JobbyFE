@@ -7,4 +7,5 @@ export default defineConfig({
     outDir: "build",
     chunkSizeWarningLimit: 1000,
   },
+  assetsInclude: ["**/*.jpg", "**/*.png"]
 });

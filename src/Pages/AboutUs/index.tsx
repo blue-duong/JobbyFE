@@ -1,4 +1,10 @@
 import React from "react";
+const AboutUs1 = new URL("../../assets/aboutUs/about-us1.JPG", import.meta.url)
+  .href;
+const AboutUs2 = new URL("../../assets/aboutUs/about-us2.JPG", import.meta.url)
+  .href;
+const AboutUs3 = new URL("../../assets/aboutUs/about-us3.JPG", import.meta.url)
+  .href;
 
 const AboutUs: React.FC = () => {
   return (
@@ -25,9 +31,9 @@ const AboutUs: React.FC = () => {
         {/* Image */}
         <div className="flex justify-center my-8">
           <img
-            src="https://via.placeholder.com/600x300"
+            src={AboutUs1}
             alt="Calendar"
-            className="rounded-md shadow-md"
+            className="rounded-md shadow-md max-h-[400px]"
           />
         </div>
 
@@ -39,36 +45,22 @@ const AboutUs: React.FC = () => {
       </div>
 
       {/* Features Section */}
-      <div className="py-8 px-8 lg:px-32 grid lg:grid-cols-4 gap-2">
+      <div className="flex justify-center my-8">
+        <img
+          src={AboutUs2}
+          alt="Calendar"
+          className="rounded-md shadow-md max-h-[400px]"
+        />
+      </div>
+      {/* <div className="py-8 px-8 lg:px-32 grid lg:grid-cols-4 gap-2">
         <div className="flex justify-center">
           <img
-            src="https://via.placeholder.com/300x200"
+            src={AboutUs2}
             alt="Feature 1"
             className="rounded-md shadow-md"
           />
         </div>
-        <div className="flex justify-center">
-          <img
-            src="https://via.placeholder.com/300x200"
-            alt="Feature 2"
-            className="rounded-md shadow-md"
-          />
-        </div>
-        <div className="flex justify-center">
-          <img
-            src="https://via.placeholder.com/300x200"
-            alt="Feature 3"
-            className="rounded-md shadow-md"
-          />
-        </div>
-        <div className="flex justify-center">
-          <img
-            src="https://via.placeholder.com/300x200"
-            alt="Feature 4"
-            className="rounded-md shadow-md"
-          />
-        </div>
-      </div>
+      </div> */}
 
       <div className="px-8 lg:px-32">
         <p className="text-center text-gray-700 leading-relaxed">
@@ -93,9 +85,9 @@ const AboutUs: React.FC = () => {
       {/* Footer Image */}
       <div className="flex justify-center my-8">
         <img
-          src="https://via.placeholder.com/600x300"
+          src={AboutUs3}
           alt="Calendar Footer"
-          className="rounded-md shadow-md"
+          className="w-[650px] h-auto rounded-md shadow-md"
         />
       </div>
 
