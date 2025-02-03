@@ -5,13 +5,13 @@ const AboutUs2 = new URL("../../assets/aboutUs/about-us2.JPG", import.meta.url)
   .href;
 const AboutUs3 = new URL("../../assets/aboutUs/about-us3.JPG", import.meta.url)
   .href;
-
+import logo from "../../assets/logo/logo.png";
 const AboutUs: React.FC = () => {
   return (
     <div className="bg-gray-100 py-20">
       {/* Title */}
-      <div className="text-center py-8">
-        <h2 className="text-6xl font-bold mb-2">Jobby</h2>
+      <div className="text-center py-8 flex flex-col items-center justify-center">
+        <img src={logo} alt="logo" className=" max-w-40 mb-[-60px]" />
         <p className="text-lg italic font-semibold ">
           Sự lựa chọn hàng đầu cho giải pháp việc làm tạm thời!
         </p>

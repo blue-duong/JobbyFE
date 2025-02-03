@@ -157,7 +157,7 @@ const PostJob: React.FC = () => {
               htmlFor="title"
               className="block text-gray-700 font-medium mb-2"
             >
-              Tên công việc*
+              Tên công việc<span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -194,7 +194,7 @@ const PostJob: React.FC = () => {
               htmlFor="salary"
               className="block text-gray-700 font-medium mb-2"
             >
-              Mức lương*
+              Mức lương<span className="text-red-500">*</span>
             </label>
             <div className="relative">
               <input
@@ -218,7 +218,7 @@ const PostJob: React.FC = () => {
               htmlFor="dateFrom"
               className="block text-gray-700 font-medium mb-2"
             >
-              Ngày bắt đầu*
+              Ngày bắt đầu<span className="text-red-500">*</span>
             </label>
             <input
               type="date"
@@ -236,7 +236,7 @@ const PostJob: React.FC = () => {
               htmlFor="dateTo"
               className="block text-gray-700 font-medium mb-2"
             >
-              Ngày kết thúc*
+              Ngày kết thúc<span className="text-red-500">*</span>
             </label>
             <input
               type="date"
@@ -253,12 +253,13 @@ const PostJob: React.FC = () => {
               htmlFor="location"
               className="block text-gray-700 font-medium mb-2"
             >
-              Địa điểm*
+              Địa điểm<span className="text-red-500">*</span>
             </label>
             <select
               name="location"
               className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-50"
               onChange={handleChange}
+              defaultValue={Object.keys(JobLocation)[0]}
             >
               {Object.entries(JobLocation).map(([key, value]) => (
                 <option key={key} value={key}>
@@ -267,12 +268,12 @@ const PostJob: React.FC = () => {
               ))}
             </select>
           </div>
-          <div className="mb-4">
+          {/* <div className="mb-4">
             <label
               htmlFor="jobType"
               className="block text-gray-700 font-medium mb-2"
             >
-              Loại công việc*
+              Loại công việc<span className="text-red-500">*</span>
             </label>
             <select
               id="jobType"
@@ -286,14 +287,14 @@ const PostJob: React.FC = () => {
               <option value="Contract">Hợp đồng</option>
               <option value="Internship">Thực tập</option>
             </select>
-          </div>
+          </div> */}
 
           <div className="mb-4">
             <label
               htmlFor="jobCategoryId"
               className="block text-gray-700 font-medium mb-2"
             >
-              ID danh mục công việc*
+              Danh mục công việc<span className="text-red-500">*</span>
             </label>
             <select
               className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"

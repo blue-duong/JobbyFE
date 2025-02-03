@@ -151,28 +151,36 @@ const JobList: React.FC = () => {
                 })}{" "}
                 VND
               </p>
-              <p className="text-gray-500 mb-2">Location: {job.Location}</p>
-              <div className="flex flex-row items-center justify-center mb-4">
-                <p className="text-gray-500">
-                  {dayjs(job.DateFrom).format("DD/MM/YYYY")}
-                </p>
-                <span className="text-gray-500 mx-2">-</span>
-                <p className="text-gray-500">
-                  {dayjs(job.DateTo).format("DD/MM/YYYY")}
-                </p>
+              <p className="text-gray-500 mb-2">Địa điểm: {job.Location}</p>
+              <div className="flex flex-row mb-4">
+                {dayjs(job.DateFrom).isSame(job.DateTo, "day") ? (
+                  <p className="text-gray-500">
+                    Thời gian: {dayjs(job.DateFrom).format("DD/MM/YYYY")}
+                  </p>
+                ) : (
+                  <>
+                    <p className="text-gray-500">
+                      Thời gian: {dayjs(job.DateFrom).format("DD/MM/YYYY")}
+                    </p>
+                    <span className="text-gray-500 mx-2">-</span>
+                    <p className="text-gray-500">
+                      {dayjs(job.DateTo).format("DD/MM/YYYY")}
+                    </p>
+                  </>
+                )}
               </div>
               <div className="flex justify-between">
                 <button
                   className="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300"
                   onClick={() => handleViewDetails(job.JobId)}
                 >
-                  View details
+                  Xem chi tiết
                 </button>
                 <button
                   className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
                   onClick={() => handleApply(job.JobId)}
                 >
-                  Apply now
+                  Ứng tuyển ngay
                 </button>
               </div>
             </div>

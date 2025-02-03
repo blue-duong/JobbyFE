@@ -46,9 +46,16 @@ const JobDetail = () => {
     };
 
     const fetchUser = () => {
-      // Lấy thông tin người dùng từ localStorage
-      const currentUser = JSON.parse(localStorage.getItem("User") || "{}");
-      setUser(currentUser);
+      const storedUser = localStorage.getItem("User");
+      if (storedUser) {
+        try {
+          setUser(JSON.parse(storedUser));
+        } catch {
+          setUser(null); // Dữ liệu không hợp lệ
+        }
+      } else {
+        setUser(null);
+      }
     };
 
     fetchJobDetail();
@@ -64,20 +71,6 @@ const JobDetail = () => {
     }
   };
 
-  const handleEditJob = () => {
-    // Kiểm tra UserType là Employer và EmployerId khớp với UserId
-    if (
-      job &&
-      user &&
-      user.UserType === "Employer" &&
-      job.EmployerId === user.Id
-    ) {
-      navigate(`/edit-job/${job.JobId}`);
-    } else {
-      alert("Bạn không có quyền chỉnh sửa công việc này.");
-    }
-  };
-  console.log(user.Id);
   if (loading) {
     return (
       <div className="flex justify-center items-center h-screen">
@@ -105,74 +98,69 @@ const JobDetail = () => {
   }
 
   return (
-    <div className="container mx-auto p-4 pt-6 md:p-6 lg:p-12 xl:p-24">
-      <div className="flex flex-wrap -mx-4">
-        <div className="w-full xl:w-8/12 p-4">
-          <div className="bg-white rounded-lg shadow-lg p-4">
-            <h1 className="text-3xl font-bold mb-4 text-blue-600">
-              {job.Title}
-            </h1>
-            <p className="text-lg font-semibold mb-2">
-              <strong>Employer:</strong> {job.EmployerName}
-            </p>
-            <p className="text-lg font-semibold mb-2">
-              <strong>Company:</strong> {job.CompanyName}
-            </p>
-            <p className="text-lg font-semibold mb-2">
-              <strong>Job Category:</strong> {job.JobCategoryName}
-            </p>
-            <p className="text-lg font-semibold mb-2">
-              <strong>Job Type:</strong> {job.JobType}
-            </p>
-            <p className="text-lg font-semibold mb-2">
-              <strong>Location:</strong> {job.Location}
-            </p>
-            <p className="text-lg font-semibold mb-2">
-              <strong>Salary:</strong>{" "}
-              {(job.Salary ?? 0).toLocaleString("en-US", {
-                minimumFractionDigits: 0,
-                useGrouping: true,
-              })}{" "}
-              VND
-            </p>
-            <p className="text-lg font-semibold mb-2">
-              <strong>From:</strong>{" "}
-              {new Date(job.DateFrom).toLocaleDateString()}
-            </p>
-            <p className="text-lg font-semibold mb-2">
-              <strong>To:</strong> {new Date(job.DateTo).toLocaleDateString()}
-            </p>
-            <div className="mt-6">
-              <h2 className="text-2xl font-semibold mb-4">Description</h2>
-              <p className="text-lg mb-6">{job.Description}</p>
-            </div>
-            <div className="mt-6">
-              <h2 className="text-2xl font-semibold mb-4">
-                Employer Description
-              </h2>
-              <p className="text-lg mb-6">{job.EmployerDescription}</p>
-            </div>
+    <div className="container mx-auto pt-20 p-4 min-h-screen">
+      <div className="rounded-lg">
+        {/* Header Section */}
+        <div className="p-6 bg-white shadow-lg rounded-lg border-[2px] border-grey-300">
+          <h1 className="text-3xl font-bold mb-2">{job.Title}</h1>
+          <div className="flex flex-col gap-4 text-green-500">
+            <p>{job.Salary.toLocaleString()} VND</p>
+            <p>{job.Location}</p>
+            <p>Kinh nghiệm: 3 tháng</p>
+            <p>Hạn cuối: {new Date(job.DateTo).toLocaleDateString()}</p>
           </div>
         </div>
-        <div className="w-full xl:w-4/12 p-4">
-          <div className="bg-white rounded-lg shadow-lg p-4">
-            {user && user.UserType === "Employer" && (
-              //&& job.EmployerId === user.Id
-              <button
-                className="bg-green-500 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-600 transition duration-300 mt-4"
-                onClick={handleEditJob}
-              >
-                Chỉnh sửa Công việc
-              </button>
-            )}
-            {user && user.UserType === "Employee" && (
-              <button
-                className="bg-green-500 text-white px-6 py-3 rounded-lg shadow-md hover:bg-green-600 transition duration-300"
-                onClick={() => handleApply(job.JobId)}
-              >
-                Ứng Tuyển Ngay
-              </button>
-            )}
+
+        <div className="flex flex-col xl:flex-row p-6">
+          {/* Left Section */}
+          <div className="flex-1 p-4">
+            <div>
+              <h2 className="text-xl font-bold">Mô tả công việc</h2>
+              <p>{job.Description}</p>
+            </div>
+            <div className="mt-6">
+              <h2 className="text-xl font-bold">Yêu cầu ứng viên</h2>
+              <p>Đủ tuổi 18-35, nhanh nhẹn, có kinh nghiệm telesales...</p>
+            </div>
+            <div className="mt-6">
+              <h2 className="text-xl font-bold">Quyền lợi</h2>
+              <p>Lương, BHYT, thưởng KPIs...</p>
+            </div>
+          </div>
+
+          {/* Right Section */}
+          <div className="shadow-lg w-full xl:w-1/3 rounded-lg border-x">
+            <div className="bg-green-300 rounded-t-lg border-b border-green-300 flex items-center p-4">
+              <img
+                src="https://cdn11.dienmaycholon.vn/filewebdmclnew/public/userupload/files/Image%20FP_2024/avatar-dep-cho-nam-4.jpg"
+                alt="Employer Avatar"
+                className="w-16 h-16 rounded-full object-cover mr-4"
+              />
+              <h2 className="text-lg font-bold">{job.EmployerName}</h2>
+            </div>
+
+            <div className="bg-white p-4 rounded-b-lg">
+              <p>{job.CompanyName}</p>
+              <p>
+                <span className="font-bold">Email:</span> company@gmail.com
+              </p>
+              <p>
+                <span className="font-bold">Phone:</span> 0123456789
+              </p>
+              <p>
+                <span className="font-bold">Địa Chỉ:</span> Tháp Đôi, Tp Quy
+                Nhơn, Bình Định
+              </p>
+
+              <div className="mt-6">
+                <button
+                  className="bg-green-500 w-full text-white px-6 py-3 rounded-lg shadow-md hover:bg-green-600"
+                  onClick={() => handleApply(job.JobId)}
+                >
+                  Ứng tuyển ngay
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
