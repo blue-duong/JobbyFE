@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_GET_JOB_DETAIL } from "../../Service/JobAPI";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { applyForJob } from "../../utils/jobUtils";
 
 interface JobDetail_Response {
@@ -24,8 +24,7 @@ const JobDetail = () => {
   const [job, setJob] = useState<JobDetail_Response | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [user, setUser] = useState<any>(null);
-  const navigate = useNavigate();
+  const [, setUser] = useState<any>(null);
 
   useEffect(() => {
     const fetchJobDetail = async () => {
