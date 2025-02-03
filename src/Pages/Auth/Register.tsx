@@ -59,7 +59,7 @@ const Register: React.FC = () => {
                 htmlFor="LastName"
                 className="block text-gray-700 font-medium mb-2"
               >
-                Họ*
+                Họ<span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -75,7 +75,7 @@ const Register: React.FC = () => {
                 htmlFor="FirstName"
                 className="block text-gray-700 font-medium mb-2"
               >
-                Tên*
+                Tên<span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -92,7 +92,7 @@ const Register: React.FC = () => {
               htmlFor="Username"
               className="block text-gray-700 font-medium mb-2"
             >
-              Tên đăng nhập*
+              Tên đăng nhập<span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -108,7 +108,7 @@ const Register: React.FC = () => {
               htmlFor="Email"
               className="block text-gray-700 font-medium mb-2"
             >
-              Địa chỉ Email*
+              Địa chỉ Email<span className="text-red-500">*</span>
             </label>
             <input
               type="email"
@@ -127,7 +127,7 @@ const Register: React.FC = () => {
               htmlFor="Password"
               className="block text-gray-700 font-medium mb-2"
             >
-              Mật khẩu*
+              Mật khẩu<span className="text-red-500">*</span>
             </label>
             <input
               type="password"
@@ -145,7 +145,7 @@ const Register: React.FC = () => {
               htmlFor="mobile"
               className="block text-gray-700 font-medium mb-2"
             >
-              Số điện thoại*
+              Số điện thoại<span className="text-red-500">*</span>
             </label>
             <input
               type="tel"
@@ -238,7 +238,7 @@ const Register: React.FC = () => {
               Gửi cho tôi những thông tin cập nhật và khuyến mãi quan trọng qua
               SMS và mail
             </label>
-          </div> */}
+          </div>  */}
 
           <button
             className="w-full py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition duration-300"
@@ -262,11 +262,11 @@ const Register: React.FC = () => {
 
         <div className="text-center my-4">hoặc đăng nhập với</div>
 
-        <div className="flex justify-center space-x-4">
+        {/* <div className="flex justify-center space-x-4">
           <button className="border p-3 rounded-lg hover:bg-gray-100">
             <img src={GoogleIcon} alt="Google Icon" className="h-5 w-5" />
           </button>
-        </div>
+        </div> */}
       </div>
     </div>
   );
