@@ -17,6 +17,10 @@ interface JobDetail_Response {
   DateFrom: string;
   DateTo: string;
   EmployerDescription: string;
+  WorkingHours?: string;
+  Requirements?: string;
+  Benefits?: string;
+  SalaryUnit: string;
 }
 
 const JobDetail = () => {
@@ -105,8 +109,7 @@ const JobDetail = () => {
           <div className="flex flex-col gap-4 text-green-500">
             <p>{job.Salary.toLocaleString()} VND</p>
             <p>{job.Location}</p>
-            <p>Kinh nghiệm: 3 tháng</p>
-            <p>Hạn cuối: {new Date(job.DateTo).toLocaleDateString()}</p>
+            <p>Hạn cuối: {new Date(job.DateFrom).toLocaleDateString()}</p>
           </div>
         </div>
 
@@ -118,12 +121,14 @@ const JobDetail = () => {
               <p>{job.Description}</p>
             </div>
             <div className="mt-6">
-              <h2 className="text-xl font-bold">Yêu cầu ứng viên</h2>
-              <p>Đủ tuổi 18-35, nhanh nhẹn, có kinh nghiệm telesales...</p>
+              <h2 className="text-xl font-bold whitespace-pre-line">
+                Yêu cầu ứng viên
+              </h2>
+              <p>{job.Requirements}</p>
             </div>
             <div className="mt-6">
               <h2 className="text-xl font-bold">Quyền lợi</h2>
-              <p>Lương, BHYT, thưởng KPIs...</p>
+              <p>{job.Benefits}</p>
             </div>
           </div>
 

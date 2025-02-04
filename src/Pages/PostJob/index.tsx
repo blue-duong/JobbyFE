@@ -3,7 +3,7 @@ import { API_GET_JOB_CATEGORIES, API_POST_JOB } from "../../Service/JobAPI"; // 
 import { Link, useNavigate } from "react-router-dom";
 import { JobCategory_Response } from "../../Types/job";
 import useUser from "../../Hooks/useUser";
-import { JobLocation } from "../../Types/constant";
+import { JobLocation, SalaryUnit } from "../../Types/constant";
 
 interface PostJobForm {
   title: string;
@@ -13,6 +13,10 @@ interface PostJobForm {
   dateTo: string;
   jobType: string;
   jobCategoryId: number;
+  workingHours?: string;
+  requirements?: string;
+  benefits?: string;
+  salaryUnit: SalaryUnit;
   employerId: number;
   location: string;
 }
@@ -28,7 +32,12 @@ const PostJob: React.FC = () => {
     jobCategoryId: 0,
     employerId: 0,
     location: "",
+    workingHours: "",
+    requirements: "",
+    benefits: "",
+    salaryUnit: SalaryUnit.PerHour,
   });
+
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -80,17 +89,22 @@ const PostJob: React.FC = () => {
     >
   ) => {
     const { name, value } = e.target;
+
     setFormData((prev) => ({
       ...prev,
       [name]:
         name === "salary" || name === "jobCategoryId"
           ? parseFloat(value)
-          : value in JobLocation
-          ? value
+          : name === "salaryUnit"
+          ? (Object.keys(SalaryUnit) as (keyof typeof SalaryUnit)[]).find(
+              (key) => SalaryUnit[key] === value
+            ) || value
+          : Object.values(JobLocation).includes(value as JobLocation)
+          ? (value as JobLocation)
           : value,
     }));
   };
-
+  console.log("Data gửi đi:", formData);
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -188,6 +202,41 @@ const PostJob: React.FC = () => {
               rows={5}
             />
           </div>
+          <div className="mb-4">
+            <label
+              htmlFor="requirements"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Yêu cầu công việc
+            </label>
+            <textarea
+              id="requirements"
+              name="requirements"
+              value={formData.requirements}
+              onChange={handleChange}
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              placeholder="Nhập yêu cầu công việc"
+              rows={5}
+            />
+          </div>
+
+          <div className="mb-4">
+            <label
+              htmlFor="benefits"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Quyền lợi
+            </label>
+            <textarea
+              id="benefits"
+              name="benefits"
+              value={formData.benefits}
+              onChange={handleChange}
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              placeholder="Nhập quyền lợi"
+              rows={5}
+            />
+          </div>
 
           <div className="mb-4">
             <label
@@ -211,6 +260,49 @@ const PostJob: React.FC = () => {
                 VND
               </span>
             </div>
+          </div>
+          <div className="mb-4">
+            <label
+              htmlFor="salaryUnit"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Đơn vị lương
+            </label>
+            <select
+              id="salaryUnit"
+              name="salaryUnit"
+              value={formData.salaryUnit}
+              onChange={handleChange}
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+            >
+              {/* {Object.values(SalaryUnit).map((unit) => (
+                <option key={unit} value={unit}>
+                  {unit}
+                </option>
+              ))} */}
+              {Object.entries(SalaryUnit).map(([unit, value]) => (
+                <option key={unit} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="mb-4">
+            <label
+              htmlFor="workingHours"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Giờ làm việc
+            </label>
+            <input
+              type="text"
+              id="workingHours"
+              name="workingHours"
+              value={formData.workingHours}
+              onChange={handleChange}
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              placeholder="Ví dụ: 8:00 - 17:00"
+            />
           </div>
 
           <div className="mb-4">

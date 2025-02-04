@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_GET_JOBS } from "../../Service/JobAPI";
 import { JobList_Response } from "../../Types/job";
-import { JobType } from "../../Types/constant";
 import dayjs from "dayjs";
 import { applyForJob } from "../../utils/jobUtils";
 const JobList: React.FC = () => {
@@ -132,7 +131,7 @@ const JobList: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <div className="mb-2">
+              {/* <div className="mb-2">
                 <span
                   className={`inline-block px-3 py-1 rounded-full text-xs ${
                     job.JobType === JobType.FullTime
@@ -142,7 +141,7 @@ const JobList: React.FC = () => {
                 >
                   {job.JobType}
                 </span>
-              </div>
+              </div> */}
               <p className="text-gray-500 mb-2">
                 Lương:{" "}
                 {(job.Salary ?? 0).toLocaleString("en-US", {

@@ -22,7 +22,13 @@ export enum JobType {
   Contract = "Contract",
   Internship = "Internship",
 }
-
+export enum SalaryUnit {
+  PerHour = "Theo giờ",
+  PerDay = "Theo ngày",
+  PerMonth = "Theo tháng",
+  PerYear = "Theo năm",
+  PerProject = "Theo dự án",
+}
 
 export enum JobLocation  {
   HaNoi = "Thành phố Hà Nội",
