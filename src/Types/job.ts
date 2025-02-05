@@ -30,6 +30,26 @@ export interface JobApplyDetail {
   Cover: string; // Đường dẫn đến ảnh bìa
 }
 
+export interface JobAppliedDetail {
+  JobCategoryName: string;
+  JobType: JobType;
+  Amount: number;
+  DateFrom?: string;
+  DateTo?: string;
+  Location?: string;
+
+}
+
+
+export interface JobAppliedList_Response {
+  JobApplyId: number;
+  ApplyDate: string; // Có thể đổi sang Date nếu cần
+  Description?: string;
+  JobSalary?: number;
+  JobTitle: string;
+  JobId:number;
+  JobDetail: JobAppliedDetail;
+}
 export interface PostJob_Request {
   Title: string;
   Description?: string;

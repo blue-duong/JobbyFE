@@ -181,8 +181,10 @@ export const API_POST_APPLY_JOB = <T>(
     });
 };
 
-export const API_GET_MY_APPLIED_JOBS = <T>(): Promise<T> => {
-  return AxiosApi.get<T>(`/api/JobApply/my-applied-job`)
+export const API_GET_MY_APPLIED_JOBS = <T>(params?: { success?: string }): Promise<T> => {
+  const queryString = params?.success !== undefined ? `?success=${params.success}` : "";
+
+  return AxiosApi.get<T>(`/api/JobApply/my-applied-job${queryString}`)
     .then((response) => {
       if (response.data) {
         return response.data;
@@ -196,6 +198,8 @@ export const API_GET_MY_APPLIED_JOBS = <T>(): Promise<T> => {
       throw error;
     });
 };
+
+
 export const API_DELETE_APPLIED_JOB = <T>(jobApplyId: number): Promise<T> => {
   return AxiosApi.delete<T>(`/api/JobApply/unapply-job/${jobApplyId}`)
     .then((response) => {

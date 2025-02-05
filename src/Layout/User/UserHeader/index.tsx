@@ -18,21 +18,22 @@ const UserHeader: React.FC = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="bg-white border-b border-gray-200 fixed top-0 left-0 right-0 z-50">
-      <div className="container mx-auto flex justify-between items-center p-4 px-6 lg:px-[10%]">
+    <header className="bg-white border-b border-gray-200 fixed top-0 left-0 right-0 z-50 pr-6 pl-6">
+      <div className="container m-auto flex justify-between items-center lg:px-[10%]">
         {/* Logo Section */}
-        <div className="flex items-center">
+        <div className="flex items-center justify-center">
           <Link to="/">
             <img
               src={logo}
               alt="logo"
-              className="max-w-20 mb-[-24px] mt-[-20px]"
+              className="max-w-20"
             />
           </Link>
         </div>
 
+
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex space-x-6 text-gray-600">
+        <nav className="hidden lg:flex md:space-x-2 lg:space-x-4 text-gray-600">
           <Link
             to="/"
             className={

@@ -10,6 +10,7 @@ import "../../../node_modules/swiper/swiper-bundle.min.css";
 import { Autoplay } from "swiper/modules";
 import { applyForJob } from "../../utils/jobUtils";
 import logo from "../../assets/logo/logo.png";
+import Carousel from "../../Components/Carousel/carousel";
 const Home: React.FC = () => {
   const nav = useNavigate();
   const [featuredJobs, setFeaturedJobs] = useState<JobList_Response[]>([]);
@@ -87,6 +88,9 @@ const Home: React.FC = () => {
       {/* <h1 className="text-5xl font-extrabold text-gray-800 mt-10 font-big-shoulders">
         Jobby
       </h1> */}
+                 <div className="w-full mb-6 h-40 sm:h-60">
+            <Carousel />
+          </div>
       <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
       <p className="text-3xl font-bold text-gray-800 mt-2 font-big-shoulders">
         Việc làm mê ly
@@ -111,15 +115,19 @@ const Home: React.FC = () => {
           Tìm
         </button>
       </form>
+    <div>
 
+
+    </div>
       {/* Job People Illustration */}
-      <div className="mt-10 px-6">
+      {/* <div className="mt-10 px-6">
+       
         <img
           src={jobImage}
           alt="Jobs People"
           className="w-full max-w-[60rem] mx-auto h-auto"
         />
-      </div>
+      </div> */}
       {/* Featured Jobs Section */}
       <div className="mt-20 px-10">
         <div className="flex justify-between items-center mb-8">
@@ -185,7 +193,7 @@ const Home: React.FC = () => {
           ))}
         </div>
       </div>
-      <section className="py-10">
+      <section className="py-10 w-full">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl font-bold text-center mb-6">
             Các danh mục công việc
