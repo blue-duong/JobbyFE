@@ -37,7 +37,7 @@ export default function Carousel() {
       <div className="swiper-button-next text-white"></div>
 
       <div className="absolute top-0 left-8 w-full h-full flex flex-col justify-left text-left text-white p-4 z-10">
-        <img src="src/assets/logo/logo.png" alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
+        <img src="../../assets/logo/logo.png" alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
         <p className="text-3xl font-bold text-white mt-2 font-big-shoulders">
           Việc làm mê ly
         </p>
