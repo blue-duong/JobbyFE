@@ -1,5 +1,4 @@
 import React from "react";
-import GoogleIcon from "../../assets/google-icon.png";
 import { API_LOGIN } from "../../Service/AuthAPI";
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";

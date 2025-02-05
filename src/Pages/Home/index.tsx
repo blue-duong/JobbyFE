@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import jobImage from "../../assets/bannerHomePage.png";
 import { API_GET_JOB_CATEGORIES, API_GET_JOBS } from "../../Service/JobAPI";
 import { JobType } from "../../Types/constant";
 import dayjs from "dayjs";

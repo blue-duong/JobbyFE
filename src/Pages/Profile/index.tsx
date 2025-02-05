@@ -13,7 +13,6 @@ import { JobAppliedList_Response } from "../../Types/job";
 import dayjs from "dayjs";
 import { JobType } from "../../Types/constant";
 import { useError } from "../../Context/ErrorProvider";
-import Carousel from "../../Components/Carousel/carousel";
 const Profile: React.FC = () => {
   const { setError } = useError();
   const { id } = useParams<{ id?: string }>();
