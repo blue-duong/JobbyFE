@@ -13,7 +13,7 @@ const images = [
 
 export default function Carousel() {
   return (
-    <div className="w-full mx-auto overflow-hidden object-cover rounded-2xl shadow-lg relative justify-center items-center">
+    <div className="w-full mx-auto overflow-clip object-cover rounded-2xl shadow-lg relative justify-center items-center">
       <Swiper
         modules={[Navigation, Autoplay]}
         navigation={{
@@ -22,7 +22,7 @@ export default function Carousel() {
           }}
         autoplay={{ delay: 3000, disableOnInteraction: false }}
         loop
-        className="w-auto h-80"
+        className="w-auto h-60 sm:h-60 md:h-80 lg:h-96 xl:h-96"
       >
         {images.map((image, index) => (
           <SwiperSlide key={index}>

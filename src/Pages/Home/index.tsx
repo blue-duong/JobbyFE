@@ -88,7 +88,7 @@ const Home: React.FC = () => {
       {/* <h1 className="text-5xl font-extrabold text-gray-800 mt-10 font-big-shoulders">
         Jobby
       </h1> */}
-                 <div className="w-full mb-6 h-40 sm:h-60">
+                 <div className="w-full">
             <Carousel />
           </div>
       <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
