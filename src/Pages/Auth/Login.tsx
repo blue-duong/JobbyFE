@@ -142,14 +142,14 @@ const Login: React.FC = () => {
           </button>
         </form>
 
-        <div className="text-center my-4 text-gray-500">
+        {/* <div className="text-center my-4 text-gray-500">
           hoặc đăng ký tại đây
         </div>
 
         <button className="w-full py-3 flex items-center justify-center border rounded-lg text-gray-700 hover:bg-gray-100">
           <img src={GoogleIcon} alt="Google Icon" className="h-5 w-5 mr-2" />
           Đăng nhập bằng Google
-        </button>
+        </button> */}
 
         <div className="text-center mt-6">
           Bạn chưa có tài khoản?{" "}
