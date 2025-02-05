@@ -3,13 +3,21 @@ import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
-
+const carousel1 = new URL("../../assets/carousel/IMG_20250205_162819.jpg", import.meta.url)
+  .href;
+const carousel2 = new URL("../../assets/carousel/IMG_20250205_162856.jpg", import.meta.url)
+  .href;
+const carousel3 = new URL("../../assets/carousel/IMG_20250205_162953.jpg", import.meta.url)
+  .href;
+  const carousel4 = new URL("../../assets/carousel/IMG_20250205_163042.jpg", import.meta.url)
+  .href;
+  const carousel5 = new URL("../../assets/carousel/IMG_7626.jpg", import.meta.url)
+  .href;
+import logo from "../../assets/logo/logo.png";
 const images = [
-  "../../assets/carousel/IMG_20250205_162819.jpg",
-  "../../assets/carousel/IMG_20250205_162856.jpg",
-  "../../assets/carousel/IMG_20250205_162953.jpg",
-  "../../assets/carousel/IMG_20250205_163042.jpg",
-  "../../assets/carousel/IMG_20250205_163042.jpg"
+  carousel1,
+  carousel2,
+  carousel3, carousel4, carousel5
 ];
 
 export default function Carousel() {
@@ -37,7 +45,7 @@ export default function Carousel() {
       <div className="swiper-button-next text-white"></div>
 
       <div className="absolute top-0 left-8 w-full h-full flex flex-col justify-left text-left text-white p-4 z-10">
-        <img src="../../assets/logo/logo.png" alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
+        <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
         <p className="text-3xl font-bold text-white mt-2 font-big-shoulders">
           Việc làm mê ly
         </p>
