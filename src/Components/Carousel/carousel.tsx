@@ -11,7 +11,7 @@ const carousel3 = new URL("../../assets/carousel/IMG_20250205_162953.jpg", impor
   .href;
   const carousel4 = new URL("../../assets/carousel/IMG_20250205_163042.jpg", import.meta.url)
   .href;
-  const carousel5 = new URL("../../assets/carousel/IMG_7626.jpg", import.meta.url)
+  const carousel5 = new URL("../../assets/carousel/IMG_7626.JPG", import.meta.url)
   .href;
 import logo from "../../assets/logo/logo.png";
 const images = [
