@@ -1,7 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { memo, useState } from "react";
+import { memo, useState, useEffect, useRef  } from "react";
 import useUser from "../../../Hooks/useUser";
 import logo from "../../../assets/logo/logo.png";
+import NotificationBell from "../../../Components/Notification/NotificationBell";
 const UserHeader: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -9,14 +10,48 @@ const UserHeader: React.FC = () => {
   const { user, logout } = useUser();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
-
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const mobileNavRef = useRef<HTMLDivElement | null>(null);
   const handleLogout = () => {
     logout();
     navigate("/login");
   };
+    const loggedInUserId = JSON.parse(
+      localStorage.getItem("User") || "{}"
+    ).UserId;
+ 
+    useEffect(() => {
+      const handleClickOutside = (event: MouseEvent) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+          setIsDropdownOpen(false);
+        }
+      };
+  
+      if (isDropdownOpen) {
+        document.addEventListener("mousedown", handleClickOutside);
+      }
+  
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
+    }, [isDropdownOpen]);
+    useEffect(() => {
+      const handleClickOutside = (event: MouseEvent) => {
+        if (mobileNavRef.current && !mobileNavRef.current.contains(event.target as Node)) {
+          setIsMobileNavOpen(false);
+        }
+      };
+  
+      if (isMobileNavOpen) {
+        document.addEventListener("mousedown", handleClickOutside);
+      }
+  
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
+    }, [isMobileNavOpen]);
 
   const isActive = (path: string) => location.pathname === path;
-
   return (
     <header className="bg-white border-b border-gray-200 fixed top-0 left-0 right-0 z-50 pr-6 pl-6">
       <div className="container m-auto flex justify-between items-center lg:px-[10%]">
@@ -126,7 +161,7 @@ const UserHeader: React.FC = () => {
 
               {/* Dropdown menu for profile and logout */}
               {isDropdownOpen && (
-                <div className="absolute right-16 top-16 w-48 bg-white rounded-md shadow-lg z-50">
+                <div className="absolute right-16 top-16 w-48 bg-white rounded-md shadow-lg z-50"  ref={dropdownRef}>
                   <Link
                     to="/profile"
                     className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
@@ -165,6 +200,9 @@ const UserHeader: React.FC = () => {
                   </button>
                 </div>
               )}
+              <div className="flex">
+                <NotificationBell userId={loggedInUserId} />
+              </div>
             </>
           ) : location.pathname === "/" ? (
             <Link
@@ -181,12 +219,15 @@ const UserHeader: React.FC = () => {
               Đăng nhập
             </Link>
           )}
+
         </div>
+
       </div>
+
 
       {/* Mobile Navigation Links */}
       {isMobileNavOpen && (
-        <div className="lg:hidden">
+        <div className="lg:hidden" ref={mobileNavRef}>
           <nav className="flex flex-col space-y-2 p-4 text-gray-600 bg-white border-t">
             <Link
               to="/"
@@ -199,6 +240,7 @@ const UserHeader: React.FC = () => {
             >
               Trang chủ
             </Link>
+
             <Link
               to="/tim-cong-viec"
               className={
@@ -246,6 +288,8 @@ const UserHeader: React.FC = () => {
           </nav>
         </div>
       )}
+
+
     </header>
   );
 };

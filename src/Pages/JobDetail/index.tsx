@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { API_GET_JOB_DETAIL } from "../../Service/JobAPI";
 import { useParams } from "react-router-dom";
 import { applyForJob } from "../../utils/jobUtils";
+import Carousel from "../../Components/Carousel/carousel";
 
 interface JobDetail_Response {
   EmployerId: number;
@@ -102,6 +103,9 @@ const JobDetail = () => {
 
   return (
     <div className="container mx-auto pt-20 p-4 min-h-screen">
+      <div className="w-full mb-6">
+                  <Carousel />
+                </div>
       <div className="rounded-lg">
         {/* Header Section */}
         <div className="p-6 bg-white shadow-lg rounded-lg border-[2px] border-grey-300">
