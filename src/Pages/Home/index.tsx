@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { API_GET_JOB_CATEGORIES, API_GET_JOBS } from "../../Service/JobAPI";
-import { JobType } from "../../Types/constant";
+import { JobType, SalaryUnit } from "../../Types/constant";
 import dayjs from "dayjs";
 import { JobCategory_Response, JobList_Response } from "../../Types/job";
 import { useNavigate } from "react-router-dom";
@@ -80,6 +80,9 @@ const Home: React.FC = () => {
     nav("/tim-cong-viec", { state: { search: "search" } });
     console.log(e.currentTarget);
   };
+  const handleViewDetails = (jobId: number) => {
+    nav(`/job/${jobId}`);
+  };
 
   return (
     <div className="pt-20 bg-white min-h-screen flex flex-col items-center justify-center text-center">
@@ -90,8 +93,8 @@ const Home: React.FC = () => {
                  <div className="w-full">
             <Carousel />
           </div>
-      <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
-      <p className="text-3xl font-bold text-gray-800 mt-2 font-big-shoulders">
+      <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px] " />
+      <p className="text-3xl font-bold text-gray-800 mt-2 font-big-shoulders ">
         Việc làm mê ly
       </p>
       <p className="text-gray-500 mt-2">
@@ -135,17 +138,17 @@ const Home: React.FC = () => {
             href="/tim-cong-viec"
             className="text-green-600 font-semibold text-lg"
           >
-            View All &rarr;
+            Xem tất cả &rarr;
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
           {featuredJobs.map((job) => (
             <div
               key={job.JobId}
-              className="border rounded-lg p-8 shadow-md h-full flex flex-col justify-between"
+              className="border rounded-lg p-4 sm:p-8 shadow-md h-full flex flex-col transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 hover:border-green-500"
             >
-              <div className="flex items-center mb-4">
+              <div className="flex mb-4">
                 <div className="flex-shrink-0 max-w-24 flex flex-col items-center">
                   <img
                     src={
@@ -163,17 +166,27 @@ const Home: React.FC = () => {
                   <h3 className="text-2xl font-semibold h-14 pt-2 overflow-hidden whitespace-nowrap  max-w-full truncate ">
                     {job.Title}
                   </h3>
-                  <p className="text-gray-500 mt-2">
+                  <div className="flex mt-2 items-center">
+                  <p className="text-gray-500">Lương:</p>
+                  <p className="ml-2 font-medium">
                     {(job.Salary ?? 0).toLocaleString("en-US", {
                       minimumFractionDigits: 0,
                       useGrouping: true,
                     })}{" "}
                     VND
                   </p>
-                  <p className="text-gray-500 mt-2">{JobType[job.JobType]}</p>
+                </div>
+                <div className="flex mt-2 items-center">
+                  <p className="text-gray-500">Đơn vị:</p>
+                  <p className="ml-2 font-medium">
+                    {SalaryUnit[job.SalaryUnit as unknown as keyof typeof SalaryUnit] ?? "N/A"}
+                  </p>
+                </div>
                 </div>
               </div>
-              <div className="flex flex-row items-center justify-center mb-4">
+              <div className="max-w-80 line-clamp-2 overflow-hidden "> {job.Description}</div>
+              <div className="flex flex-row items-center justify-center mb-4 text-gray-500">
+                Thời gian: &nbsp;
                 <p className="text-gray-500">
                   {dayjs(job.DateFrom).format("DD/MM/YYYY")}
                 </p>
@@ -182,12 +195,20 @@ const Home: React.FC = () => {
                   {dayjs(job.DateTo).format("DD/MM/YYYY")}
                 </p>
               </div>
-              <button
-                className="w-full py-1.5 bg-green-600 font-semibold text-white rounded-full hover:bg-green-700 text-base "
-                onClick={() => handleApply(job.JobId)}
-              >
-                Ứng tuyển ngay
-              </button>
+              <div className="flex flex-col items-center sm:flex-row sm:justify-between">
+                <button
+                  className="bg-gray-200 text-sm md:text-md text-gray-800 px-4 py-2 mb-2 rounded-lg hover:bg-gray-300"
+                  onClick={() => handleViewDetails(job.JobId)}
+                >
+                  Xem chi tiết
+                </button>
+                <button
+                  className="bg-green-500 text-sm md:text-md text-white px-4 py-2 rounded-lg hover:bg-green-600"
+                  onClick={() => handleApply(job.JobId)}
+                >
+                  Ứng tuyển ngay
+                </button>
+              </div>
             </div>
           ))}
         </div>

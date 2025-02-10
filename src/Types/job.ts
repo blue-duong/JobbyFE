@@ -1,4 +1,4 @@
-import { JobType } from "./constant";
+import { JobType, SalaryUnit } from "./constant";
 
 export interface JobList_Response {
   JobId: number;
@@ -15,6 +15,7 @@ export interface JobList_Response {
   CompanyLogo?: string;
   CompanyLocation?: string;
   CompanyIndustry?: string;
+  SalaryUnit: SalaryUnit;
 }
 // src/Types/job.ts
 

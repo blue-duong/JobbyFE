@@ -29,7 +29,7 @@ const AboutUs: React.FC = () => {
         </p>
 
         {/* Image */}
-        <div className="flex justify-center my-8">
+        <div className="flex justify-center my-8 ">
           <img
             src={AboutUs1}
             alt="Calendar"

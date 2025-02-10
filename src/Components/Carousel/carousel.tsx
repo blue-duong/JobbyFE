@@ -22,7 +22,7 @@ const images = [
 
 export default function Carousel() {
   return (
-    <div className="w-full mx-auto overflow-clip object-cover rounded-2xl shadow-lg relative justify-center items-center">
+    <div className="w-full mx-auto overflow-clip object-cover shadow-lg relative justify-center items-center">
       <Swiper
         modules={[Navigation, Autoplay]}
         navigation={{
@@ -31,7 +31,7 @@ export default function Carousel() {
           }}
         autoplay={{ delay: 3000, disableOnInteraction: false }}
         loop
-        className="w-auto h-60 sm:h-60 md:h-80 lg:h-96 xl:h-96"
+        className="w-auto h-80 sm:h-80 md:h-96 lg:h-96 xl:h-[32rem]"
       >
         {images.map((image, index) => (
           <SwiperSlide key={index}>
@@ -44,12 +44,12 @@ export default function Carousel() {
       <div className="swiper-button-prev text-white"></div>
       <div className="swiper-button-next text-white"></div>
 
-      <div className="absolute top-0 left-8 w-full h-full flex flex-col justify-left text-left text-white p-4 z-10">
-        <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px]" />
-        <p className="text-3xl font-bold text-white mt-2 font-big-shoulders">
+      <div className="absolute top-0 left-8 w-full h-full flex flex-col justify-left text-left text-white p-4 z-10 xl:top-8 xl:left-16">
+        <img src={logo} alt="logo" className="mt-6 max-w-40 xl:max-w-60 mb-[-60px]" />
+        <p className="text-3xl font-bold text-white mt-2 font-big-shoulders xl:text-4xl ">
           Việc làm mê ly
         </p>
-        <p className="text-white mt-2">
+        <p className="text-white mt-2 xl:text-xl">
           Uy tín - Tận tâm - Nhanh chóng - Thuận tiện
         </p>
       </div>
