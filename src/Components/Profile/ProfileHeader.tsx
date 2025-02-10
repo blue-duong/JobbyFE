@@ -1,0 +1,132 @@
+import React from "react";
+import { ProfileUser } from "../../Types/user";
+import { Link } from "react-router-dom";
+
+interface ProfileHeaderProps {
+  profile: ProfileUser;
+  userType: "Employee" | "Employer" | null;
+  isEditing: boolean;
+  handleInputChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => void;
+  handleSubmit: (e: React.FormEvent) => Promise<void>;
+  setIsEditing: (isEditing: boolean) => void;
+  loggedInUserId: string;
+  id?: string;
+}
+
+const ProfileHeader: React.FC<ProfileHeaderProps> = ({
+  profile,
+  userType,
+  isEditing,
+  handleInputChange,
+  handleSubmit,
+  setIsEditing,
+  loggedInUserId,
+  id,
+}) => {
+  return (
+    <div className="pt-20 w-full max-w-5xl bg-gray-100">
+      <div className="relative w-full max-w-5xl">
+        <img
+          src={
+            "https://images.pexels.com/photos/1029604/pexels-photo-1029604.jpeg?auto=compress&cs=tinysrgb&w=600"
+          }
+          alt="Cover"
+          className="w-full h-60 object-cover rounded-t-lg"
+        />
+      </div>
+      <div className="relative -mt-16 w-full max-w-5xl bg-white p-6 rounded-b-lg shadow-lg">
+        <div className="relative lg:flex items-center space-x-4">
+          <div className="relative w-32 h-48">
+            <img
+              src={
+                "https://i.pinimg.com/236x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg"
+              }
+              alt="Avatar"
+              className="w-32 h-48 rounded-xl border-4 border-white object-cover"
+            />
+          </div>
+          <div className="flex-1">
+            <h1 className="text-2xl font-bold">
+              {userType === "Employer"
+                ? profile?.employer?.Name
+                : `${profile?.employee?.FirstName} ${profile?.employee?.LastName}`}
+            </h1>
+            {isEditing ? (
+              <textarea
+                name="Description"
+                value={profile.employee?.Description}
+                onChange={handleInputChange}
+                className="bg-gray-100 rounded-l h-auto min-h-40 w-full mt-6 p-2 text-gray-700 shadow-md overflow-hidden text-ellipsis line-clamp-5 text-sm sm:text-base md:text-md lg:text-md"
+              />
+            ) : (
+              <div className="bg-gray-100 rounded-l h-auto min-h-40 mt-6 p-2 text-gray-700 shadow-md overflow-hidden text-ellipsis line-clamp-5 text-sm sm:text-base md:text-md lg:text-md">
+                {profile.employee?.Description}
+              </div>
+            )}
+            <div className="flex justify-end">
+              {!id || id == loggedInUserId ? (
+                <button
+                  className="bg-blue-500 text-white h-8 px-4 rounded m-4 text-sm sm:text-base md:text-md lg:text-md"
+                  onClick={isEditing ? handleSubmit : () => setIsEditing(true)}
+                >
+                  {isEditing ? "Lưu thay đổi" : "Chỉnh sửa hồ sơ"}
+                </button>
+              ) : (
+                <Link
+                  to={`/chat/${id}`}
+                  className="bg-green-500 text-white px-4 py-2 rounded m-4 text-sm sm:text-base md:text-md lg:text-md"
+                >
+                  Nhắn tin
+                </Link>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col items-center gap-y-2">
+            <h1 className="text-2l font-bold">Điểm đánh giá</h1>
+            <div className="bg-gray-100 rounded-l w-20 h-20 text-green-500 text-4xl shadow-md flex items-center justify-center">
+              5.0
+            </div>
+          </div>
+          {userType === "Employee" && (
+            <div>
+              <div>
+                <h4 className="p-2">Kinh nghiệm làm việc</h4>
+                {isEditing ? (
+                  <textarea
+                    name="Experience"
+                    value={profile.employee?.Experience}
+                    onChange={handleInputChange}
+                    className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden"
+                  />
+                ) : (
+                  <div className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden">
+                    {profile.employee?.Experience}
+                  </div>
+                )}
+              </div>
+              <div>
+                <h4 className="p-2">Công việc mong muốn</h4>
+                {isEditing ? (
+                  <textarea
+                    name="Interest"
+                    value={profile.employee?.Interest}
+                    onChange={handleInputChange}
+                    className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden"
+                  />
+                ) : (
+                  <div className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden">
+                    {profile.employee?.Interest}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProfileHeader;

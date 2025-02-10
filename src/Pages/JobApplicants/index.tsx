@@ -85,7 +85,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   if (error) return <div className="text-red-500 text-center">{error}</div>;
 
   return (
-    <div className="pt-10 min-h-screen bg-gray-100 flex flex-col items-center">
+    <div className="pt-10 overflow-y-auto max-h-[300px] bg-gray-100 flex flex-col items-center">
       <h1 className="text-3xl font-bold mb-6 text-blue-600">
         Danh sách ứng viên
       </h1>

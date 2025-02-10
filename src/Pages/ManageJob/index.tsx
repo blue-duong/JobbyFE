@@ -79,9 +79,6 @@ const ManageJobs: React.FC = () => {
 
   return (
     <div className="mt-5 pt-20 min-h-screen flex flex-col items-center bg-gray-100">
-      <h1 className="text-3xl font-bold mb-8 text-green-600">
-        Bài Đăng Tuyển Dụng Của Tôi
-      </h1>
       {jobs.length === 0 ? (
         <p className="text-lg text-gray-600">No jobs posted yet.</p>
       ) : (
@@ -99,12 +96,12 @@ const ManageJobs: React.FC = () => {
                 VND
               </p>
               <div className="flex justify-between mt-4">
-                <button
+                {/* <button
                   className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
                   onClick={() => {}}
                 >
                   Edit
-                </button>
+                </button> */}
                 {/* <button className="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 transition duration-300">
                   Delete
                 </button> */}
