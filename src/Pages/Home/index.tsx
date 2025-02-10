@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { API_GET_JOB_CATEGORIES, API_GET_JOBS } from "../../Service/JobAPI";
-import { JobType, SalaryUnit } from "../../Types/constant";
+import { SalaryUnit } from "../../Types/constant";
 import dayjs from "dayjs";
 import { JobCategory_Response, JobList_Response } from "../../Types/job";
 import { useNavigate } from "react-router-dom";

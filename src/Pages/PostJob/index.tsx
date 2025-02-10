@@ -31,11 +31,11 @@ const PostJob: React.FC = () => {
     jobType: "FullTime",
     jobCategoryId: 0,
     employerId: 0,
-    location: "",
+    location: "HaNoi",
     workingHours: "",
     requirements: "",
     benefits: "",
-    salaryUnit: SalaryUnit.PerHour,
+    salaryUnit: "PerHour" as SalaryUnit,
   });
 
   const navigate = useNavigate();
@@ -53,6 +53,7 @@ const PostJob: React.FC = () => {
 
   const userData = localStorage.getItem("User");
   const parsedUser = userData ? JSON.parse(userData) : null;
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -83,28 +84,30 @@ const PostJob: React.FC = () => {
       jobCategoryId: categoryId,
     }));
   };
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]:
-        name === "salary" || name === "jobCategoryId"
-          ? parseFloat(value)
-          : name === "salaryUnit"
-          ? (Object.keys(SalaryUnit) as (keyof typeof SalaryUnit)[]).find(
-              (key) => SalaryUnit[key] === value
-            ) || value
-          : Object.values(JobLocation).includes(value as JobLocation)
-          ? (value as JobLocation)
-          : value,
-    }));
+    setFormData((prev) => {
+      let newValue: any = value; // Giá trị mặc định là string
+
+      if (name === "salary" || name === "jobCategoryId") {
+        newValue = isNaN(parseFloat(value)) ? "" : parseFloat(value); // Kiểm tra và convert sang số
+      } else if (name === "salaryUnit") {
+        newValue = (Object.keys(SalaryUnit) as (keyof typeof SalaryUnit)[]).find(
+          (key) => SalaryUnit[key] === value
+        ) || value;
+      } else if (name === "jobLocation") {
+        newValue = Object.values(JobLocation).includes(value as JobLocation) ? (value as JobLocation) : value;
+      }
+
+      return {
+        ...prev,
+        [name]: newValue,
+      };
+    });
   };
-  console.log("Data gửi đi:", formData);
+
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -151,273 +154,235 @@ const PostJob: React.FC = () => {
     navigate("/login");
   };
   if (loading) return <div>Loading...</div>;
+
   return (
-    <div className="pt-20 min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
-        <h1 className="text-3xl font-bold mb-4 text-gray-800 text-center">
-          Đăng bài tuyển dụng
-        </h1>
-        <p className="text-center mb-6 text-gray-600">
-          Điền các thông tin chi tiết về công việc cần tuyển
-        </p>
+    <div className="min-h-screen pt-20 flex items-center justify-center bg-gray-100">
+      <div className="bg-white shadow-lg rounded-lg overflow-hidden w-full max-w-6xl grid grid-cols-1 md:grid-cols-2">
+        {/* Left Side - Form */}
+        <div className="p-10">
+          <h1 className="text-3xl font-bold text-gray-900 text-center">Đăng bài tuyển dụng</h1>
+          <p className="text-gray-600 mt-2">
+            Bạn đang tìm kiếm những ứng viên tài năng để gia nhập đội ngũ của mình? Hãy đăng tin tuyển dụng trên nền tảng của chúng tôi và tiếp cận hàng nghìn ứng viên chất lượng.          </p>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
-
-        {/* Modal hoặc thông báo với nút */}
-
-        <form onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <label
-              htmlFor="title"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Tên công việc<span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="title"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              placeholder="Nhập tên công việc"
-              required
-            />
-          </div>
-
-          <div className="mb-4">
-            <label
-              htmlFor="description"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Mô tả công việc
-            </label>
-            <textarea
-              id="description"
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              placeholder="Nhập mô tả công việc"
-              rows={5}
-            />
-          </div>
-          <div className="mb-4">
-            <label
-              htmlFor="requirements"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Yêu cầu công việc
-            </label>
-            <textarea
-              id="requirements"
-              name="requirements"
-              value={formData.requirements}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              placeholder="Nhập yêu cầu công việc"
-              rows={5}
-            />
-          </div>
-
-          <div className="mb-4">
-            <label
-              htmlFor="benefits"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Quyền lợi
-            </label>
-            <textarea
-              id="benefits"
-              name="benefits"
-              value={formData.benefits}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              placeholder="Nhập quyền lợi"
-              rows={5}
-            />
-          </div>
-
-          <div className="mb-4">
-            <label
-              htmlFor="salary"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Mức lương<span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-              <input
-                type="number"
-                id="salary"
-                name="salary"
-                value={formData.salary}
+          <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+            <div>
+              <label htmlFor="title" className="font-semibold text-gray-700">Tên công việc <span className="text-red-500">*</span></label>
+              <input type="text"
+                placeholder="Nhập tên công việc"
+                id="title"
+                name="title"
+                value={formData.title}
                 onChange={handleChange}
-                className="w-full p-3 pr-16 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-                placeholder="Nhập mức lương"
+                required
+                className="w-full p-3 border rounded-md  focus:outline-none focus:ring-2 focus:ring-green-500" />
+            </div>
+            <div>
+              <label
+                htmlFor="description"
+                className="font-semibold text-gray-700"
+              >
+                Mô tả công việc
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                value={formData.description}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Nhập mô tả công việc"
+                rows={3}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="requirements"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Yêu cầu công việc
+              </label>
+              <textarea
+                id="requirements"
+                name="requirements"
+                value={formData.requirements}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Nhập yêu cầu công việc"
+                rows={3}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="benefits"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Quyền lợi
+              </label>
+              <textarea
+                id="benefits"
+                name="benefits"
+                value={formData.benefits}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Nhập quyền lợi"
+                rows={3}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="salary"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Mức lương <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <input
+                  type="number"
+                  id="salary"
+                  name="salary"
+                  value={formData.salary}
+                  onChange={handleChange}
+                  className="w-full p-3 pr-16 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  placeholder="Nhập mức lương"
+                  required
+                />
+                <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500">
+                  VND
+                </span>
+              </div>
+            </div>
+            <div>
+              <label
+                htmlFor="salaryUnit"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Đơn vị lương
+              </label>
+              <select
+                id="salaryUnit"
+                name="salaryUnit"
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              >
+                {Object.entries(SalaryUnit).map(([unit, value]) => (
+                  <option key={unit} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="mb-4">
+              <label
+                htmlFor="workingHours"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Giờ làm việc
+              </label>
+              <input
+                type="text"
+                id="workingHours"
+                name="workingHours"
+                value={formData.workingHours}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Ví dụ: 8:00 - 17:00"
+              />
+            </div>
+
+            <div className="mb-4">
+              <label
+                htmlFor="dateFrom"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Ngày bắt đầu<span className="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                id="dateFrom"
+                name="dateFrom"
+                value={formData.dateFrom}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                 required
               />
-              <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500">
-                VND
-              </span>
             </div>
-          </div>
-          <div className="mb-4">
-            <label
-              htmlFor="salaryUnit"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Đơn vị lương
-            </label>
-            <select
-              id="salaryUnit"
-              name="salaryUnit"
-              value={formData.salaryUnit}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            >
-              {/* {Object.values(SalaryUnit).map((unit) => (
-                <option key={unit} value={unit}>
-                  {unit}
-                </option>
-              ))} */}
-              {Object.entries(SalaryUnit).map(([unit, value]) => (
-                <option key={unit} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="mb-4">
-            <label
-              htmlFor="workingHours"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Giờ làm việc
-            </label>
-            <input
-              type="text"
-              id="workingHours"
-              name="workingHours"
-              value={formData.workingHours}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              placeholder="Ví dụ: 8:00 - 17:00"
-            />
-          </div>
 
-          <div className="mb-4">
-            <label
-              htmlFor="dateFrom"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Ngày bắt đầu<span className="text-red-500">*</span>
-            </label>
-            <input
-              type="date"
-              id="dateFrom"
-              name="dateFrom"
-              value={formData.dateFrom}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              required
-            />
-          </div>
+            <div className="mb-4">
+              <label
+                htmlFor="dateTo"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Ngày kết thúc<span className="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                id="dateTo"
+                name="dateTo"
+                value={formData.dateTo}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+            <div className="mb-4">
+              <label
+                htmlFor="location"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Địa điểm<span className="text-red-500">*</span>
+              </label>
+              <select
+                name="location"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-50"
+                onChange={handleChange}
+                value={formData.location}
+              >
+                {Object.entries(JobLocation).map(([key, value]) => (
+                  <option key={key} value={key}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="mb-4">
-            <label
-              htmlFor="dateTo"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Ngày kết thúc<span className="text-red-500">*</span>
-            </label>
-            <input
-              type="date"
-              id="dateTo"
-              name="dateTo"
-              value={formData.dateTo}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label
-              htmlFor="location"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Địa điểm<span className="text-red-500">*</span>
-            </label>
-            <select
-              name="location"
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-50"
-              onChange={handleChange}
-              defaultValue={Object.keys(JobLocation)[0]}
-            >
-              {Object.entries(JobLocation).map(([key, value]) => (
-                <option key={key} value={key}>
-                  {value}
+            <div className="mb-4">
+              <label
+                htmlFor="jobCategoryId"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Danh mục công việc<span className="text-red-500">*</span>
+              </label>
+              <select
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                value={selectedCategory || ""}
+                onChange={handleCategoryChange}
+              >
+                <option value="" disabled>
+                  Chọn danh mục
                 </option>
-              ))}
-            </select>
-          </div>
-          {/* <div className="mb-4">
-            <label
-              htmlFor="jobType"
-              className="block text-gray-700 font-medium mb-2"
+                {jobCategories.map((category) => (
+                  <option
+                    key={category.JobCategoryId}
+                    value={category.JobCategoryId}
+                  >
+                    {category.JobCategoryName}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {/* <div>
+              <label className="font-semibold text-gray-700">Company Logo (optional)</label>
+              <input type="file" className="w-full p-2 border rounded-md" />
+            </div> */}
+            <button
+              type="submit"
+              className={`w-full py-3 bg-green-500 text-white rounded-md font-medium ${isSubmitting ? "opacity-50" : "hover:bg-green-600"
+                } transition duration-300`}
+              disabled={isSubmitting}
             >
-              Loại công việc<span className="text-red-500">*</span>
-            </label>
-            <select
-              id="jobType"
-              name="jobType"
-              value={formData.jobType}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            >
-              <option value="FullTime">Toàn thời gian</option>
-              <option value="PartTime">Bán thời gian</option>
-              <option value="Contract">Hợp đồng</option>
-              <option value="Internship">Thực tập</option>
-            </select>
-          </div> */}
-
-          <div className="mb-4">
-            <label
-              htmlFor="jobCategoryId"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Danh mục công việc<span className="text-red-500">*</span>
-            </label>
-            <select
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              value={selectedCategory || ""}
-              onChange={handleCategoryChange}
-            >
-              <option value="" disabled>
-                Chọn danh mục
-              </option>
-              {jobCategories.map((category) => (
-                <option
-                  key={category.JobCategoryId}
-                  value={category.JobCategoryId}
-                >
-                  {category.JobCategoryName}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            className={`w-full py-3 bg-green-500 text-white rounded-lg font-medium ${
-              isSubmitting ? "opacity-50" : "hover:bg-green-600"
-            } transition duration-300`}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "Đang đăng..." : "Đăng bài"}
-          </button>
-        </form>
-        {/* Success popup */}
+              {isSubmitting ? "Đang đăng..." : "Đăng bài"}
+            </button>
+          </form>
+        </div>
         {showSuccessPopup && (
           <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75">
             <div className="bg-white rounded-lg p-6 shadow-lg max-w-sm w-full">
@@ -433,7 +398,6 @@ const PostJob: React.FC = () => {
             </div>
           </div>
         )}
-        {/* Modal or alert prompting user to log in */}
         {showLoginPrompt && (
           <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75">
             <div className="bg-white rounded-lg p-6 shadow-lg max-w-sm w-full">
@@ -449,6 +413,7 @@ const PostJob: React.FC = () => {
             </div>
           </div>
         )}
+
         {showServiceRedirect && (
           <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75">
             <div className="bg-white rounded-lg p-6 shadow-lg max-w-sm w-full">
@@ -466,7 +431,6 @@ const PostJob: React.FC = () => {
             </div>
           </div>
         )}
-
         {/* Message for employee */}
         {isEmployee && error && (
           <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75">
@@ -483,6 +447,23 @@ const PostJob: React.FC = () => {
             </div>
           </div>
         )}
+        {/* Right Side - Testimonials */}
+        <div id="parent-container" className="bg-gradient-to-br from-green-100 to-blue-200 md:flex flex-col items-center justify-center p-10 flex">
+          <div className="space-y-4 max-w-md md:top-1/2 md:transform md:-translate-y-1/2">
+            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105 ">
+              <p className="text-gray-900 text-sm md:text-md font-semibold">"Nhờ có Jobby, mình đã nhanh chóng tìm được một công việc bán thời gian phù hợp với lịch học và sở thích. Giao diện dễ dùng, bộ lọc thông minh giúp mình chọn được công việc ưng ý, và chỉ sau 24 giờ đã nhận được phản hồi từ nhà tuyển dụng. Nếu bạn đang tìm việc làm thêm, Jobby là lựa chọn tuyệt vời!"</p>
+              <p className="text-gray-600 mt-2">Thu Ngân, Nhân viên tại <span className="text-blue-600">Quán Cafe S20</span></p>
+            </div>
+            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105">
+              <p className="text-gray-900 text-sm md:text-md font-semibold">"Jobby giúp mình tìm được một công việc bán thời gian đúng với chuyên môn, lương tốt và môi trường làm việc chuyên nghiệp. Quá trình ứng tuyển nhanh gọn, nhà tuyển dụng phản hồi sớm, rất đáng tin cậy!"</p>
+              <p className="text-gray-600 mt-2">Hồng Hà, Quản lý Fanpage <span className="text-blue-600">  </span></p>
+            </div>
+            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105">
+              <p className="text-gray-900 text-sm md:text-md font-semibold">"Không ngờ việc tìm việc bán thời gian lại đơn giản đến vậy! Nhờ Jobby, mình đã có một công việc ưng ý mà không mất quá nhiều thời gian tìm kiếm. Rất tiện lợi và dễ sử dụng! "</p>
+              <p className="text-gray-600 mt-2">Dương, Gia sư <span className="text-blue-600">  </span></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
