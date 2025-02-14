@@ -3,7 +3,7 @@ import { API_GET_JOB_CATEGORIES, API_GET_JOBS } from "../../Service/JobAPI";
 import { SalaryUnit } from "../../Types/constant";
 import dayjs from "dayjs";
 import { JobCategory_Response, JobList_Response } from "../../Types/job";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "../../../node_modules/swiper/swiper-bundle.min.css";
 import { Autoplay } from "swiper/modules";
@@ -90,9 +90,9 @@ const Home: React.FC = () => {
       {/* <h1 className="text-5xl font-extrabold text-gray-800 mt-10 font-big-shoulders">
         Jobby
       </h1> */}
-                 <div className="w-full">
-            <Carousel />
-          </div>
+      <div className="w-full">
+        <Carousel />
+      </div>
       <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px] " />
       <p className="text-3xl font-bold text-gray-800 mt-2 font-big-shoulders ">
         Việc làm mê ly
@@ -117,10 +117,7 @@ const Home: React.FC = () => {
           Tìm
         </button>
       </form>
-    <div>
-
-
-    </div>
+      <div></div>
       {/* Job People Illustration */}
       {/* <div className="mt-10 px-6">
        
@@ -134,12 +131,12 @@ const Home: React.FC = () => {
       <div className="mt-20 px-10">
         <div className="flex justify-between items-center mb-8">
           <h2 className="text-4xl font-bold text-gray-800">Việc làm nổi bật</h2>
-          <a
-            href="/tim-cong-viec"
+          <Link
+            to="/tim-cong-viec"
             className="text-green-600 font-semibold text-lg"
           >
             Xem tất cả &rarr;
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
@@ -167,24 +164,29 @@ const Home: React.FC = () => {
                     {job.Title}
                   </h3>
                   <div className="flex mt-2 items-center">
-                  <p className="text-gray-500">Lương:</p>
-                  <p className="ml-2 font-medium">
-                    {(job.Salary ?? 0).toLocaleString("en-US", {
-                      minimumFractionDigits: 0,
-                      useGrouping: true,
-                    })}{" "}
-                    VND
-                  </p>
-                </div>
-                <div className="flex mt-2 items-center">
-                  <p className="text-gray-500">Đơn vị:</p>
-                  <p className="ml-2 font-medium">
-                    {SalaryUnit[job.SalaryUnit as unknown as keyof typeof SalaryUnit] ?? "N/A"}
-                  </p>
-                </div>
+                    <p className="text-gray-500">Lương:</p>
+                    <p className="ml-2 font-medium">
+                      {(job.Salary ?? 0).toLocaleString("en-US", {
+                        minimumFractionDigits: 0,
+                        useGrouping: true,
+                      })}{" "}
+                      VND
+                    </p>
+                  </div>
+                  <div className="flex mt-2 items-center">
+                    <p className="text-gray-500">Đơn vị:</p>
+                    <p className="ml-2 font-medium">
+                      {SalaryUnit[
+                        job.SalaryUnit as unknown as keyof typeof SalaryUnit
+                      ] ?? "N/A"}
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div className="max-w-80 line-clamp-2 overflow-hidden "> {job.Description}</div>
+              <div className="max-w-80 line-clamp-2 overflow-hidden ">
+                {" "}
+                {job.Description}
+              </div>
               <div className="flex flex-row items-center justify-center mb-4 text-gray-500">
                 Thời gian: &nbsp;
                 <p className="text-gray-500">

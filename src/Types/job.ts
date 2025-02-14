@@ -8,6 +8,7 @@ export interface JobList_Response {
   Salary?: number;
   DateFrom?: string;
   DateTo?: string;
+  EmployerId: number;
   Description?: string;
   Location?: string;
   JobDescription?: string;
