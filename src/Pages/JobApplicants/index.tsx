@@ -30,6 +30,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [, setSelectedEmployeeId] = useState<number | null>(null);
+  const [updateList, setUpdateList] = useState(false);
   const [selectedEmployee, setSelectedEmployee] =
     useState<EmployeeProfileResponse | null>(null);
 
@@ -54,6 +55,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   useEffect(() => {
     const fetchApplicants = async () => {
       try {
+        setLoading(true);
         const response = await API_GET_JOB_APPLY_DETAIL_BY_JOB(jobId);
         setApplicants(response as JobApplyDetail[]);
       } catch (error) {
@@ -65,14 +67,19 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
     };
 
     fetchApplicants();
-  }, [jobId]);
+  }, [jobId, updateList]); // Render lại khi jobId hoặc updateList thay đổi
 
   const handleHire = async (JobApplyId: number) => {
     try {
-      await API_POST_HIRE_EMPLOYEE({
-        JobApplyId: JobApplyId,
-      });
+      await API_POST_HIRE_EMPLOYEE({ JobApplyId });
+
       alert("Đã thuê ứng viên thành công!");
+
+      setSelectedEmployee(null);
+      setSelectedEmployeeId(null);
+
+      // Kích hoạt useEffect để cập nhật danh sách ứng viên
+      setUpdateList((prev) => !prev);
     } catch (error) {
       console.error("Error hiring employee:", error);
       alert("Không thể thuê ứng viên. Vui lòng thử lại.");
