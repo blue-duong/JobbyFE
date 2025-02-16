@@ -109,13 +109,13 @@ const ManageJobs: React.FC = () => {
                   className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
                   onClick={() => openApplicantsModal(job.JobId)}
                 >
-                  Applicants
+                  Ứng viên
                 </button>
                 <button
                   className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
                   onClick={() => openHiredEmployeesModal(job.JobId)}
                 >
-                  Hired
+                  Đã tuyển
                 </button>
               </div>
             </div>

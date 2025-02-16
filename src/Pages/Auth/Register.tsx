@@ -259,7 +259,7 @@ const Register: React.FC = () => {
           của Jobby
         </p>
 
-        <div className="text-center my-4">hoặc đăng nhập với</div>
+        {/* <div className="text-center my-4">hoặc đăng nhập với</div> */}
 
         {/* <div className="flex justify-center space-x-4">
           <button className="border p-3 rounded-lg hover:bg-gray-100">

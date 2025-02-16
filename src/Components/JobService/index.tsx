@@ -52,7 +52,7 @@ const JobServiceList: React.FC<
           </div>
 
           {/* Nút đăng ký */}
-          <button className="absolute whitespace-nowrap -bottom-6 left-1/2 transform -translate-x-1/2 bg-black text-white text-2xl uppercase py-3 px-6"
+          <button className="absolute whitespace-nowrap -bottom-6 left-1/2 transform -translate-x-1/2 bg-black text-white text-2xl uppercase py-3 px-6 hover:scale-105 transition duration-300"
           onClick={() => onOpenModal(service.JobServiceId)}>
           Đăng ký ngay!
         </button>

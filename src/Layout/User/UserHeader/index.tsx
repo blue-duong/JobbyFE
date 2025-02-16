@@ -183,7 +183,7 @@ const UserHeader: React.FC = () => {
                   >
                     Lịch Sử Order
                   </Link>
-                  {user.UserType === "Employer" && (
+                  {/* {user.UserType === "Employer" && (
                     <Link
                       to="/my-posts"
                       className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
@@ -191,7 +191,7 @@ const UserHeader: React.FC = () => {
                     >
                       Bài Đăng Của Tôi
                     </Link>
-                  )}
+                  )} */}
                   <button
                     onClick={handleLogout}
                     className="block w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-200"
