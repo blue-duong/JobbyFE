@@ -6,7 +6,7 @@ import {
 import { JobApplyDetail } from "../../Types/job"; // Định nghĩa interface của JobApplyDetail
 // import EmployeeModal from "../../Components/Modal/EmployeeModal";
 import { API_GET_EMPLOYEE_INFO } from "../../Service/UserAPI";
-import {  useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface JobApplicantsProps {
   jobId: number;
@@ -34,15 +34,12 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   const [updateList, setUpdateList] = useState(false);
   const [, setSelectedEmployee] =
     useState<EmployeeProfileResponse | null>(null);
-  
+  const nav = useNavigate();
   const handleOpenProfile = async (employeeId: number) => {
-    setSelectedEmployeeId(employeeId);
-    const nav = useNavigate();
     try {
       const employeeData: EmployeeProfileResponse = await API_GET_EMPLOYEE_INFO(
         employeeId
       );
-      setSelectedEmployee(employeeData);
       if (!employeeData.UserID) {
         alert("UserId không tồn tại!");
         return;
@@ -55,6 +52,10 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
     }
   };
 
+  // const handleCloseModal = () => {
+  //   setSelectedEmployee(null);
+  //   setSelectedEmployeeId(null);
+  // };
 
   useEffect(() => {
     const fetchApplicants = async () => {
