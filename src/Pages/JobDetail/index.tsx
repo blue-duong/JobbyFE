@@ -3,7 +3,9 @@ import { API_GET_JOB_DETAIL } from "../../Service/JobAPI";
 import { useParams } from "react-router-dom";
 import { applyForJob } from "../../utils/jobUtils";
 import Carousel from "../../Components/Carousel/carousel";
-
+import { API_GET_EMPLOYER_INFO } from "../../Service/UserAPI";
+import { EmployerProfile } from "../../Types/user";
+import { SalaryUnit } from "../../Types/constant";
 interface JobDetail_Response {
   EmployerId: number;
   JobId: number;
@@ -28,6 +30,7 @@ const JobDetail = () => {
   const { jobId } = useParams<{ jobId?: string }>();
   const [job, setJob] = useState<JobDetail_Response | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [employer, setEmployer] = useState<EmployerProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [, setUser] = useState<any>(null);
 
@@ -36,8 +39,14 @@ const JobDetail = () => {
       if (jobId) {
         try {
           const numericJobId = Number(jobId);
-          const jobDetail = await API_GET_JOB_DETAIL(numericJobId);
+          const jobDetail: JobDetail_Response = await API_GET_JOB_DETAIL(
+            numericJobId
+          );
           setJob(jobDetail as JobDetail_Response);
+          const employerInfo: EmployerProfile = await API_GET_EMPLOYER_INFO(
+            jobDetail.EmployerId
+          );
+          setEmployer(employerInfo);
         } catch (err: any) {
           setError(err.message);
         } finally {
@@ -111,9 +120,13 @@ const JobDetail = () => {
         <div className="p-6 bg-white shadow-lg rounded-lg border-[2px] border-grey-300">
           <h1 className="text-3xl font-bold mb-2">{job.Title}</h1>
           <div className="flex flex-col gap-4 text-green-500">
-            <p>{job.Salary.toLocaleString()} VND</p>
+            <p>
+              {job.Salary.toLocaleString()} VND/
+              {SalaryUnit[job.SalaryUnit as keyof typeof SalaryUnit] ||
+                job.SalaryUnit}
+            </p>
             <p>{job.Location}</p>
-            <p>Hạn cuối: {new Date(job.DateFrom).toLocaleDateString()}</p>
+            {/* <p>Hạn cuối: {new Date(job.DateFrom).toLocaleDateString()}</p> */}
           </div>
         </div>
 
@@ -121,18 +134,20 @@ const JobDetail = () => {
           {/* Left Section */}
           <div className="flex-1 p-4">
             <div>
-              <h2 className="text-xl font-bold">Mô tả công việc</h2>
-              <p>{job.Description}</p>
+              <div>
+                <h2 className="text-xl font-bold">Mô tả công việc</h2>
+                <div className=" whitespace-pre-line">{job.Description}</div>
+              </div>
             </div>
             <div className="mt-6">
               <h2 className="text-xl font-bold whitespace-pre-line">
                 Yêu cầu ứng viên
               </h2>
-              <p>{job.Requirements}</p>
+              <div className=" whitespace-pre-line">{job.Requirements}</div>
             </div>
             <div className="mt-6">
               <h2 className="text-xl font-bold">Quyền lợi</h2>
-              <p>{job.Benefits}</p>
+              <div className=" whitespace-pre-line">{job.Benefits}</div>
             </div>
           </div>
 
@@ -148,16 +163,21 @@ const JobDetail = () => {
             </div>
 
             <div className="bg-white p-4 rounded-b-lg">
-              <p>{job.CompanyName}</p>
               <p>
-                <span className="font-bold">Email:</span> company@gmail.com
+                <span className="font-bold">Công ty:</span>{" "}
+                {employer?.CompanyName || "Không có thông tin"}
               </p>
               <p>
-                <span className="font-bold">Phone:</span> 0123456789
+                <span className="font-bold">Email:</span>{" "}
+                {employer?.CompanyEmail || "Không có thông tin"}
               </p>
               <p>
-                <span className="font-bold">Địa Chỉ:</span> Tháp Đôi, Tp Quy
-                Nhơn, Bình Định
+                <span className="font-bold">Phone:</span>{" "}
+                {employer?.CompanyPhone || "Không có thông tin"}
+              </p>
+              <p>
+                <span className="font-bold">Địa chỉ:</span>{" "}
+                {employer?.CompanyLocation || "Không có thông tin"}
               </p>
 
               <div className="mt-6">

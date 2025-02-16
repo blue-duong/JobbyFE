@@ -21,7 +21,7 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
       {userType === "Employee" && (
         <div className="space-y-6">
           <div className="bg-white p-4 rounded-lg shadow-md">
-            <h3 className="text-xl font-semibold text-gray-800">Skills</h3>
+            <h3 className="text-xl font-semibold text-gray-800">Kỹ năng</h3>
             {isEditing ? (
               <textarea
                 name="Skills"
@@ -34,7 +34,7 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
             )}
           </div>
           <div className="bg-white p-4 rounded-lg shadow-md">
-            <h3 className="text-xl font-semibold text-gray-800">Education</h3>
+            <h3 className="text-xl font-semibold text-gray-800">Học vấn</h3>
             {isEditing ? (
               <textarea
                 name="Education"
@@ -47,7 +47,7 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
             )}
           </div>
           <div className="bg-white p-4 rounded-lg shadow-md">
-            <h3 className="text-xl font-semibold text-gray-800">Phone</h3>
+            <h3 className="text-xl font-semibold text-gray-800">Điện thoại</h3>
             {isEditing ? (
               <input
                 type="text"
@@ -65,9 +65,7 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
       {userType === "Employer" && (
         <div className="space-y-6">
           <div className="bg-white p-4 rounded-lg shadow-md">
-            <h3 className="text-xl font-semibold text-gray-800">
-              Company Name
-            </h3>
+            <h3 className="text-xl font-semibold text-gray-800">Tên công ty</h3>
             {isEditing ? (
               <input
                 type="text"
@@ -81,7 +79,7 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
             )}
           </div>
           <div className="bg-white p-4 rounded-lg shadow-md">
-            <h3 className="text-xl font-semibold text-gray-800">Description</h3>
+            <h3 className="text-xl font-semibold text-gray-800">Mô tả</h3>
             {isEditing ? (
               <textarea
                 name="Description"

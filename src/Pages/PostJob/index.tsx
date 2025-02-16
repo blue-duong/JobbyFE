@@ -8,7 +8,7 @@ import { JobLocation, SalaryUnit } from "../../Types/constant";
 interface PostJobForm {
   title: string;
   description?: string;
-  salary: number;
+  salary: string;
   dateFrom: string;
   dateTo: string;
   jobType: string;
@@ -25,7 +25,7 @@ const PostJob: React.FC = () => {
   const [formData, setFormData] = useState<PostJobForm>({
     title: "",
     description: "",
-    salary: 0,
+    salary: "",
     dateFrom: "",
     dateTo: "",
     jobType: "FullTime",
@@ -84,29 +84,47 @@ const PostJob: React.FC = () => {
       jobCategoryId: categoryId,
     }));
   };
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
     const { name, value } = e.target;
 
     setFormData((prev) => {
-      let newValue: any = value; // Giá trị mặc định là string
+      let newValue: any = value;
 
-      if (name === "salary" || name === "jobCategoryId") {
-        newValue = isNaN(parseFloat(value)) ? "" : parseFloat(value); // Kiểm tra và convert sang số
-      } else if (name === "salaryUnit") {
-        newValue = (Object.keys(SalaryUnit) as (keyof typeof SalaryUnit)[]).find(
-          (key) => SalaryUnit[key] === value
-        ) || value;
-      } else if (name === "jobLocation") {
-        newValue = Object.values(JobLocation).includes(value as JobLocation) ? (value as JobLocation) : value;
+      switch (name) {
+        case "salary":
+          // Loại bỏ ký tự không phải số và chuyển thành số
+          const numericValue = value.replace(/[^0-9]/g, "");
+          newValue = numericValue ? parseFloat(numericValue) : "";
+          return { ...prev, salary: numericValue };
+
+        case "jobCategoryId":
+          newValue = isNaN(parseFloat(value)) ? "" : parseFloat(value);
+          break;
+
+        case "salaryUnit":
+          newValue =
+            (Object.keys(SalaryUnit) as (keyof typeof SalaryUnit)[]).find(
+              (key) => SalaryUnit[key] === value
+            ) || value;
+          break;
+
+        case "jobLocation":
+          newValue = Object.values(JobLocation).includes(value as JobLocation)
+            ? (value as JobLocation)
+            : value;
+          break;
+
+        default:
+          break;
       }
 
-      return {
-        ...prev,
-        [name]: newValue,
-      };
+      return { ...prev, [name]: newValue };
     });
   };
-
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -126,6 +144,7 @@ const PostJob: React.FC = () => {
     }
     try {
       const response = await API_POST_JOB<PostJobForm>(formData);
+
       if (response) {
         setShowSuccessPopup(true);
       }
@@ -160,21 +179,30 @@ const PostJob: React.FC = () => {
       <div className="bg-white shadow-lg rounded-lg overflow-hidden w-full max-w-6xl grid grid-cols-1 md:grid-cols-2">
         {/* Left Side - Form */}
         <div className="p-10">
-          <h1 className="text-3xl font-bold text-gray-900 text-center">Đăng bài tuyển dụng</h1>
+          <h1 className="text-3xl font-bold text-gray-900 text-center">
+            Đăng bài tuyển dụng
+          </h1>
           <p className="text-gray-600 mt-2">
-            Bạn đang tìm kiếm những ứng viên tài năng để gia nhập đội ngũ của mình? Hãy đăng tin tuyển dụng trên nền tảng của chúng tôi và tiếp cận hàng nghìn ứng viên chất lượng.          </p>
+            Bạn đang tìm kiếm những ứng viên tài năng để gia nhập đội ngũ của
+            mình? Hãy đăng tin tuyển dụng trên nền tảng của chúng tôi và tiếp
+            cận hàng nghìn ứng viên chất lượng.{" "}
+          </p>
 
           <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="title" className="font-semibold text-gray-700">Tên công việc <span className="text-red-500">*</span></label>
-              <input type="text"
+              <label htmlFor="title" className="font-semibold text-gray-700">
+                Tên công việc <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
                 placeholder="Nhập tên công việc"
                 id="title"
                 name="title"
                 value={formData.title}
                 onChange={handleChange}
                 required
-                className="w-full p-3 border rounded-md  focus:outline-none focus:ring-2 focus:ring-green-500" />
+                className="w-full p-3 border rounded-md  focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
             </div>
             <div>
               <label
@@ -234,42 +262,39 @@ const PostJob: React.FC = () => {
               >
                 Mức lương <span className="text-red-500">*</span>
               </label>
-              <div className="relative">
+              <div className="relative flex items-center">
                 <input
-                  type="number"
+                  type="text"
                   id="salary"
                   name="salary"
-                  value={formData.salary}
+                  value={
+                    formData.salary
+                      ? Number(formData.salary).toLocaleString("en-US")
+                      : ""
+                  }
                   onChange={handleChange}
                   className="w-full p-3 pr-16 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                   placeholder="Nhập mức lương"
                   required
                 />
-                <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500">
+                <span className="absolute right-36 top-1/2 transform -translate-y-1/2 text-gray-500">
                   VND
                 </span>
+                <select
+                  name="salaryUnit"
+                  value={formData.salaryUnit}
+                  onChange={handleChange}
+                  className="ml-2 p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                >
+                  {Object.entries(SalaryUnit).map(([key, value]) => (
+                    <option key={key} value={key}>
+                      {value}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
-            <div>
-              <label
-                htmlFor="salaryUnit"
-                className="block text-gray-700 font-medium mb-2"
-              >
-                Đơn vị lương
-              </label>
-              <select
-                id="salaryUnit"
-                name="salaryUnit"
-                onChange={handleChange}
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-              >
-                {Object.entries(SalaryUnit).map(([unit, value]) => (
-                  <option key={unit} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </select>
-            </div>
+
             <div className="mb-4">
               <label
                 htmlFor="workingHours"
@@ -375,8 +400,9 @@ const PostJob: React.FC = () => {
             </div> */}
             <button
               type="submit"
-              className={`w-full py-3 bg-green-500 text-white rounded-md font-medium ${isSubmitting ? "opacity-50" : "hover:bg-green-600"
-                } transition duration-300`}
+              className={`w-full py-3 bg-green-500 text-white rounded-md font-medium ${
+                isSubmitting ? "opacity-50" : "hover:bg-green-600"
+              } transition duration-300`}
               disabled={isSubmitting}
             >
               {isSubmitting ? "Đang đăng..." : "Đăng bài"}
@@ -448,19 +474,45 @@ const PostJob: React.FC = () => {
           </div>
         )}
         {/* Right Side - Testimonials */}
-        <div id="parent-container" className="bg-gradient-to-br from-green-100 to-blue-200 md:flex flex-col items-center justify-center p-10 flex">
+        <div
+          id="parent-container"
+          className="bg-gradient-to-br from-green-100 to-blue-200 md:flex flex-col items-center justify-center p-10 flex"
+        >
           <div className="space-y-4 max-w-md md:top-1/2 md:transform md:-translate-y-1/2">
             <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105 ">
-              <p className="text-gray-900 text-sm md:text-md font-semibold">"Nhờ có Jobby, mình đã nhanh chóng tìm được một công việc bán thời gian phù hợp với lịch học và sở thích. Giao diện dễ dùng, bộ lọc thông minh giúp mình chọn được công việc ưng ý, và chỉ sau 24 giờ đã nhận được phản hồi từ nhà tuyển dụng. Nếu bạn đang tìm việc làm thêm, Jobby là lựa chọn tuyệt vời!"</p>
-              <p className="text-gray-600 mt-2">Thu Ngân, Nhân viên tại <span className="text-blue-600">Quán Cafe S20</span></p>
+              <p className="text-gray-900 text-sm md:text-md font-semibold">
+                "Nhờ có Jobby, mình đã nhanh chóng tìm được một công việc bán
+                thời gian phù hợp với lịch học và sở thích. Giao diện dễ dùng,
+                bộ lọc thông minh giúp mình chọn được công việc ưng ý, và chỉ
+                sau 24 giờ đã nhận được phản hồi từ nhà tuyển dụng. Nếu bạn đang
+                tìm việc làm thêm, Jobby là lựa chọn tuyệt vời!"
+              </p>
+              <p className="text-gray-600 mt-2">
+                Thu Ngân, Nhân viên tại{" "}
+                <span className="text-blue-600">Quán Cafe S20</span>
+              </p>
             </div>
             <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105">
-              <p className="text-gray-900 text-sm md:text-md font-semibold">"Jobby giúp mình tìm được một công việc bán thời gian đúng với chuyên môn, lương tốt và môi trường làm việc chuyên nghiệp. Quá trình ứng tuyển nhanh gọn, nhà tuyển dụng phản hồi sớm, rất đáng tin cậy!"</p>
-              <p className="text-gray-600 mt-2">Hồng Hà, Quản lý Fanpage <span className="text-blue-600">  </span></p>
+              <p className="text-gray-900 text-sm md:text-md font-semibold">
+                "Jobby giúp mình tìm được một công việc bán thời gian đúng với
+                chuyên môn, lương tốt và môi trường làm việc chuyên nghiệp. Quá
+                trình ứng tuyển nhanh gọn, nhà tuyển dụng phản hồi sớm, rất đáng
+                tin cậy!"
+              </p>
+              <p className="text-gray-600 mt-2">
+                Hồng Hà, Quản lý Fanpage{" "}
+                <span className="text-blue-600"> </span>
+              </p>
             </div>
             <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105">
-              <p className="text-gray-900 text-sm md:text-md font-semibold">"Không ngờ việc tìm việc bán thời gian lại đơn giản đến vậy! Nhờ Jobby, mình đã có một công việc ưng ý mà không mất quá nhiều thời gian tìm kiếm. Rất tiện lợi và dễ sử dụng! "</p>
-              <p className="text-gray-600 mt-2">Dương, Gia sư <span className="text-blue-600">  </span></p>
+              <p className="text-gray-900 text-sm md:text-md font-semibold">
+                "Không ngờ việc tìm việc bán thời gian lại đơn giản đến vậy! Nhờ
+                Jobby, mình đã có một công việc ưng ý mà không mất quá nhiều
+                thời gian tìm kiếm. Rất tiện lợi và dễ sử dụng! "
+              </p>
+              <p className="text-gray-600 mt-2">
+                Dương, Gia sư <span className="text-blue-600"> </span>
+              </p>
             </div>
           </div>
         </div>

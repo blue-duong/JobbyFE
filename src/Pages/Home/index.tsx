@@ -183,9 +183,8 @@ const Home: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <div className="max-w-80 line-clamp-2 overflow-hidden ">
-                {" "}
-                {job.Description}
+              <div className="max-w-80 line-clamp-2 overflow-hidden whitespace-pre-line">
+                {(job.Description ?? "").replace(/&lt;br&gt;/g, "\n")}
               </div>
               <div className="flex flex-row items-center justify-center mb-4 text-gray-500">
                 Thời gian: &nbsp;

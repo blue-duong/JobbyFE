@@ -3,7 +3,7 @@ import AxiosApi from "../Configs/axios";
 import { errorData, FormDataOrOther } from "../Types/constant";
 
 export const API_GET_JOBS = <T>(formData: FormDataOrOther<T>): Promise<T> => {
-  return AxiosApi.get<T>(`/odata/Job/outstanding-job`, formData)
+  return AxiosApi.get<T>(`/odata/Job`, formData)
     .then((response) => {
       if (response.data) {
         return response.data;
