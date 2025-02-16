@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { IoNotificationsOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
-import { API_GET_NOTIFICATIONS, API_MARK_AS_READ } from "../../Service/NotificationAPI";
+import {
+  API_GET_NOTIFICATIONS,
+  API_MARK_AS_READ,
+} from "../../Service/NotificationAPI";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/vi"; // Tiếng Việt
@@ -34,14 +37,19 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
     if (userId) {
       API_GET_NOTIFICATIONS<Notification[]>(userId)
         .then((data) => setNotifications(data))
-        .catch((error) => console.error("Lỗi khi lấy thông báo:", error.message));
+        .catch((error) =>
+          console.error("Lỗi khi lấy thông báo:", error.message)
+        );
     }
   }, [userId]);
 
   // 🟢 Ẩn thông báo khi click ra ngoài
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
@@ -53,7 +61,8 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
   }, []);
 
   // 🟢 Xử lý khi click vào một thông báo
-  const handleMarkAsRead = (id: number, url: string) =>
+  const handleMarkAsRead =
+    (id: number, url: string) =>
     async (event: React.MouseEvent<HTMLLIElement>) => {
       event.stopPropagation(); // Ngăn sự kiện lan truyền (nếu cần)
 
@@ -61,7 +70,9 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
         await API_MARK_AS_READ(id); // Gọi API đánh dấu đã đọc
 
         setNotifications((prev) =>
-          prev.map((noti) => (noti.Id === id ? { ...noti, IsRead: true } : noti))
+          prev.map((noti) =>
+            noti.Id === id ? { ...noti, IsRead: true } : noti
+          )
         );
 
         navigate(url); // Chuyển hướng
@@ -70,7 +81,6 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
       }
     };
 
-
   // 🟢 Xử lý đánh dấu tất cả đã đọc
   const handleMarkAllAsRead = async () => {
     try {
@@ -78,7 +88,9 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
       const unreadNotifications = notifications.filter((noti) => !noti.IsRead);
 
       // Gọi API đánh dấu từng thông báo là đã đọc (có thể thay bằng API đánh dấu tất cả nếu có)
-      await Promise.all(unreadNotifications.map((noti) => API_MARK_AS_READ(noti.Id)));
+      await Promise.all(
+        unreadNotifications.map((noti) => API_MARK_AS_READ(noti.Id))
+      );
 
       // Cập nhật state để tất cả thông báo đều được đánh dấu là đã đọc
       setNotifications((prev) =>
@@ -124,14 +136,19 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
           </div>
           <ul className="max-h-64 overflow-y-auto space-y-2 p-2">
             {sortedNotifications.length === 0 ? (
-              <li className="p-3 text-center text-gray-500">Không có thông báo</li>
+              <li className="p-3 text-center text-gray-500">
+                Không có thông báo
+              </li>
             ) : (
               sortedNotifications.map((noti) => (
                 <li
                   key={noti.Id}
                   onClick={handleMarkAsRead(noti.Id, noti.Url)}
-                  className={`p-3 items-start justify-between gap-3 rounded-lg relative ${noti.IsRead ? "bg-gray-100 text-gray-500" : "bg-white font-bold"
-                    } hover:bg-gray-200 transition`}
+                  className={`p-3 items-start justify-between gap-3 rounded-lg relative ${
+                    noti.IsRead
+                      ? "bg-gray-100 text-gray-500"
+                      : "bg-white font-bold"
+                  } hover:bg-gray-200 transition`}
                 >
                   {/* Chấm đỏ chỉ hiển thị nếu thông báo chưa đọc */}
                   {!noti.IsRead && (
@@ -142,15 +159,13 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
                     <div>{noti.Title}</div>
                     <p className="text-sm">{noti.Message}</p>
                   </div>
-
-                  <p className="text-xs text-gray-400 mr-6">{dayjs(noti.Date).tz("Asia/Ho_Chi_Minh").fromNow()}</p>
-
-
+                  <p className="text-xs text-gray-400 mr-6">
+                    {dayjs(noti.Date).fromNow()}
+                  </p>
                 </li>
               ))
             )}
           </ul>
-
         </div>
       )}
     </div>
