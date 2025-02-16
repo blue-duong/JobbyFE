@@ -10,7 +10,7 @@ interface PostJobForm {
   description?: string;
   salary: string;
   dateFrom: string;
-  dateTo: string;
+  dateTo?: string;
   jobType: string;
   jobCategoryId: number;
   workingHours?: string;
@@ -336,7 +336,8 @@ const PostJob: React.FC = () => {
                 htmlFor="dateTo"
                 className="block text-gray-700 font-medium mb-2"
               >
-                Ngày kết thúc<span className="text-red-500">*</span>
+                Ngày kết thúc
+                {/* <span className="text-red-500">*</span> */}
               </label>
               <input
                 type="date"

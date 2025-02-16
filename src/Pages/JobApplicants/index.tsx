@@ -6,7 +6,7 @@ import {
 import { JobApplyDetail } from "../../Types/job"; // Định nghĩa interface của JobApplyDetail
 // import EmployeeModal from "../../Components/Modal/EmployeeModal";
 import { API_GET_EMPLOYEE_INFO } from "../../Service/UserAPI";
-import { useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 
 interface JobApplicantsProps {
   jobId: number;
@@ -34,25 +34,27 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   const [updateList, setUpdateList] = useState(false);
   const [, setSelectedEmployee] =
     useState<EmployeeProfileResponse | null>(null);
-  const navigate = useNavigate();
-  const handleOpenModal = async (employeeId: number) => {
+  
+  const handleOpenProfile = async (employeeId: number) => {
     setSelectedEmployeeId(employeeId);
+    const nav = useNavigate();
     try {
       const employeeData: EmployeeProfileResponse = await API_GET_EMPLOYEE_INFO(
         employeeId
       );
       setSelectedEmployee(employeeData);
-      navigate(`/profile/${employeeData.UserID}`);
+      if (!employeeData.UserID) {
+        alert("UserId không tồn tại!");
+        return;
+      }
+      nav(`/profile/${employeeData.UserID}`);
+      window.scrollTo(0, 0);
     } catch (error) {
       console.error("Error fetching employee details:", error);
       alert("Không thể lấy thông tin ứng viên. Vui lòng thử lại.");
     }
   };
 
-  // const handleCloseModal = () => {
-  //   setSelectedEmployee(null);
-  //   setSelectedEmployeeId(null);
-  // };
 
   useEffect(() => {
     const fetchApplicants = async () => {
@@ -124,7 +126,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
                 </button>
                 <button
                   className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-300"
-                  onClick={() => handleOpenModal(applicant.EmployeeId)}
+                  onClick={() => handleOpenProfile(applicant.EmployeeId)}
                 >
                   Xem Hồ Sơ
                 </button>

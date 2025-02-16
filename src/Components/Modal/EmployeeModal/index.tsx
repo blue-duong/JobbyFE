@@ -14,7 +14,7 @@ interface EmployeeModalProps {
     Description: string;
     Avt?: string; // Nếu có đường dẫn đến ảnh đại diện
     Cover?: string; // Nếu có đường dẫn đến ảnh bìa
-    UserId: number;
+    UserID: number;
   };
   onClose: () => void;
 }

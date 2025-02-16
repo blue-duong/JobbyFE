@@ -29,7 +29,8 @@ export interface JobApplyDetail {
   Phone: string;
   Status: string;
   Avt: string; // Đường dẫn đến ảnh đại diện
-  Cover: string; // Đường dẫn đến ảnh bìa
+  Cover: string;
+  UserId: number; // Đường dẫn đến ảnh bìa
 }
 
 export interface JobAppliedDetail {

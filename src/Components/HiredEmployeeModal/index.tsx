@@ -79,9 +79,14 @@ const HiredEmployeesModal: React.FC<HiredEmployeesModalProps> = ({
                     {new Date(employees[index].HireDate).toLocaleString()}
                   </p>
                   <button
-                    onClick={() =>
-                      navigate(`/profile/${employeeDetail.UserID}`)
-                    }
+                    onClick={() => {
+                      if (employeeDetail.UserID) {
+                        navigate(`/profile/${employeeDetail.UserID}`);
+                        window.scrollTo(0, 0);
+                      } else {
+                        alert("Không thể lấy thông tin hồ sơ.");
+                      }
+                    }}
                     className="mt-2 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-300"
                   >
                     Xem Hồ Sơ
