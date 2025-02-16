@@ -80,7 +80,7 @@ const HiredEmployeesModal: React.FC<HiredEmployeesModalProps> = ({
                   </p>
                   <button
                     onClick={() =>
-                      navigate(`/employee/${employeeDetail.EmployeeId}`)
+                      navigate(`/profile/${employeeDetail.UserID}`)
                     }
                     className="mt-2 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-300"
                   >

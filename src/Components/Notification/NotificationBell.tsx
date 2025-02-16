@@ -5,9 +5,12 @@ import { API_GET_NOTIFICATIONS, API_MARK_AS_READ } from "../../Service/Notificat
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/vi"; // Tiếng Việt
-
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
 dayjs.extend(relativeTime);
 dayjs.locale("vi"); // Cấu hình tiếng Việt
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 interface Notification {
   Id: number;
@@ -140,7 +143,7 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
                     <p className="text-sm">{noti.Message}</p>
                   </div>
 
-                  <p className="text-xs text-gray-400 mr-6">{dayjs(noti.Date).fromNow()}</p>
+                  <p className="text-xs text-gray-400 mr-6">{dayjs(noti.Date).tz("Asia/Ho_Chi_Minh").fromNow()}</p>
 
 
                 </li>

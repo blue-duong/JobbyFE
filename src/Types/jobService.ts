@@ -18,6 +18,7 @@ export interface JobService {
   Price: number;
   Duration?: number;
   jobServiceType: JobServiceType;
+  Count: number;
 }
 
 export interface JobServiceListProps {

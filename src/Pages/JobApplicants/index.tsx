@@ -6,6 +6,7 @@ import {
 import { JobApplyDetail } from "../../Types/job"; // Định nghĩa interface của JobApplyDetail
 import EmployeeModal from "../../Components/Modal/EmployeeModal";
 import { API_GET_EMPLOYEE_INFO } from "../../Service/UserAPI";
+import { useNavigate } from "react-router-dom";
 
 interface JobApplicantsProps {
   jobId: number;
@@ -23,7 +24,7 @@ export interface EmployeeProfileResponse {
   Description: string;
   Avt?: string;
   Cover?: string;
-  UserId: number;
+  UserID: number;
 }
 const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   const [applicants, setApplicants] = useState<JobApplyDetail[]>([]);
@@ -32,7 +33,8 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   const [, setSelectedEmployeeId] = useState<number | null>(null);
   const [selectedEmployee, setSelectedEmployee] =
     useState<EmployeeProfileResponse | null>(null);
-
+  const [isHired, setIsHired] = useState(false);
+  const navigate = useNavigate();
   const handleOpenModal = async (employeeId: number) => {
     setSelectedEmployeeId(employeeId);
     try {
@@ -40,6 +42,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
         employeeId
       );
       setSelectedEmployee(employeeData);
+      navigate(`/profile/${employeeData.UserID}`);
     } catch (error) {
       console.error("Error fetching employee details:", error);
       alert("Không thể lấy thông tin ứng viên. Vui lòng thử lại.");
@@ -73,6 +76,8 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
         JobApplyId: JobApplyId,
       });
       alert("Đã thuê ứng viên thành công!");
+      setIsHired(true);
+
     } catch (error) {
       console.error("Error hiring employee:", error);
       alert("Không thể thuê ứng viên. Vui lòng thử lại.");
@@ -85,7 +90,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
   if (error) return <div className="text-red-500 text-center">{error}</div>;
 
   return (
-    <div className="pt-10 overflow-y-auto max-h-[300px] bg-gray-100 flex flex-col items-center">
+    <div className="pt-10 overflow-y-auto min-h-[80vh] bg-gray-100 flex flex-col items-center">
       <h1 className="text-3xl font-bold mb-6 text-blue-600">
         Danh sách ứng viên
       </h1>
@@ -108,10 +113,12 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
               </p>
               <div className="flex justify-between mt-4">
                 <button
-                  className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
+                  className={`py-2 px-4 rounded transition duration-300 ${isHired ? "bg-gray-200 cursor-not-allowed" : "bg-green-500 hover:bg-green-600 text-white"
+                    }`}
                   onClick={() => handleHire(applicant.JobApplyId)}
+                  disabled={isHired} // Disable nếu đã nhận
                 >
-                  Nhận
+                  {isHired ? "Đã nhận" : "Nhận"}
                 </button>
                 <button
                   className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-300"
@@ -124,9 +131,9 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
           ))}
         </div>
       )}
-      {selectedEmployee && (
+      {/* {selectedEmployee && (
         <EmployeeModal employee={selectedEmployee} onClose={handleCloseModal} />
-      )}
+      )} */}
     </div>
   );
 };
