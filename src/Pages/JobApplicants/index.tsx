@@ -6,7 +6,7 @@ import {
 import { JobApplyDetail } from "../../Types/job"; // Định nghĩa interface của JobApplyDetail
 import EmployeeModal from "../../Components/Modal/EmployeeModal";
 import { API_GET_EMPLOYEE_INFO } from "../../Service/UserAPI";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface JobApplicantsProps {
   jobId: number;
