@@ -85,7 +85,7 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="pt-20 bg-white min-h-screen flex flex-col items-center justify-center text-center">
+    <div className="pt-[60px] bg-white min-h-screen flex flex-col items-center justify-center text-center">
       {/* Header Section */}
       {/* <h1 className="text-5xl font-extrabold text-gray-800 mt-10 font-big-shoulders">
         Jobby
@@ -113,7 +113,7 @@ const Home: React.FC = () => {
           alt="search icon"
           className="absolute left-4 top-3 h-8 w-8 text-gray-500"
         /> */}
-        <button className="absolute right-2 top-2 h-10 px-6 bg-green-500 text-white font-semibold rounded-full hover:bg-green-600">
+        <button className="absolute right-2 top-2 h-10 px-6 bg-green-500 text-white font-semibold rounded-full hover:scale-105 transition duration-300 hover:bg-black">
           Tìm
         </button>
       </form>

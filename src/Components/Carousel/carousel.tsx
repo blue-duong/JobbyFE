@@ -29,7 +29,7 @@ export default function Carousel() {
             nextEl: ".swiper-button-next",
             prevEl: ".swiper-button-prev",
           }}
-        autoplay={{ delay: 3000, disableOnInteraction: false }}
+        autoplay={{ delay: 10000, disableOnInteraction: false }}
         loop
         className="w-auto h-80 sm:h-80 md:h-96 lg:h-96 xl:h-[32rem]"
       >
@@ -41,15 +41,15 @@ export default function Carousel() {
         ))}
          <></>
       </Swiper>
-      <div className="swiper-button-prev text-white"></div>
-      <div className="swiper-button-next text-white"></div>
+      {/* <div className="swiper-button-prev text-white"></div>
+      <div className="swiper-button-next text-white"></div> */}
 
-      <div className="absolute top-0 left-8 w-full h-full flex flex-col justify-left text-left text-white p-4 z-10 xl:top-8 xl:left-16">
-        <img src={logo} alt="logo" className="mt-6 max-w-40 xl:max-w-60 mb-[-60px]" />
-        <p className="text-3xl font-bold text-white mt-2 font-big-shoulders xl:text-4xl ">
-          Việc làm mê ly
+      <div className="absolute top-0 md:mx-8 w-full h-full flex flex-col justify-left text-left text-white p-4 z-10">
+        <img src={logo} alt="logo" className="mt-6 max-w-28 md:max-w-40 xl:max-w-60 mb-[-60px]" />
+        <p className="text-2xl mt-6 font-bold text-white mt-2 font-big-shoulders md:text-4xl xl:text-5xl uppercase md:w-1/2 ">
+          Nền tảng tìm việc làm thời vụ hàng đầu
         </p>
-        <p className="text-white mt-2 xl:text-xl">
+        <p className="text-white mt-2 text-lg md:mt-6 md:text-2xl">
           Uy tín - Tận tâm - Nhanh chóng - Thuận tiện
         </p>
       </div>

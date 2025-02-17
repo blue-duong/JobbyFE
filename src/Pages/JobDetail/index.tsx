@@ -111,7 +111,7 @@ const JobDetail = () => {
   }
 
   return (
-    <div className="container mx-auto pt-20 p-4 min-h-screen">
+    <div className="container mx-auto pt-[60px] min-h-screen">
       <div className="w-full mb-6">
         <Carousel />
       </div>

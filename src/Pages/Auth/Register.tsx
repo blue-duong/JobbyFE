@@ -240,7 +240,7 @@ const Register: React.FC = () => {
           </div>  */}
 
           <button
-            className="w-full py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition duration-300"
+            className="w-full py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-black transition duration-300"
             type="submit"
           >
             Đăng ký ngay

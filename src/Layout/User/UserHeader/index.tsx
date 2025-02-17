@@ -53,28 +53,28 @@ const UserHeader: React.FC = () => {
 
   const isActive = (path: string) => location.pathname === path;
   return (
-    <header className="bg-white border-b border-gray-200 fixed top-0 left-0 right-0 z-50 pr-6 pl-6">
-      <div className="container m-auto flex justify-between items-center lg:px-[10%]">
+    <header className="bg-white shadow-lg fixed top-0 left-0 right-0 z-50 w-full px-6">
+  <div className="container mx-auto flex justify-between items-center h-[60px] lg:px-16">
         {/* Logo Section */}
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center pt-2">
           <Link to="/">
             <img
               src={logo}
               alt="logo"
-              className="max-w-20"
+              className="w-24 h-auto"
             />
           </Link>
         </div>
 
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex md:space-x-2 lg:space-x-4 text-gray-600">
+        <nav className="hidden lg:flex font-semibold md:space-x-2 lg:space-x-4 text-black">
           <Link
             to="/"
             className={
               isActive("/")
-                ? "text-green-600 font-semibold"
-                : "hover:text-green-500"
+                ? "text-green-600"
+                : "hover:text-green-600"
             }
           >
             Trang chủ
@@ -83,8 +83,8 @@ const UserHeader: React.FC = () => {
             to="/tim-cong-viec"
             className={
               isActive("/tim-cong-viec")
-                ? "text-green-600 font-semibold"
-                : "hover:text-green-500"
+                ? "text-green-600"
+                : "hover:text-green-600"
             }
           >
             Tìm công việc
@@ -93,8 +93,8 @@ const UserHeader: React.FC = () => {
             to="/dang-tim-viec"
             className={
               isActive("/dang-tim-viec")
-                ? "text-green-600 font-semibold"
-                : "hover:text-green-500"
+                ? "text-green-600"
+                : "hover:text-green-600"
             }
           >
             Đăng công việc
@@ -103,8 +103,8 @@ const UserHeader: React.FC = () => {
             to="/dich-vu"
             className={
               isActive("/dich-vu")
-                ? "text-green-600 font-semibold"
-                : "hover:text-green-500"
+                ? "text-green-600"
+                : "hover:text-green-600"
             }
           >
             Dịch vụ
@@ -113,8 +113,8 @@ const UserHeader: React.FC = () => {
             to="/ve-chung-toi"
             className={
               isActive("/ve-chung-toi")
-                ? "text-green-600 font-semibold"
-                : "hover:text-green-500"
+                ? "text-green-600"
+                : "hover:text-green-600"
             }
           >
             Về chúng tôi
@@ -204,20 +204,46 @@ const UserHeader: React.FC = () => {
                 <NotificationBell userId={loggedInUserId} />
               </div>
             </>
-          ) : location.pathname === "/" ? (
-            <Link
-              to="/tim-cong-viec"
-              className="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600"
-            >
-              Tìm công việc <span aria-hidden="true">✈️</span>
-            </Link>
-          ) : (
-            <Link
+          ) : 
+          // location.pathname === "/" ? (
+          //   <Link
+          //     to="/tim-cong-viec"
+          //     className="px-4 py-2 bg-green-500 text-white text-lg font-semibold rounded-md hover:bg-green-600 hover:scale-105 transition duration-300"
+          //   >
+          //     Tìm công việc <span aria-hidden="true">✈️</span>
+          //   </Link>
+          // ) : 
+          (
+            <>
+               <Link
               to="/login"
-              className="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600"
+              className="hidden md:block px-4 py-2 bg-green-500 text-white font-semibold rounded-full  hover:scale-105 transition duration-300 hover:bg-black"
             >
               Đăng nhập
             </Link>
+            
+            <button
+                className="lg:hidden block text-gray-600"
+                onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </button>
+
+            </>
+         
           )}
 
         </div>

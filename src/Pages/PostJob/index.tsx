@@ -480,7 +480,7 @@ const PostJob: React.FC = () => {
           className="bg-gradient-to-br from-green-100 to-blue-200 md:flex flex-col items-center justify-center p-10 flex"
         >
           <div className="space-y-4 max-w-md md:top-1/2 md:transform md:-translate-y-1/2">
-            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105 ">
+            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105 transition duration-300  ">
               <p className="text-gray-900 text-sm md:text-md font-semibold">
                 "Nhờ có Jobby, mình đã nhanh chóng tìm được một công việc bán
                 thời gian phù hợp với lịch học và sở thích. Giao diện dễ dùng,
@@ -493,7 +493,7 @@ const PostJob: React.FC = () => {
                 <span className="text-blue-600">Quán Cafe S20</span>
               </p>
             </div>
-            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105">
+            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105 transition duration-300 ">
               <p className="text-gray-900 text-sm md:text-md font-semibold">
                 "Jobby giúp mình tìm được một công việc bán thời gian đúng với
                 chuyên môn, lương tốt và môi trường làm việc chuyên nghiệp. Quá
@@ -505,7 +505,7 @@ const PostJob: React.FC = () => {
                 <span className="text-blue-600"> </span>
               </p>
             </div>
-            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105">
+            <div className="bg-white shadow-md p-4 rounded-lg opacity-70 hover:opacity-100 hover:shadow-lg hover:scale-105 transition duration-300 ">
               <p className="text-gray-900 text-sm md:text-md font-semibold">
                 "Không ngờ việc tìm việc bán thời gian lại đơn giản đến vậy! Nhờ
                 Jobby, mình đã có một công việc ưng ý mà không mất quá nhiều

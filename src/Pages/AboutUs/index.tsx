@@ -33,7 +33,7 @@ const AboutUs: React.FC = () => {
           <img
             src={AboutUs1}
             alt="Calendar"
-            className="rounded-md shadow-md max-h-[400px]"
+            className="rounded-md shadow-md max-h-[400px] hover:scale-105 transition-transform duration-500"
           />
         </div>
 
@@ -49,7 +49,7 @@ const AboutUs: React.FC = () => {
         <img
           src={AboutUs2}
           alt="Calendar"
-          className="rounded-md shadow-md max-h-[400px]"
+          className="rounded-md shadow-md max-h-[400px] hover:scale-105 transition-transform duration-500"
         />
       </div>
       {/* <div className="py-8 px-8 lg:px-32 grid lg:grid-cols-4 gap-2">
@@ -87,7 +87,7 @@ const AboutUs: React.FC = () => {
         <img
           src={AboutUs3}
           alt="Calendar Footer"
-          className="w-[650px] h-auto rounded-md shadow-md"
+          className="w-[650px] h-auto rounded-md shadow-md hover:scale-105 transition-transform duration-500"
         />
       </div>
 

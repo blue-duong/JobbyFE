@@ -70,7 +70,7 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className=" pt-20 min-h-screen flex items-center justify-center bg-gray-100">
+    <div className=" pt-20 min-h-screen flex items-center justify-center">
       <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
         <h1 className="text-3xl font-bold mb-4 text-gray-800 text-center">
           Đăng nhập tài khoản của bạn
@@ -134,7 +134,7 @@ const Login: React.FC = () => {
           </div>
 
           <button
-            className="w-full py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition duration-300"
+            className="w-full py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-black transition duration-300"
             type="submit"
           >
             Đăng nhập
