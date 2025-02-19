@@ -124,7 +124,7 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
 
       {/* 📌 Danh sách thông báo */}
       {isOpen && (
-        <div className="absolute right-0 mt-2  w-60 sm:w-80 bg-white border rounded-lg shadow-lg z-50">
+        <div className="absolute right-[-120px] sm:right-0 mt-2  w-60 xs:w-80 bg-white border rounded-lg shadow-lg z-50">
           <div className="p-2 flex justify-between items-center border-b">
             <span className="text-gray-800 font-semibold">Thông báo</span>
             <button
