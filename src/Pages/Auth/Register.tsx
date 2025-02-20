@@ -249,7 +249,7 @@ const Register: React.FC = () => {
 
         <p className="text-center mt-6 text-gray-500 text-sm">
           Khi nhấp vào Đăng ký, bạn đồng ý với{" "}
-          <a href="#" className="text-green-500 hover:underline">
+          <a href="/chinh-sach" className="text-green-500 hover:underline">
             Điều khoản và Điều kiện
           </a>{" "}
           &{" "}

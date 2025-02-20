@@ -39,7 +39,7 @@ const UserFooter: React.FC = () => {
               </a>
             </li>
             <li>
-              <a href="#" className="text-gray-400 hover:text-white">
+              <a href="/chinh-sach" className="text-gray-400 hover:text-white">
                 Điều khoản
               </a>
             </li>
