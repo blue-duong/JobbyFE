@@ -6,6 +6,8 @@ import Carousel from "../../Components/Carousel/carousel";
 import { API_GET_EMPLOYER_INFO } from "../../Service/UserAPI";
 import { EmployerProfile } from "../../Types/user";
 import { SalaryUnit } from "../../Types/constant";
+import { useError } from "../../Context/ErrorProvider";
+import { useSuccess } from "../../Context/SuccessProvider";
 interface JobDetail_Response {
   EmployerId: number;
   JobId: number;
@@ -31,9 +33,10 @@ const JobDetail = () => {
   const [job, setJob] = useState<JobDetail_Response | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [employer, setEmployer] = useState<EmployerProfile | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setErrorState] = useState<string | null>(null);
   const [, setUser] = useState<any>(null);
-
+  const { setSuccess } = useSuccess();
+  const { setError } = useError();
   useEffect(() => {
     const fetchJobDetail = async () => {
       if (jobId) {
@@ -48,12 +51,12 @@ const JobDetail = () => {
           );
           setEmployer(employerInfo);
         } catch (err: any) {
-          setError(err.message);
+          setErrorState(err.message);
         } finally {
           setLoading(false);
         }
       } else {
-        setError("Job ID is required.");
+        setErrorState("Job ID is required.");
         setLoading(false);
       }
     };
@@ -78,9 +81,9 @@ const JobDetail = () => {
   const handleApply = async (jobId: number) => {
     const success = await applyForJob(jobId);
     if (success) {
-      alert("Ứng tuyển thành công!");
+      setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
     } else {
-      alert("Ứng tuyển thất bại. Vui lòng thử lại.");
+     setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
   };
 

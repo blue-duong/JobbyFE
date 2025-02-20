@@ -4,6 +4,8 @@ import { API_GET_JOBS } from "../../Service/JobAPI";
 import { JobList_Response } from "../../Types/job";
 import dayjs from "dayjs";
 import { applyForJob } from "../../utils/jobUtils";
+import { useError } from "../../Context/ErrorProvider";
+import { useSuccess } from "../../Context/SuccessProvider";
 const JobList: React.FC = () => {
   const navigate = useNavigate();
   const [jobs, setJobs] = useState<JobList_Response[]>([]);
@@ -12,6 +14,8 @@ const JobList: React.FC = () => {
   const [locationSearch, setLocationSearch] = useState("");
   const [category, setCategory] = useState("");
   const [loading, setLoading] = useState(false);
+  const { setError } = useError();
+  const { setSuccess } = useSuccess();
   useEffect(() => {
     const fetchData = async () => {
       const searchJobs = (await API_GET_JOBS({
@@ -53,9 +57,9 @@ const JobList: React.FC = () => {
   const handleApply = async (jobId: number) => {
     const success = await applyForJob(jobId);
     if (success) {
-      alert("Application successful!");
+      setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
     } else {
-      alert("Application failed. Please try again.");
+      setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
   };
   console.log(jobs);

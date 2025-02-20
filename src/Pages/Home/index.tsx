@@ -12,19 +12,22 @@ import Carousel from "../../Components/Carousel/carousel";
 import employeesvg from "../../assets/svg/employee.svg";
 import employersvg from "../../assets/svg/employer.svg";
 import defaultImg from "../../assets/carousel/2.png"
+import { useError } from "../../Context/ErrorProvider";
+import { useSuccess } from "../../Context/SuccessProvider";
 const Home: React.FC = () => {
   const nav = useNavigate();
   const [featuredJobs, setFeaturedJobs] = useState<JobList_Response[]>([]);
   const [jobCategories, setJobCategories] = useState<JobCategory_Response[]>(
     []
   );
-
+  const { setError } = useError();
+  const { setSuccess } = useSuccess();
   const handleApply = async (jobId: number) => {
     const success = await applyForJob(jobId);
     if (success) {
-      alert("Application successful!");
+      setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
     } else {
-      alert("Application failed. Please try again.");
+      setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
   };
   useEffect(() => {

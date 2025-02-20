@@ -239,6 +239,7 @@ const UserHeader: React.FC = () => {
             >
               Dịch vụ
             </Link>
+        
             <Link
               to="/ve-chung-toi"
               className={
@@ -250,7 +251,9 @@ const UserHeader: React.FC = () => {
             >
               Về chúng tôi
             </Link>
-            <Link
+            { user ? (<></>) : (
+              <>
+               <Link
                 to="/login"
                 className={
                   isActive("/login")
@@ -261,6 +264,11 @@ const UserHeader: React.FC = () => {
                    >
                 Đăng nhập
               </Link>
+              </>
+            )
+
+            }
+           
           </nav>
         </div>
       )}

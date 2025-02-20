@@ -7,7 +7,7 @@ import { JobApplyDetail } from "../../Types/job"; // Định nghĩa interface c�
 // import EmployeeModal from "../../Components/Modal/EmployeeModal";
 import { API_GET_EMPLOYEE_INFO } from "../../Service/UserAPI";
 import { useNavigate } from "react-router-dom";
-
+import { useSuccess } from "../../Context/SuccessProvider";
 interface JobApplicantsProps {
   jobId: number;
 }
@@ -27,6 +27,8 @@ export interface EmployeeProfileResponse {
   UserID: number;
 }
 const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
+  //  const { setError } = useError();
+    const { setSuccess } = useSuccess();
   const [applicants, setApplicants] = useState<JobApplyDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -78,7 +80,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
     try {
       await API_POST_HIRE_EMPLOYEE({ JobApplyId });
 
-      alert("Đã thuê ứng viên thành công!");
+      setSuccess("Đã thuê ứng viên thành công!");
 
       setSelectedEmployee(null);
       setSelectedEmployeeId(null);
@@ -87,7 +89,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
       setUpdateList((prev) => !prev);
     } catch (error) {
       console.error("Error hiring employee:", error);
-      alert("Không thể thuê ứng viên. Vui lòng thử lại.");
+      setError("Không thể thuê ứng viên. Vui lòng thử lại.");
     }
   };
   const filteredApplicants = applicants.filter(

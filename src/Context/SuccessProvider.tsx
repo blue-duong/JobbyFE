@@ -27,18 +27,18 @@ export const SuccessProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
   const [success, setSuccess] = useState<string | null>(null);
-  const [countdown, setCountdown] = useState<number>(5);
+  const [countdown, setCountdown] = useState<number>(3);
 
   useEffect(() => {
     if (success) {
-      setCountdown(5);
+      setCountdown(3);
       const timer = setInterval(() => {
         setCountdown((prev) => prev - 1);
       }, 1000);
 
       const timeout = setTimeout(() => {
         setSuccess(null);
-      }, 5000);
+      }, 3000);
 
       return () => {
         clearInterval(timer);
@@ -63,7 +63,7 @@ export const SuccessProvider: React.FC<{ children: ReactNode }> = ({
             <div
               className="absolute top-0 left-0 h-full bg-green-700"
               style={{
-                width: `${(countdown / 5) * 100}%`,
+                width: `${(countdown / 3) * 100}%`,
                 transition: "width 1s linear",
               }}
             />
