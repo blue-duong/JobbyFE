@@ -45,8 +45,11 @@ const JobList: React.FC = () => {
       pageNumber: nextPage,
     })) as unknown as JobList_Response[];
     if (searchJobs) {
-      setJobs((prevJobs) => [...prevJobs, ...searchJobs]); // Thêm job mới vào danh sách cũ
-      setCurrentPage(nextPage); // Tăng trang hiện tại sau khi load thêm
+      setJobs((prevJobs) => {
+        const jobIds = new Set(prevJobs.map((job) => job.JobId )); // Lấy danh sách ID cũ
+        const uniqueJobs = searchJobs.filter((job) => !jobIds.has(job.JobId)); // Lọc job mới không trùng
+        return [...prevJobs, ...uniqueJobs]; // Cập nhật state với danh sách không trùng
+      });
     }
     setLoading(false);
   };
