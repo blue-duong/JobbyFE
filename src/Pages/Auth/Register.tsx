@@ -34,9 +34,9 @@ const Register: React.FC = () => {
       }
     } catch (error) {
       if (error instanceof Error) {
-        setError(error.message);
+       alert("Đã có lỗi xảy ra!")
       } else {
-        setError("An unexpected error occurred");
+        setError("Đã có lỗi xảy ra trong quá trình đăng ký!");
       }
     }
   };
