@@ -97,13 +97,13 @@ const JobDetail = () => {
     );
   }
 
-  // if (error) {
-  //   return (
-  //     <div className="flex justify-center items-center h-screen">
-  //       <div className="text-red-500 text-center p-10">Lỗi: {error}</div>
-  //     </div>
-  //   );
-  // }
+  if (error) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="text-red-500 text-center p-10">Lỗi: {error}</div>
+      </div>
+    );
+  }
 
   if (!job) {
     return (
