@@ -5,7 +5,7 @@ import { applyForJob } from "../../utils/jobUtils";
 import Carousel from "../../Components/Carousel/carousel";
 import { API_GET_EMPLOYER_INFO } from "../../Service/UserAPI";
 import { EmployerProfile } from "../../Types/user";
-import { SalaryUnit } from "../../Types/constant";
+import { SalaryUnit} from "../../Types/constant";
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
 interface JobDetail_Response {
@@ -97,13 +97,13 @@ const JobDetail = () => {
     );
   }
 
-  if (error) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="text-red-500 text-center p-10">Lỗi: {error}</div>
-      </div>
-    );
-  }
+  // if (error) {
+  //   return (
+  //     <div className="flex justify-center items-center h-screen">
+  //       <div className="text-red-500 text-center p-10">Lỗi: {error}</div>
+  //     </div>
+  //   );
+  // }
 
   if (!job) {
     return (
@@ -124,7 +124,7 @@ const JobDetail = () => {
           <h1 className="text-3xl font-bold mb-2">{job.Title}</h1>
           <div className="flex flex-col gap-4 text-green-500">
             <p>
-              {job.Salary.toLocaleString()} VND/
+              {job.Salary.toLocaleString()} VND - {" "}
               {SalaryUnit[job.SalaryUnit as keyof typeof SalaryUnit] ||
                 job.SalaryUnit}
             </p>

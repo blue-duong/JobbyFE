@@ -14,6 +14,7 @@ import employersvg from "../../assets/svg/employer.svg";
 import defaultImg from "../../assets/carousel/2.png"
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
+
 const Home: React.FC = () => {
   const nav = useNavigate();
   const [featuredJobs, setFeaturedJobs] = useState<JobList_Response[]>([]);
@@ -56,6 +57,7 @@ const Home: React.FC = () => {
     };
     fetchData();
   }, []);
+ 
 
   // const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
   //   e.preventDefault();
@@ -64,6 +66,19 @@ const Home: React.FC = () => {
   // };
   const handleViewDetails = (jobId: number) => {
     nav(`/job/${jobId}`);
+  };
+  const getCategoryImage = (JobCategoryId?: number) => {
+    if (!JobCategoryId) {
+      console.warn("jobCategoryId undefined or empty!");
+      return defaultImg; // Ảnh mặc định
+    }
+
+    const category = jobCategories.find(
+      (cat) => cat.JobCategoryId === JobCategoryId
+    );
+
+    console.log("Category found:", category);
+    return category?.Image || defaultImg; // Nếu không tìm thấy thì trả về ảnh mặc định
   };
 
   return (
@@ -77,7 +92,7 @@ const Home: React.FC = () => {
       </div>
       <div className="container mx-auto py-16">
         <h2 className="text-3xl font-bold text-darkgreen mb-4">Sứ mệnh</h2>
-        <p className="text-2xl text-gray-700 mb-10">
+        <p className="text-xl text-gray-700 mb-10">
           Kết nối người lao động và nhà tuyển dụng lao động một cách dễ dàng
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -152,85 +167,84 @@ const Home: React.FC = () => {
       {/* Featured Jobs Section */}
       <div className="mt-20 px-2 xs:px-10">
         <div className="flex justify-center items-center mb-8">
-          <h2 className="text-4xl font-bold text-gray-800">Việc làm nổi bật</h2>
+        <h2 className="text-3xl font-bold text-darkgreen mb-4">Việc làm nổi bật</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8">
           {featuredJobs.map((job) => (
             <div
-            key={job.JobId}
-            className="border max-w-80 rounded-lg shadow-md flex flex-col transition-all duration-300 ease-in-out hover:shadow-lg group overflow-hidden"
-          >
-            <div className="mb-4">
-              <div className="flex items-center justify-center w-full h-60 overflow-hidden bg-gray-100 ">
-                <img
-                  src={job.CompanyLogo || defaultImg}
-                  alt={job.Title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300 ease-in-out"
-                />
-              </div>
-              <div className="mx-4 overflow-hidden">
-                <h3 className="text-xl font-semibold h-16 pt-2 max-w-full overflow-hidden text-ellipsis line-clamp-2">
-                  {job.Title}
-                </h3>
-                <div className="flex mt-4 items-center">
-                  <p className="text-gray-500">Lương:</p>
-                  <p className="ml-2 font-medium">
-                    {(job.Salary ?? 0).toLocaleString("en-US", {
-                      minimumFractionDigits: 0,
-                      useGrouping: true,
-                    })}{" "}
-                    VND - {SalaryUnit[ job.SalaryUnit as unknown as keyof typeof SalaryUnit] ?? "N/A"}
-                  </p>
+              key={job.JobId}
+              className="border max-w-80 rounded-lg shadow-md flex flex-col transition-all duration-300 ease-in-out hover:shadow-lg group overflow-hidden"
+            >
+              <div className="mb-4">
+                <div className="flex items-center justify-center w-full h-60 overflow-hidden bg-gray-100 ">
+                  <img
+                    src={getCategoryImage(Number(job.JobCategoryId))}
+                    alt={job.Title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300 ease-in-out"
+                  />
+                </div>
+
+                <div className="mx-4 overflow-hidden">
+                  <h3 className="text-xl font-semibold h-16 pt-2 max-w-full overflow-hidden text-ellipsis line-clamp-2">
+                    {job.Title}
+                  </h3>
+                  <div className="flex mt-4 items-center">
+                    <p className="text-gray-500">Lương:</p>
+                    <p className="ml-2 font-medium">
+                      {(job.Salary ?? 0).toLocaleString("en-US", {
+                        minimumFractionDigits: 0,
+                        useGrouping: true,
+                      })}{" "}
+                      VND - {SalaryUnit[job.SalaryUnit as unknown as keyof typeof SalaryUnit] ?? "N/A"}
+                    </p>
+                  </div>
                 </div>
               </div>
+              <div className="flex flex-wrap items-center mx-4 mb-4 text-gray-500">
+                <span className="whitespace-nowrap">Thời gian: &nbsp;</span>
+                <div className="inline-flex flex-wrap">
+                  <p className="font-medium text-black">{dayjs(job.DateFrom).format("DD/MM/YYYY")}</p>
+                  <span className="font-medium mx-2 text-black">-</span>
+                  <p className="font-medium text-black">{dayjs(job.DateTo).format("DD/MM/YYYY")}</p>
+                </div>
+              </div>
+
+
+              <div className="flex flex-col items-center sm:flex-row sm:justify-between px-4 mb-4 mt-auto">
+                <button
+                  className="bg-white text-sm md:text-md font-semibold text-bluelogo px-4 py-2 rounded-lg hover:bg-greenlogo hover:scale-105 transition duration-300 ease-in-out"
+                  onClick={() => handleViewDetails(job.JobId)}
+                >
+                  Xem chi tiết
+                </button>
+                <button
+                  className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 ease-in-out"
+                  onClick={() => handleApply(job.JobId)}
+                >
+                  Ứng tuyển ngay
+                </button>
+              </div>
+
             </div>
-          
-            <div className="flex flex-row mx-4 items-center mb-4 text-gray-500">
-              Thời gian: &nbsp;
-              <p className="font-medium text-black">
-                {dayjs(job.DateFrom).format("DD/MM/YYYY")}
-              </p>
-              <span className="font-medium mx-2 text-black">-</span>
-              <p className="font-medium text-black">
-                {dayjs(job.DateTo).format("DD/MM/YYYY")}
-              </p>
-            </div>
-          
-            <div className="flex flex-col items-center sm:flex-row sm:justify-between px-4 mb-4 mt-auto">
-              <button
-                className="bg-white text-sm md:text-md font-semibold text-bluelogo px-4 py-2 rounded-lg hover:bg-greenlogo hover:scale-105 transition duration-300 ease-in-out"
-                onClick={() => handleViewDetails(job.JobId)}
-              >
-                Xem chi tiết
-              </button>
-              <button
-                className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 ease-in-out"
-                onClick={() => handleApply(job.JobId)}
-              >
-                Ứng tuyển ngay
-              </button>
-            </div>
-            
-          </div>
-          
+
           ))}
         </div>
         <div className=" text-darkgreen hover:text-bluelogo hover:scale-105 transition duration-300 ease-in-out font-semibold text-lg mt-8">
-        <Link
+          <Link
             to="/tim-cong-viec"
             className=" "
           >
             Xem tất cả &rarr;
           </Link>
         </div>
-     
+
       </div>
       <section className="py-10 w-full">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl font-bold text-center mb-6">
-            Các danh mục công việc
-          </h2>
+        <h2 className="text-3xl font-bold text-darkgreen mb-4">Danh mục công việc</h2>
+        <p className="text-xl text-gray-700">Phân loại các công việc theo lĩnh vực, ngành nghề, đặc điểm chung </p>
+        <p className="text-xl text-gray-700 mb-8">giúp người tìm việc dễ dàng lựa chọn công việc phù hợp với kỹ năng và kinh nghiệm </p>
           <Swiper
             speed={1200}
             autoplay={{
@@ -261,7 +275,7 @@ const Home: React.FC = () => {
                   <img
                     src={category.Image}
                     alt={category.JobCategoryDescription}
-                    className="h-10 w-10 mb-4 rounded-full"
+                    className="h-16 w-16 mb-4 rounded-full"
                   />
                   <p>{category.JobCategoryName}</p>
                 </div>

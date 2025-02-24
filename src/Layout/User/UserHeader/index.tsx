@@ -79,7 +79,7 @@ const UserHeader: React.FC = () => {
             <Link
               key={path}
               to={path}
-              className={`transition-colors duration-200 ${isActive(path) ? 'text-green-600' : 'hover:text-green-600'}`}
+              className={`transition-colors duration-200 ${isActive(path) ? 'text-darkgreen' : 'hover:text-darkgreen'}`}
             >
               {label}
             </Link>
@@ -198,8 +198,8 @@ const UserHeader: React.FC = () => {
               to="/"
               className={
                 isActive("/")
-                  ? "text-green-600 font-semibold"
-                  : "hover:text-green-500"
+                  ? "text-darkgreen font-semibold"
+                  : "hover:text-darkgreen"
               }
               onClick={() => setIsMobileNavOpen(false)}
             >
@@ -210,8 +210,8 @@ const UserHeader: React.FC = () => {
               to="/tim-cong-viec"
               className={
                 isActive("/tim-cong-viec")
-                  ? "text-green-600 font-semibold"
-                  : "hover:text-green-500"
+                  ? "text-darkgreen font-semibold"
+                  : "hover:text-darkgreen"
               }
               onClick={() => setIsMobileNavOpen(false)}
             >
@@ -221,8 +221,8 @@ const UserHeader: React.FC = () => {
               to="/dang-tim-viec"
               className={
                 isActive("/dang-tim-viec")
-                  ? "text-green-600 font-semibold"
-                  : "hover:text-green-500"
+                  ? "text-darkgreen font-semibold"
+                  : "hover:text-darkgreen"
               }
               onClick={() => setIsMobileNavOpen(false)}
             >
@@ -232,8 +232,8 @@ const UserHeader: React.FC = () => {
               to="/dich-vu"
               className={
                 isActive("/dich-vu")
-                  ? "text-green-600 font-semibold"
-                  : "hover:text-green-500"
+                  ? "text-darkgreen font-semibold"
+                  : "hover:text-darkgreen"
               }
               onClick={() => setIsMobileNavOpen(false)}
             >
@@ -244,8 +244,8 @@ const UserHeader: React.FC = () => {
               to="/ve-chung-toi"
               className={
                 isActive("/ve-chung-toi")
-                  ? "text-green-600 font-semibold"
-                  : "hover:text-green-500"
+                  ? "text-darkgreen font-semibold"
+                  : "hover:text-darkgreen"
               }
               onClick={() => setIsMobileNavOpen(false)}
             >
@@ -257,8 +257,8 @@ const UserHeader: React.FC = () => {
                 to="/login"
                 className={
                   isActive("/login")
-                    ? "text-green-600 font-semibold xs:hidden"
-                    : "hover:text-green-500 xs:hidden"
+                    ? "text-darkgreen font-semibold xs:hidden"
+                    : "hover:text-darkgreen xs:hidden"
                 }
                 onClick={() => setIsMobileNavOpen(false)}           
                    >

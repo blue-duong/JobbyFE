@@ -3,7 +3,7 @@ import { JobType, SalaryUnit } from "./constant";
 export interface JobList_Response {
   JobId: number;
   Title: string;
-  JobCategoryName: string;
+  JobCategoryId: string;
   JobType: JobType;
   Salary?: number;
   DateFrom?: string;
