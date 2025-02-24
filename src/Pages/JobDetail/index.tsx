@@ -121,14 +121,16 @@ const JobDetail = () => {
       <div className="rounded-lg">
         {/* Header Section */}
         <div className="p-6 bg-white shadow-lg rounded-lg border-[2px] border-grey-300">
-          <h1 className="text-3xl font-bold mb-2">{job.Title}</h1>
-          <div className="flex flex-col gap-4 text-green-500">
+          <h1 className="text-3xl font-bold mb-4">{job.Title}</h1>
+          <div className="flex flex-col gap-2 text-black">
             <p>
+              <span className="text-black">Mức lương: </span>
               {job.Salary.toLocaleString()} VND - {" "}
               {SalaryUnit[job.SalaryUnit as keyof typeof SalaryUnit] ||
                 job.SalaryUnit}
             </p>
-            <p>{job.Location}</p>
+            <p> Địa điểm: {job.Location}</p>
+            <p>Danh mục: {job.JobCategoryName}</p>
             {/* <p>Hạn cuối: {new Date(job.DateFrom).toLocaleDateString()}</p> */}
           </div>
         </div>
@@ -156,9 +158,9 @@ const JobDetail = () => {
 
           {/* Right Section */}
           <div className="shadow-lg w-full xl:w-1/3 rounded-lg border-x">
-            <div className="bg-green-300 rounded-t-lg border-b border-green-300 flex items-center p-4">
+            <div className="bg-greenlogo rounded-t-lg border-b border-darkgreen flex items-center p-4">
               <img
-                src="https://cdn11.dienmaycholon.vn/filewebdmclnew/public/userupload/files/Image%20FP_2024/avatar-dep-cho-nam-4.jpg"
+                src={employer?.CompanyLogo || "https://res.cloudinary.com/dyilvah0c/image/upload/v1740412658/Jobby/ypyqifnte983migtz6lg.png"}
                 alt="Employer Avatar"
                 className="w-16 h-16 rounded-full object-cover mr-4"
               />
@@ -175,7 +177,7 @@ const JobDetail = () => {
                 {employer?.CompanyEmail || "Không có thông tin"}
               </p>
               <p>
-                <span className="font-bold">Phone:</span>{" "}
+                <span className="font-bold">Số điện thoại:</span>{" "}
                 {employer?.CompanyPhone || "Không có thông tin"}
               </p>
               <p>
@@ -185,7 +187,7 @@ const JobDetail = () => {
 
               <div className="mt-6">
                 <button
-                  className="bg-green-500 w-full text-white px-6 py-3 rounded-lg shadow-md hover:bg-green-600"
+                  className="bg-greenlogo w-full text-bluelogo font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-bluelogo hover:text-white hover:scale-105  transition duration-300 ease-in-out"
                   onClick={() => handleApply(job.JobId)}
                 >
                   Ứng tuyển ngay
