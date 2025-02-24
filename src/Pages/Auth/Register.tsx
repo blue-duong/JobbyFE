@@ -34,7 +34,7 @@ const Register: React.FC = () => {
       }
     } catch (error) {
       if (error instanceof Error) {
-       alert("Đã có lỗi xảy ra!")
+        alert("Đã có lỗi xảy ra!")
       } else {
         setError("Đã có lỗi xảy ra trong quá trình đăng ký!");
       }
@@ -42,8 +42,8 @@ const Register: React.FC = () => {
   };
 
   return (
-    <div className="pt-20 min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
+    <div className="pt-20 min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 to-blue-200 pb-6">
+      <div className="bg-white shadow-lg rounded-lg p-8 max-w-xl w-full">
         <h1 className="text-3xl font-bold mb-4 text-gray-800 text-center">
           Đơn đăng ký thành viên
         </h1>
@@ -52,8 +52,8 @@ const Register: React.FC = () => {
         </p>
 
         <form onSubmit={RegisterHandler}>
-          <div className="flex flex-row gap-2">
-            <div className="mb-4">
+          <div className="flex flex-row gap-4">
+            <div className="mb-4 flex-1">
               <label
                 htmlFor="LastName"
                 className="block text-gray-700 font-medium mb-2"
@@ -64,12 +64,12 @@ const Register: React.FC = () => {
                 type="text"
                 id="LastName"
                 name="LastName"
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-                placeholder="Nhập họ của bạn"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
+                placeholder="Nhập họ của bạn"
               />
             </div>
 
-            <div className="mb-4">
+            <div className="mb-4 flex-1">
               <label
                 htmlFor="FirstName"
                 className="block text-gray-700 font-medium mb-2"
@@ -80,11 +80,12 @@ const Register: React.FC = () => {
                 type="text"
                 id="FirstName"
                 name="FirstName"
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Nhập tên của bạn"
               />
             </div>
           </div>
+
 
           <div className="mb-4">
             <label
@@ -97,7 +98,7 @@ const Register: React.FC = () => {
               type="text"
               id="Username"
               name="Username"
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="Nhập tên đăng nhập của bạn"
             />
           </div>
@@ -113,7 +114,7 @@ const Register: React.FC = () => {
               type="email"
               id="Email"
               name="Email"
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="Nhập địa chỉ email của bạn"
             />
             <small className="text-gray-500">
@@ -132,7 +133,7 @@ const Register: React.FC = () => {
               type="password"
               id="Password"
               name="Password"
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="(Tối thiểu 6 ký tự)"
               minLength={6}
               required
@@ -150,7 +151,7 @@ const Register: React.FC = () => {
               type="tel"
               id="Phone"
               name="Phone"
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="Nhập số điện thoại của bạn"
             />
             <small className="text-gray-500">
@@ -202,7 +203,7 @@ const Register: React.FC = () => {
               type="date"
               id="birthDate"
               name="birthDate"
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               required
             />
           </div>
@@ -240,7 +241,7 @@ const Register: React.FC = () => {
           </div>  */}
 
           <button
-            className="w-full py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-black transition duration-300"
+            className="w-full py-3 bg-greenlogo text-bluelogo rounded-lg font-medium hover:bg-bluelogo hover:text-white transition duration-300"
             type="submit"
           >
             Đăng ký ngay
@@ -249,11 +250,11 @@ const Register: React.FC = () => {
 
         <p className="text-center mt-6 text-gray-500 text-sm">
           Khi nhấp vào Đăng ký, bạn đồng ý với{" "}
-          <a href="/chinh-sach" className="text-green-500 hover:underline">
+          <a href="/chinh-sach" className="text-darkgreen hover:underline">
             Điều khoản và Điều kiện
           </a>{" "}
           &{" "}
-          <a href="/bao-mat" className="text-green-500 hover:underline">
+          <a href="/bao-mat" className="text-darkgreen hover:underline">
             Chính sách Bảo mật
           </a>{" "}
           của Jobby

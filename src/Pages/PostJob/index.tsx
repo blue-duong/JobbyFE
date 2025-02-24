@@ -190,7 +190,7 @@ const PostJob: React.FC = () => {
 
           <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="title" className="font-semibold text-gray-700">
+              <label htmlFor="title" className="block font-semibold text-gray-700 mb-2">
                 Tên công việc <span className="text-red-500">*</span>
               </label>
               <input
@@ -201,13 +201,13 @@ const PostJob: React.FC = () => {
                 value={formData.title}
                 onChange={handleChange}
                 required
-                className="w-full p-3 border rounded-md  focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-md  focus:outline-none focus:ring-1 focus:ring-darkgreen"
               />
             </div>
             <div>
               <label
                 htmlFor="description"
-                className="font-semibold text-gray-700"
+                className="block font-semibold text-gray-700 mb-2"
               >
                 Mô tả công việc
               </label>
@@ -216,7 +216,7 @@ const PostJob: React.FC = () => {
                 name="description"
                 value={formData.description}
                 onChange={handleChange}
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Nhập mô tả công việc"
                 rows={3}
               />
@@ -233,7 +233,7 @@ const PostJob: React.FC = () => {
                 name="requirements"
                 value={formData.requirements}
                 onChange={handleChange}
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Nhập yêu cầu công việc"
                 rows={3}
               />
@@ -250,7 +250,7 @@ const PostJob: React.FC = () => {
                 name="benefits"
                 value={formData.benefits}
                 onChange={handleChange}
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Nhập quyền lợi"
                 rows={3}
               />
@@ -273,7 +273,7 @@ const PostJob: React.FC = () => {
                       : ""
                   }
                   onChange={handleChange}
-                  className="w-full p-3 pr-16 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full p-3 pr-16 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                   placeholder="Nhập mức lương"
                   required
                 />
@@ -284,7 +284,7 @@ const PostJob: React.FC = () => {
                   name="salaryUnit"
                   value={formData.salaryUnit}
                   onChange={handleChange}
-                  className="ml-2 p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="ml-2 p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 >
                   {Object.entries(SalaryUnit).map(([key, value]) => (
                     <option key={key} value={key}>
@@ -308,7 +308,7 @@ const PostJob: React.FC = () => {
                 name="workingHours"
                 value={formData.workingHours}
                 onChange={handleChange}
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Ví dụ: 8:00 - 17:00"
               />
             </div>
@@ -326,7 +326,7 @@ const PostJob: React.FC = () => {
                 name="dateFrom"
                 value={formData.dateFrom}
                 onChange={handleChange}
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 required
               />
             </div>
@@ -345,7 +345,7 @@ const PostJob: React.FC = () => {
                 name="dateTo"
                 value={formData.dateTo}
                 onChange={handleChange}
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 required
               />
             </div>
@@ -358,7 +358,7 @@ const PostJob: React.FC = () => {
               </label>
               <select
                 name="location"
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-50"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-green-50"
                 onChange={handleChange}
                 value={formData.location}
               >
@@ -378,7 +378,7 @@ const PostJob: React.FC = () => {
                 Danh mục công việc<span className="text-red-500">*</span>
               </label>
               <select
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 value={selectedCategory || ""}
                 onChange={handleCategoryChange}
               >
@@ -401,8 +401,8 @@ const PostJob: React.FC = () => {
             </div> */}
             <button
               type="submit"
-              className={`w-full py-3 bg-green-500 text-white rounded-md font-medium ${
-                isSubmitting ? "opacity-50" : "hover:bg-green-600"
+              className={`w-full py-3 bg-greenlogo text-bluelogo rounded-md font-medium ${
+                isSubmitting ? "opacity-50" : "hover:bg-bluelogo hover:text-white hover:scale-105  transition duration-300 ease-in-out"
               } transition duration-300`}
               disabled={isSubmitting}
             >
@@ -418,7 +418,7 @@ const PostJob: React.FC = () => {
               </h2>
               <button
                 onClick={handleHomeRedirect}
-                className="bg-green-500 text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
+                className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
               >
                 Trở về trang chủ
               </button>
@@ -433,7 +433,7 @@ const PostJob: React.FC = () => {
               </h2>
               <button
                 onClick={handleLoginRedirect}
-                className="bg-green-500 text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
+                className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
               >
                 Đăng nhập
               </button>
@@ -449,7 +449,7 @@ const PostJob: React.FC = () => {
               </h2>
               <div className="flex justify-center">
                 <Link
-                  className="bg-green-500 text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600 text-center max-w-xs"
+                  className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600 text-center max-w-xs"
                   to="/dich-vu"
                 >
                   Đi đến Dịch vụ
@@ -467,7 +467,7 @@ const PostJob: React.FC = () => {
               </h2>
               <button
                 onClick={handleLogoutAndRedirect}
-                className="bg-green-500 text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
+                className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
               >
                 Đăng nhập lại
               </button>

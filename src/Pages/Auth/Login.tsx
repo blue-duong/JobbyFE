@@ -70,7 +70,7 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className=" pt-20 min-h-screen flex items-center justify-center">
+    <div className=" pt-16 min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 to-blue-200">
       <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
         <h1 className="text-3xl font-bold mb-4 text-gray-800 text-center">
           Đăng nhập tài khoản của bạn
@@ -91,7 +91,7 @@ const Login: React.FC = () => {
               type="text"
               name="Username"
               id="Username"
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="Email/Username"
             />
           </div>
@@ -108,11 +108,11 @@ const Login: React.FC = () => {
                 type="password"
                 id="Password"
                 name="Password"
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Nhập mật khẩu"
               />
               <span
-                className="absolute inset-y-0 right-3 flex items-center text-green-500 cursor-pointer"
+                className="absolute inset-y-0 right-3 flex items-center text-darkgreen cursor-pointer"
                 id="togglePassword"
                 onClick={togglePassword}
               >
@@ -128,13 +128,13 @@ const Login: React.FC = () => {
                 Ghi nhớ tôi
               </label>
             </div>
-            <a href="#" className="text-green-500 hover:underline">
+            <a href="#" className="text-darkgreen hover:underline">
               Quên mật khẩu?
             </a>
           </div>
 
           <button
-            className="w-full py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-black transition duration-300"
+            className="w-full py-3 bg-greenlogo text-bluelogo rounded-lg font-medium hover:bg-bluelogo hover:text-white transition duration-300"
             type="submit"
           >
             Đăng nhập
@@ -152,7 +152,7 @@ const Login: React.FC = () => {
 
         <div className="text-center mt-6">
           Bạn chưa có tài khoản?{" "}
-          <Link to="/register" className="text-green-500 hover:underline">
+          <Link to="/register" className="text-darkgreen hover:underline">
             Đăng ký ngay!
           </Link>
         </div>
