@@ -3,8 +3,8 @@ import React from "react";
 const Policy: React.FC = () => {
     return (
         <div>
-            <h2 className="text-2xl font-semibold text-darkgreen mt-20 flex justify-center uppercase">Chính sách</h2>
-            <h3 className="text-xl font-semibold text-darkgreen mt-4 p-6 uppercase flex justify-center">Thỏa thuận sử dụng</h3>
+            <h2 className="text-2xl font-semibold text-darkgreen mt-20 flex justify-center uppercase">Thỏa thuận sử dụng</h2>
+            {/* <h3 className="text-xl font-semibold text-darkgreen mt-4 p-6 uppercase flex justify-center">Thỏa thuận sử dụng</h3> */}
             <div className="max-w-6xl mx-auto bg-white p-6 mt-10 shadow-md rounded-lg">
                 <h4 className="text-2xl font-bold text-center text-darkgreen mb-4">Chấp Thuận Điều Khoản & Điều Kiện</h4>
                 <p className="text-gray-700 mb-4">Vui lòng đọc kỹ các Điều Khoản & Điều Kiện này trước khi truy nhập và sử dụng dịch vụ trên website đăng tuyển dụng Jobby.vn (sau đây gọi là “Website Jobby”) của Công ty trách nhiệm hữu hạn một thành viên Jobby (sau đây gọi là “Công ty”). Bằng việc truy cập và sử dụng Website Jobby, bạn (sau đây có thể được gọi là “bạn” hoặc “Khách hàng”, trừ phi ngữ cảnh yêu cầu khác đi) chấp thuận Điều Khoản & Điều Kiện này và đồng ý bị ràng buộc bởi các quy định về sử dụng Dịch vụ trên Website Jobby. Nếu bạn có bất kỳ câu hỏi nào về bản thỏa thuận này, vui lòng liên hệ chúng tôi qua email <a href="mailto:jobby.vieclammely@gmail.com" className="text-blue-500 hover:underline"> jobby.vieclammely@gmail.com</a> </p>
@@ -20,7 +20,7 @@ const Policy: React.FC = () => {
                 </p>
                 <p className="text-gray-700 mt-4">Công ty bảo lưu quyền từ chối cung cấp dịch vụ cho các cá nhân, tổ chức, mà theo quy định của pháp luật hoặc theo toàn quyền đánh giá của Công ty:
                 </p>
-                <ol className="list-disc list-decimal list-inside text-gray-700 mt-4">
+                <ol className="list-decimal list-inside text-gray-700 mt-4">
                     <li>Có hoạt động kinh doanh cùng lĩnh vực, ngành nghề với Công ty, bao gồm nhưng không giới hạn, các hoạt động kinh doanh dịch vụ việc làm thông qua website, ứng dụng thương mại điện tử bán hàng và/hoặc website, ứng dụng cung cấp dịch vụ thương mại điện tử (sàn giao dịch thương mại điện tử); và/hoặc</li>
                     <li>Vận hành, quản lý website, ứng dụng liên quan đến tuyển dụng, dịch vụ việc làm tương tự nền tảng website, ứng dụng của Công ty nhằm mục đích kinh doanh, thu lợi nhuận; và/hoặc
                     </li>
@@ -31,7 +31,7 @@ const Policy: React.FC = () => {
                 </ol>
                 <p className="text-gray-700 mt-4">Trường hợp, Công ty đã cung cấp dịch vụ cho bạn và/hoặc công ty bạn nhưng sau đó phát hiện ra bạn và/hoặc công ty bạn thuộc một trong các đối tượng mà Công ty từ chối cung cấp dịch vụ nêu trên, thì tùy theo quyết định của Công ty sẽ tiến hành:
                 </p>
-                <ol className="list-disc list-decimal  list-inside text-gray-700 mt-4" >
+                <ol className="list-decimal  list-inside text-gray-700 mt-4" >
                     <li>Chấm dứt cung cấp dịch vụ và thông báo cho Khách hàng,
                     </li>
                     <li>Gỡ bỏ toàn bộ tin đăng tuyển (nếu có),
@@ -42,10 +42,10 @@ const Policy: React.FC = () => {
                     </li>
                 </ol>
                 <h5 className="text-xl font-semibold text-darkgreen mt-6">Dịch Vụ Đặt Mua Và Thanh Toán</h5>
-                <ol className="list-disc list-decimal  list-inside text-gray-700 mt-4">
+                <ol className="list-decimal  list-inside text-gray-700 mt-4">
                     <li>Bạn có thể mua một hoặc nhiều gói dịch vụ có sẵn trong Danh sách Dịch vụ của Jobby thông qua Đơn đặt hàng và/hoặc Hợp đồng Dịch vụ.
                         <p>Nếu dịch vụ Khách hàng mua là Dịch vụ Đăng tuyển:</p>
-                        <ul className="list-disc list-inside text-gray-700 mt-4">
+                        <ul className="list-inside text-gray-700 mt-4">
                             <li>Vị trí đăng tuyển sẽ được đăng trên Website Jobby trong 30 (ba mươi) ngày kể từ ngày kích hoạt. Tiêu đề công việc không được thay đổi sau khi vị trí đăng tuyển đã được kích hoạt đăng trên Website Jobby.
                             </li>
                             <li>Mỗi vị trí đăng tuyển chỉ được bao gồm 01 (một) tiêu đề đăng tuyển cùng 01 (một) mô tả công việc và yêu cầu công việc.</li>
@@ -56,7 +56,7 @@ const Policy: React.FC = () => {
                     </li>
                 </ol>
                 <h5 className="text-xl font-semibold text-darkgreen mt-6">Điều Khoản Về Sử Dụng Dịch Vụ</h5>
-                <ol className="list-disc list-decimal  list-inside text-gray-700 mt-4">
+                <ol className="list-decimal list-inside text-gray-700 mt-4">
                     <li>Sau khi bạn đã thanh toán Phí Dịch vụ và/hoặc kích hoạt các Dịch vụ đã đặt mua, chúng tôi sẽ không chấp nhận bất kỳ yêu cầu tạm ngưng hoặc hủy bỏ các Dịch vụ đã đặt mua, hoặc hoàn Phí Dịch vụ, hoặc thay đổi dịch vụ.
                     </li>
                     <li>Bạn sẽ tự tạo một tài khoản với mật khẩu để sử dụng dịch vụ trên Website Jobby.
@@ -73,7 +73,7 @@ const Policy: React.FC = () => {
                 </p>
                 <p  className="text-gray-700 mt-4">Đạo đức người sử dụng. Khi sử dụng Dịch vụ của Jobby và truy cập vào Website Jobby, bạn nhận thức đầy đủ các điều cấm sau:
                 </p>
-                <ol className="list-disc list-decimal  list-inside text-gray-700 mt-4">
+                <ol className="list-decimal list-inside text-gray-700 mt-4">
                     <li>Chống Nhà nước Cộng hoà xã hội chủ nghĩa Việt Nam, phá hoại khối đoàn kết toàn dân, tuyên truyền, xuyên tạc, kích động hoặc cung cấp thông chống phá Nhà nước Việt Nam;
                     </li>
                     <li>Kích động bạo lực, tuyên truyền chiến tranh xâm lược, gây hận thù giữa các dân tộc và nhân dân các nước, kích động dâm ô, đồi trụy, tội ác, tệ nạn xã hội, mê tín dị đoan, phá hoại thuần phong mỹ tục của dân tộc;

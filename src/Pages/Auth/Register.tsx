@@ -253,7 +253,7 @@ const Register: React.FC = () => {
             Điều khoản và Điều kiện
           </a>{" "}
           &{" "}
-          <a href="#" className="text-green-500 hover:underline">
+          <a href="/bao-mat" className="text-green-500 hover:underline">
             Chính sách Bảo mật
           </a>{" "}
           của Jobby

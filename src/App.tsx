@@ -16,6 +16,7 @@ import PaymentFail from "./Pages/PaymentStatus/PaymentFail";
 import ChatPage from "./Pages/Chat";
 import AboutUs from "./Pages/AboutUs";
 import Policy from "./Pages/Policy";
+import Security from "./Pages/Security";
 // import AdminLayout from "./Components/Admin/Layout";
 // import Dashboard from "./Pages/Admin/Dashboard";
 // import AdminUsers from "./Pages/Admin/Users";
@@ -51,6 +52,7 @@ const App = () => {
         <Route path="ve-chung-toi" element={<AboutUs />} />
         <Route path="*" element={<Page404 />} />
         <Route path="chinh-sach" element={<Policy />} />
+        <Route path="bao-mat" element={<Security/>}/>
       </Route>
     </Routes>
   );
