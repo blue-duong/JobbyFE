@@ -96,8 +96,6 @@ const NotificationBell: React.FC<{ userId: number }> = ({ userId }) => {
       setNotifications((prev) =>
         prev.map((noti) => ({ ...noti, IsRead: true }))
       );
-
-      console.log("Tất cả thông báo đã được đánh dấu là đã đọc.");
     } catch (error) {
       console.error("Lỗi khi đánh dấu tất cả thông báo:", error);
     }

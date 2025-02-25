@@ -97,7 +97,7 @@ const JobList: React.FC = () => {
       (cat) => cat.JobCategoryId === JobCategoryId
     );
 
-    console.log("Category found:", category);
+    // console.log("Category found:", category);
     return category?.Image || defaultImg; // Nếu không tìm thấy thì trả về ảnh mặc định
   };
   return (

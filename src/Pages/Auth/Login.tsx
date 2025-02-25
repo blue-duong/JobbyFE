@@ -26,9 +26,9 @@ const Login: React.FC = () => {
     try {
       const formData = new FormData(e.currentTarget);
       const response = (await API_LOGIN(formData)) as unknown as Login_Response;
-      if (response && response.Token) {
-        setSuccess("Chúc mừng bạn đăng nhập thành công nhé!");
-        localStorage.setItem("Token", response.Token);
+      if (response) {
+         setSuccess(String(response.Message) );
+        localStorage.setItem("Token",String(response.Token));
         localStorage.setItem("User", JSON.stringify(response.User));
         setState((prevState) => ({
           ...prevState,
@@ -39,12 +39,7 @@ const Login: React.FC = () => {
         setTimeout(() => {
           window.location.href = "/";
         }, 5000);
-      } else {
-        setError(
-          response.Message ||
-            "Tiếc quá nhưng mà có sai sót gì rồi, bạn thử kiểm tra lại xem nhé :(("
-        );
-      }
+      } 
     } catch (error) {
       if (error instanceof Error) {
         setError(error.message);

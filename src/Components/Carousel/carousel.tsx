@@ -3,14 +3,10 @@ import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
-const carousel1 = new URL("../../assets/carousel/1.png", import.meta.url)
-  .href;
-const carousel2 = new URL("../../assets/carousel/2.png", import.meta.url)
-  .href;
-const carousel3 = new URL("../../assets/carousel/3.png", import.meta.url)
-  .href;
-const carousel4 = new URL("../../assets/carousel/4.png", import.meta.url)
-  .href;
+const carousel1 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740459995/Jobby/rhadhbwleajjys5ufk5u.png"
+const carousel2 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740459831/Jobby/qqlsdugv3mchnx0vew9v.png"
+const carousel3 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740459830/Jobby/gjznzwh4dcwmclsrovyr.png"
+const carousel4 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740460168/Jobby/g9pcclsjmkcfrhlwvodu.png"
 // const carousel5 = new URL("../../assets/carousel/IMG_7626.JPG", import.meta.url)
 //   .href;
 

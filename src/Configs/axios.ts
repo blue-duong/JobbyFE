@@ -2,6 +2,7 @@ import axios, { AxiosError } from "axios";
 import { API_BASE_URL } from "../Types/constant";
 
 interface AxiosApiResponse<T> {
+  isSuccess: boolean;
   data: T | null;
   error: object | null;
 }
@@ -19,12 +20,13 @@ const AxiosApi = {
     try {
       const response = await api.get<T>(url, { params });
       if (response.status === 200) {
-        return { data: response.data, error: null };
+        return { isSuccess: true, data: response.data, error: null };
       } else {
-        return { data: null, error: null };
+        return { isSuccess: false, data: null, error: null };
       }
     } catch (error) {
       return {
+        isSuccess: false,
         data: null,
         error: error as AxiosError,
       };
@@ -35,13 +37,14 @@ const AxiosApi = {
     try {
       const response = await api.post<T>(url, data);
       if (response.status === 201 || response.status === 200) {
-        return { data: response.data, error: null };
+        return { isSuccess: true, data: response.data, error: null };
       } else {
-        return { data: null, error: null };
+        return { isSuccess: false, data: null, error: null };
       }
     } catch (error) {
       return {
-        data: null,
+        isSuccess: false,
+        data: (error as AxiosError).response?.data as T,
         error: error as AxiosError,
       };
     }
@@ -51,12 +54,13 @@ const AxiosApi = {
     try {
       const response = await api.put<T>(url, data);
       if (response.status === 200) {
-        return { data: response.data, error: null };
+        return { isSuccess: true, data: response.data, error: null };
       } else {
-        return { data: null, error: null };
+        return { isSuccess: false, data: null, error: null };
       }
     } catch (error) {
       return {
+        isSuccess: false,
         data: null,
         error: error as AxiosError,
       };
@@ -67,12 +71,13 @@ const AxiosApi = {
     try {
       const response = await api.patch<T>(url, data);
       if (response.status === 200) {
-        return { data: response.data, error: null };
+        return { isSuccess: true, data: response.data, error: null };
       } else {
-        return { data: null, error: null };
+        return { isSuccess: false, data: null, error: null };
       }
     } catch (error) {
       return {
+        isSuccess: false,
         data: null,
         error: error as AxiosError,
       };
@@ -83,12 +88,13 @@ const AxiosApi = {
     try {
       const response = await api.delete<T>(url);
       if (response.status === 200) {
-        return { data: response.data, error: null };
+        return { isSuccess: true, data: response.data, error: null };
       } else {
-        return { data: null, error: null };
+        return { isSuccess: false, data: null, error: null };
       }
     } catch (error) {
       return {
+        isSuccess: false,
         data: null,
         error: error as AxiosError,
       };

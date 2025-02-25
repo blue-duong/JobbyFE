@@ -8,6 +8,7 @@ export interface Register_Response {
   Message?: string;
   Status?: number;
   Token?: string;
+  
   User?: {
     Email?: string;
     FullName?: string;
@@ -22,21 +23,21 @@ const Register: React.FC = () => {
 
   const RegisterHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(e.currentTarget);
+    // console.log(e.currentTarget);
     try {
       const formData = new FormData(e.currentTarget);
       const response = (await API_REGISTER(
         formData
-      )) as unknown as Register_Response;
+      )) as any;
       if (response) {
-        setSuccess("Chào mừng bạn đã trở thành một thành viên của Jobby nhé");
+        setSuccess(response?.Message);
         nav("/login");
-      }
+      } 
     } catch (error) {
       if (error instanceof Error) {
-        alert("Đã có lỗi xảy ra!")
+        setError(error.message);
       } else {
-        setError("Đã có lỗi xảy ra trong quá trình đăng ký!");
+        setError("An unknown error occurred");
       }
     }
   };
@@ -66,6 +67,7 @@ const Register: React.FC = () => {
                 name="LastName"
                 className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Nhập họ của bạn"
+                required
               />
             </div>
 
@@ -82,6 +84,7 @@ const Register: React.FC = () => {
                 name="FirstName"
                 className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
                 placeholder="Nhập tên của bạn"
+                required
               />
             </div>
           </div>
@@ -100,6 +103,7 @@ const Register: React.FC = () => {
               name="Username"
               className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="Nhập tên đăng nhập của bạn"
+              required
             />
           </div>
 
@@ -116,6 +120,7 @@ const Register: React.FC = () => {
               name="Email"
               className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="Nhập địa chỉ email của bạn"
+              required
             />
             <small className="text-gray-500">
               Thông báo việc làm sẽ được gửi đến email này
@@ -153,6 +158,7 @@ const Register: React.FC = () => {
               name="Phone"
               className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
               placeholder="Nhập số điện thoại của bạn"
+              required
             />
             <small className="text-gray-500">
               Người tuyển dụng sẽ liên lạc với bạn qua số này
