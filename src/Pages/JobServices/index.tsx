@@ -11,7 +11,6 @@ import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
 import {
   API_GET_PAYMENT_PAYOS,
-  API_GET_PAYMENT_VNPAY,
 } from "../../Service/PaymentAPI";
 
 const JobServices: React.FC = () => {
@@ -71,17 +70,18 @@ const JobServices: React.FC = () => {
           } else {
             setError("Failed to generate payment link. Please try again.");
           }
-        } else {
-          response = (await API_GET_PAYMENT_VNPAY(
-            formData
-          )) as unknown as PaymentResponse;
+        } 
+        // else {
+        //   response = (await API_GET_PAYMENT_VNPAY(
+        //     formData
+        //   )) as unknown as PaymentResponse;
 
-          if (response.paymentUrl) {
-            openCheckoutPopup(response.paymentUrl, "Thanh toán VNPay");
-          } else {
-            setError("Failed to generate payment link. Please try again.");
-          }
-        }
+        //   if (response.paymentUrl) {
+        //     openCheckoutPopup(response.paymentUrl, "Thanh toán VNPay");
+        //   } else {
+        //     setError("Failed to generate payment link. Please try again.");
+        //   }
+        // }
       } catch (error) {
         console.error("Payment error:", error);
         setError("Error processing payment. " + error + ". Please try again.");

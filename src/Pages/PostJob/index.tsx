@@ -418,7 +418,7 @@ const PostJob: React.FC = () => {
               </h2>
               <button
                 onClick={handleHomeRedirect}
-                className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
+                className="bg-greenlogo text-bluelogo w-full py-2 rounded-lg font-semibold  hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300"
               >
                 Trở về trang chủ
               </button>
@@ -433,7 +433,7 @@ const PostJob: React.FC = () => {
               </h2>
               <button
                 onClick={handleLoginRedirect}
-                className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
+                className="bg-greenlogo text-bluelogo w-full py-2 rounded-lg font-semibold  hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300"
               >
                 Đăng nhập
               </button>
@@ -449,7 +449,7 @@ const PostJob: React.FC = () => {
               </h2>
               <div className="flex justify-center">
                 <Link
-                  className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600 text-center max-w-xs"
+                  className="bg-greenlogo text-bluelogo w-full py-2 rounded-lg font-semibold  hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 text-center max-w-xs"
                   to="/dich-vu"
                 >
                   Đi đến Dịch vụ
@@ -467,7 +467,7 @@ const PostJob: React.FC = () => {
               </h2>
               <button
                 onClick={handleLogoutAndRedirect}
-                className="bg-darkgreen text-white w-full py-2 rounded-lg font-semibold hover:bg-green-600"
+                className="bg-greenlogo text-bluelogo w-full py-2 rounded-lg font-semibold  hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300"
               >
                 Đăng nhập lại
               </button>
