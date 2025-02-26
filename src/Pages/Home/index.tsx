@@ -14,7 +14,6 @@ import employersvg from "../../assets/svg/employer.svg";
 import defaultImg from "../../assets/carousel/2.png"
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
-
 const Home: React.FC = () => {
   const nav = useNavigate();
   const [featuredJobs, setFeaturedJobs] = useState<JobList_Response[]>([]);

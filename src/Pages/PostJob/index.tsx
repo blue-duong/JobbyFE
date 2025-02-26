@@ -170,13 +170,15 @@ const PostJob: React.FC = () => {
   };
   const handleLogoutAndRedirect = () => {
     logout();
-    navigate("/login");
+    setTimeout(() => {
+      window.location.href = "/login";
+    },100 );
   };
   if (loading) return <div>Loading...</div>;
 
   return (
-    <div className="min-h-screen pt-20 flex items-center justify-center bg-gray-100">
-      <div className="bg-white shadow-lg rounded-lg overflow-hidden w-full max-w-6xl grid grid-cols-1 md:grid-cols-2">
+    <div className="min-h-screen pt-20 flex items-center justify-center bg-gray-100 bg-gradient-to-br from-green-100 to-blue-200">
+      <div className="bg-white shadow-lg rounded-lg overflow-hidden w-full max-w-4xl">
         {/* Left Side - Form */}
         <div className="p-10">
           <h1 className="text-3xl font-bold text-gray-900 text-center">
@@ -346,7 +348,6 @@ const PostJob: React.FC = () => {
                 value={formData.dateTo}
                 onChange={handleChange}
                 className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
-                required
               />
             </div>
             <div className="mb-4">
@@ -475,7 +476,7 @@ const PostJob: React.FC = () => {
           </div>
         )}
         {/* Right Side - Testimonials */}
-        <div
+        {/* <div
           id="parent-container"
           className="bg-gradient-to-br from-green-100 to-blue-200 md:flex flex-col items-center justify-center p-10 flex"
         >
@@ -516,7 +517,7 @@ const PostJob: React.FC = () => {
               </p>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

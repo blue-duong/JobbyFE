@@ -13,14 +13,14 @@ const UserHeader: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const mobileNavRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    const hasReloaded = sessionStorage.getItem("hasReloaded");
+  // useEffect(() => {
+  //   const hasReloaded = sessionStorage.getItem("hasReloaded");
 
-    if (!hasReloaded) {
-      sessionStorage.setItem("hasReloaded", "true");
-      navigate("/login", { replace: true }); // Chuyển hướng về chính nó
-    }
-  }, [navigate]);
+  //   if (!hasReloaded) {
+  //     sessionStorage.setItem("hasReloaded", "true");
+  //     navigate("/login", { replace: true }); // Chuyển hướng về chính nó
+  //   }
+  // }, [navigate]);
   const handleLogout = () => {
     logout();
     navigate("/login");
