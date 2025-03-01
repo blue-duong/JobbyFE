@@ -60,7 +60,8 @@ const JobServices: React.FC = () => {
         );
 
         var response: PaymentResponse;
-        if (paymentMethod === "PayOS") {
+        // if (paymentMethod === "PayOS") 
+          {
           response = (await API_GET_PAYMENT_PAYOS(
             formData
           )) as unknown as PaymentResponse;

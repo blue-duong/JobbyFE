@@ -52,10 +52,25 @@ const UserFooter: React.FC = () => {
         </div>
 
         {/* Column 3 - Icon */}
-        <div className="flex justify-center md:justify-end">
+        {/* <div className="flex justify-center md:justify-end">
           <img src={PlaneIcon} alt="Paper Plane" className="h-20 w-20" />
-        </div>
+        </div> */}
+        <div className="flex items-center space-x-3 text-white bg-black p-4">
+        <span className="text-lg">Kết nối với chúng tôi:</span>
+
+        {/* Facebook */}
+        <a href="https://www.facebook.com/profile.php?id=61563060067339" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook" className="w-8 h-8 object-contain" />
+        </a>
+
+        {/* TikTok */}
+        <a href="https://www.tiktok.com/@jobby040824" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn-icons-png.flaticon.com/512/3046/3046126.png" alt="TikTok" className="w-8 h-8 object-contain" />
+        </a>
       </div>
+      </div>
+
+      
 
       <div className="border-t border-gray-700 mt-6 pt-6">
         <div className="flex justify-between items-center px-6">

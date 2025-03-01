@@ -2,6 +2,8 @@
 import { Outlet, useLocation } from "react-router-dom";
 import UserHeader from "./UserHeader";
 import UserFooter from "./UserFooter";
+import MessengerButton from "../../Components/Redirect/messenger";
+import ZaloButton from "../../Components/Redirect/zalo"
 const UserLayout = () => {
   const location = useLocation();
 
@@ -14,7 +16,10 @@ const UserLayout = () => {
       <main className="flex-grow">
         <Outlet />
       </main>
+      {!isChatPage && <MessengerButton/>}
+      {!isChatPage && <ZaloButton/>}
       {/* Render Footer only if not on the chat page */}
+
       {!isChatPage && <UserFooter />}
     </div>
   );

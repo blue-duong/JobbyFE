@@ -177,7 +177,7 @@ const PostJob: React.FC = () => {
   if (loading) return <div>Loading...</div>;
 
   return (
-    <div className="min-h-screen pt-20 flex items-center justify-center bg-gray-100 bg-gradient-to-br from-green-100 to-blue-200">
+    <div className="min-h-screen pt-20 flex items-center justify-center bg-gray-100 bg-gradient-to-br from-green-100 to-blue-200 pb-6">
       <div className="bg-white shadow-lg rounded-lg overflow-hidden w-full max-w-4xl">
         {/* Left Side - Form */}
         <div className="p-10">
