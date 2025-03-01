@@ -2,7 +2,7 @@ import React from "react";
 
 const MessengerButton: React.FC = () => {
     const goToMessenger = () => {
-        window.open("https://www.facebook.com/messages/t/393634817164067", "_blank");
+        window.open("https://m.me/61563060067339", "_blank");
     };
 
     return (
