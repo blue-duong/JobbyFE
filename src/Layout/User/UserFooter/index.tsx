@@ -1,5 +1,5 @@
 import React from "react";
-import PlaneIcon from "../../../assets/PaperPlane.png";
+
 const UserFooter: React.FC = () => {
   return (
     <footer className="bg-black text-white py-10">
