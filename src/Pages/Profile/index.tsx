@@ -161,7 +161,8 @@ const Profile: React.FC = () => {
           await API_UPDATE_EMPLOYEE(formData);
         } else if (userType === "Employer" && profile) {
           Object.entries(profile).forEach(([key, value]) => {
-            if (value !== null && value !== undefined) {
+            if (value !== null && value !== undefined)
+               {
               formData.append(key, value as Blob);
             }
           });

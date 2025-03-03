@@ -78,7 +78,7 @@ const ManageJobs: React.FC = () => {
     return <div className="text-red-500 text-center p-10">{error}</div>;
 
   return (
-    <div className="mt-5 pt-20 min-h-screen flex flex-col items-center bg-gray-100">
+    <div className="mt-5 pt-20 min-h-screen flex flex-col items-center bg-gray-100 ">
       {jobs.length === 0 ? (
         <p className="text-lg text-gray-600">No jobs posted yet.</p>
       ) : (

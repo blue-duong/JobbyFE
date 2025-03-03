@@ -108,7 +108,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
           Chưa có ứng viên nào apply vào công việc này.
         </p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-6xl p-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-6xl p-4 max-h-full max-h-[70vh] overflow-y-auto">
           {filteredApplicants.map((applicant) => (
             <div
               key={applicant.JobApplyId}
