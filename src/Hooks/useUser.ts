@@ -45,6 +45,7 @@ const useUser = () => {
     localStorage.removeItem("User");
     localStorage.removeItem("Token");
     setState({ user: null, loading: false, error: null });
+
   };
 
   return { ...state, logout, setState };

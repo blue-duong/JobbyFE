@@ -3,17 +3,19 @@ import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
-const carousel1 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740459995/Jobby/rhadhbwleajjys5ufk5u.png"
-const carousel2 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740459831/Jobby/qqlsdugv3mchnx0vew9v.png"
-const carousel3 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740459830/Jobby/gjznzwh4dcwmclsrovyr.png"
-const carousel4 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740460168/Jobby/g9pcclsjmkcfrhlwvodu.png"
-const carousel5 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1740820032/Jobby/ogzxiccsxlejc61v1rgm.png"
+const carousel1 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1741091210/Jobby/ynm9xjstaeezcsxe3apz.png"
+const carousel2 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1741091192/Jobby/amschucq8m684zarvceq.png"
+const carousel3 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1741091183/Jobby/x4nqsbofw2aflxlytyvf.png"
+const carousel4 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1741091157/Jobby/en1jf2ekfwq0uxemcdkn.png"
+const carousel5 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1741091118/Jobby/ld2wfotw2mzoj17yz9ye.png"
+const carousel6 = "https://res.cloudinary.com/dyilvah0c/image/upload/v1741091115/Jobby/g0qsp13xh8ecgnl9o5ru.png"
 const images = [
   carousel1,
   carousel2,
   carousel3, 
   carousel4, 
-  carousel5
+  carousel5,
+  carousel6
 ];
 
 export default function Carousel() {

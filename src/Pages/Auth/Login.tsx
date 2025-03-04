@@ -38,7 +38,7 @@ const Login: React.FC = () => {
         }));
         setTimeout(() => {
           window.location.href = "/";
-        }, 5000);
+        }, 3000);
       } 
     } catch (error) {
       if (error instanceof Error) {

@@ -23,7 +23,10 @@ const UserHeader: React.FC = () => {
   // }, [navigate]);
   const handleLogout = () => {
     logout();
-    navigate("/login");
+    setTimeout(() => {
+      window.location.href = "/login";
+    }, 100);
+ 
   };
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

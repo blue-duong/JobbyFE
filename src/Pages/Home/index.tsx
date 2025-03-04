@@ -14,12 +14,24 @@ import employersvg from "../../assets/svg/employer.svg";
 import defaultImg from "../../assets/carousel/2.png"
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
+import JobPostBanner from "../../Components/Carousel/JobPostBanner";
+import { ProfileUser } from "../../Types/user";
+import { API_GET_USER_PROFILE } from "../../Service/UserAPI";
+import JobFindBanner from "../../Components/Carousel/JobFindBanner";
 const Home: React.FC = () => {
   const nav = useNavigate();
   const [featuredJobs, setFeaturedJobs] = useState<JobList_Response[]>([]);
   const [jobCategories, setJobCategories] = useState<JobCategory_Response[]>(
     []
   );
+  const [profile, setProfile] = useState<ProfileUser | null>(null);
+
+  const [userType, setUserType] = useState<"Employee" | "Employer" | null>(
+    null
+  );
+  const loggedInUserId = JSON.parse(
+    localStorage.getItem("User") || "{}"
+  ).UserId;
   const { setError } = useError();
   const { setSuccess } = useSuccess();
   const handleApply = async (jobId: number) => {
@@ -56,7 +68,25 @@ const Home: React.FC = () => {
     };
     fetchData();
   }, []);
- 
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const userProfileData: ProfileUser = await API_GET_USER_PROFILE(
+          loggedInUserId ? Number(loggedInUserId) : undefined
+        );
+        setProfile(userProfileData);
+        if (userProfileData?.UserType === "Employee") {
+          setUserType("Employee");
+        } else {
+          setUserType("Employer");
+        }
+      } catch (error) {
+       setUserType(null)
+      }
+    };
+    fetchProfile();
+  }, [loggedInUserId, userType]);
+
 
   // const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
   //   e.preventDefault();
@@ -130,43 +160,13 @@ const Home: React.FC = () => {
           ))}
         </div>
       </div>
-      {/* <img src={logo} alt="logo" className="mt-6 max-w-40 mb-[-60px] " />
-      <p className="text-3xl font-bold text-gray-800 mt-2 font-big-shoulders ">
-        Việc làm mê ly
-      </p>
-      <p className="text-gray-500 mt-2">
-        Uy tín - Tận tâm - Nhanh chóng - Thuận tiện
-      </p> */}
+      {userType === "Employer" ? <JobPostBanner />: <JobFindBanner/> }
+      
 
-      {/* Search Bar */}
-      {/* <form onSubmit={handleSearch} className="relative mt-8 w-full max-w-2xl">
-        <input
-          type="text"
-          placeholder="Tên công việc"
-          className="w-full h-14 px-6 pl-12 rounded-full border border-gray-300 focus:outline-none focus:border-green-500"
-        /> */}
-      {/* <img
-          src={}
-          alt="search icon"
-          className="absolute left-4 top-3 h-8 w-8 text-gray-500"
-        /> */}
-      {/* <button className="absolute right-2 top-2 h-10 px-6 bg-green-500 text-white font-semibold rounded-full hover:scale-105 transition duration-300 hover:bg-black">
-          Tìm
-        </button>
-      </form> */}
-      {/* Job People Illustration */}
-      {/* <div className="mt-10 px-6">
-       
-        <img
-          src={jobImage}
-          alt="Jobs People"
-          className="w-full max-w-[60rem] mx-auto h-auto"
-        />
-      </div> */}
       {/* Featured Jobs Section */}
       <div className="mt-20 px-2 xs:px-10">
         <div className="flex justify-center items-center mb-8">
-        <h2 className="text-3xl font-bold text-darkgreen mb-4">Việc làm nổi bật</h2>
+          <h2 className="text-3xl font-bold text-darkgreen mb-4">Việc làm nổi bật</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8">
@@ -241,9 +241,9 @@ const Home: React.FC = () => {
       </div>
       <section className="py-10 w-full">
         <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl font-bold text-darkgreen mb-4">Danh mục công việc</h2>
-        <p className="text-xl text-gray-700">Phân loại các công việc theo lĩnh vực, ngành nghề, đặc điểm chung </p>
-        <p className="text-xl text-gray-700 mb-8">giúp người tìm việc dễ dàng lựa chọn công việc phù hợp với kỹ năng và kinh nghiệm </p>
+          <h2 className="text-3xl font-bold text-darkgreen mb-4">Danh mục công việc</h2>
+          <p className="text-xl text-gray-700">Phân loại các công việc theo lĩnh vực, ngành nghề, đặc điểm chung </p>
+          <p className="text-xl text-gray-700 mb-8">giúp người tìm việc dễ dàng lựa chọn công việc phù hợp với kỹ năng và kinh nghiệm </p>
           <Swiper
             speed={1200}
             autoplay={{
