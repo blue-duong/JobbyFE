@@ -171,7 +171,7 @@ const Register: React.FC = () => {
             <div className="flex space-x-4">
               <label className="flex items-center">
                 <input
-                  name="UserGender"
+                  name="Gender"
                   type="radio"
                   value="Male"
                   className="mr-2"
@@ -180,7 +180,7 @@ const Register: React.FC = () => {
               </label>
               <label className="flex items-center">
                 <input
-                  name="UserGender"
+                  name="Gender"
                   type="radio"
                   value="Female"
                   className="mr-2"
@@ -189,7 +189,7 @@ const Register: React.FC = () => {
               </label>
               <label className="flex items-center">
                 <input
-                  name="UserGender"
+                  name="Gender"
                   type="radio"
                   value="Other"
                   className="mr-2"
@@ -200,22 +200,21 @@ const Register: React.FC = () => {
           </div>
           <div className="mb-4">
             <label
-              htmlFor="birthDate"
+              htmlFor="BirthDay"
               className="block text-gray-700 font-medium mb-2"
             >
               Ngày sinh
             </label>
             <input
               type="date"
-              id="birthDate"
-              name="birthDate"
+              id="BirthDay"
+              name="BirthDay"
               className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
-              required
             />
           </div>
           <div className="mb-7">
             <label className="block text-gray-700 font-medium mb-4">
-              Bạn muốn đăng ký với vai trò:
+              Bạn muốn đăng ký với vai trò:<span className="text-red-500">*</span>
             </label>
             <div className="flex space-x-4">
               <label className="flex items-center">
@@ -224,6 +223,8 @@ const Register: React.FC = () => {
                   type="radio"
                   value="Employee"
                   className="mr-2"
+                  required
+  
                 />
                 Người tìm việc
               </label>
@@ -233,6 +234,8 @@ const Register: React.FC = () => {
                   type="radio"
                   value="Employer"
                   className="mr-2"
+                  required
+                 
                 />
                 Người tuyển dụng
               </label>

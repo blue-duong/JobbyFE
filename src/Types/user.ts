@@ -21,6 +21,7 @@ export interface EmployeeProfile {
   CV?: File | null;
   CIFront?: File | null;
   CIBehind?: File | null;
+  birthDate:string;
 }
 export interface HiredEmployee {
   HireId: number;
@@ -49,6 +50,7 @@ export const defaultProfile: EmployeeProfile = {
   CV: null,
   CIFront: null,
   CIBehind: null,
+  birthDate:"",
 };
 export interface EmployerProfile {
   EmployerId: number;
@@ -76,7 +78,8 @@ export interface EmployerProfile {
   Cover?: string; // Cover image
   CiFront?: string; // Company Identification Front
   CiBehind?: string; // Company Identification Behind
-  UserId: number;
+  UserId: number; 
+  birthDate: string;
 }
 export interface ProfileUser {
   employer?: EmployerProfile,
@@ -86,5 +89,6 @@ export interface ProfileUser {
   UserType?: String,
   UserId?: number,
   Username?: String,
-  Gender?: String,
+  UserGender?: String,
+  birthDate?:String
 }
