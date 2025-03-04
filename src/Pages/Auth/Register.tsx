@@ -210,6 +210,7 @@ const Register: React.FC = () => {
               id="BirthDay"
               name="BirthDay"
               className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
+              required
             />
           </div>
           <div className="mb-7">
