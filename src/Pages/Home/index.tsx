@@ -24,7 +24,7 @@ const Home: React.FC = () => {
   const [jobCategories, setJobCategories] = useState<JobCategory_Response[]>(
     []
   );
-  const [profile, setProfile] = useState<ProfileUser | null>(null);
+  const [, setProfile] = useState<ProfileUser | null>(null);
 
   const [userType, setUserType] = useState<"Employee" | "Employer" | null>(
     null
