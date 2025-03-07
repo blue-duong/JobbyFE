@@ -141,7 +141,6 @@ const Profile: React.FC = () => {
           [name]: value,
         };
       });
-      console.log(EmployeeProfile)
     } else if (userType === "Employer" && profile) {
       setEmployerProfile((prev) => {
         if (!prev) return prev;
@@ -159,7 +158,6 @@ const Profile: React.FC = () => {
     (async () => {
       try {
         const formData = new FormData();
-        console.log(EmployeeProfile + "12123")
         if (userType === "Employee" && EmployeeProfile) {
           Object.entries(EmployeeProfile).forEach(([key, value]) => {
             if (value !== null && value !== undefined) {

@@ -200,11 +200,11 @@ export const API_GET_MY_APPLIED_JOBS = <T>(params?: { success?: string }): Promi
 };
 
 
-export const API_DELETE_APPLIED_JOB = <T>(jobApplyId: number): Promise<T> => {
+export const API_DELETE_APPLIED_JOB = <T>(jobApplyId: number): Promise<T | boolean> => {
   return AxiosApi.delete<T>(`/api/JobApply/unapply-job/${jobApplyId}`)
     .then((response) => {
-      if (response.data) {
-        return response.data;
+      if (response.isSuccess) {
+        return response.isSuccess;
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;

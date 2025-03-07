@@ -91,7 +91,7 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
                 className="w-full border p-2 rounded"
               />
             ) : (
-              <p className="text-gray-600">{employerData.Description}</p>
+              <p className="text-gray-600">{employerData.CompanyDescription}</p>
             )}
           </div>
         </div>
