@@ -37,12 +37,23 @@ const Home: React.FC = () => {
   const { setError } = useError();
   const { setSuccess } = useSuccess();
   const handleApply = async (JobId: number) => {
+    
     if (isApplying) return;
+    if (isApplied(JobId)) {
+      return
+    }
     setIsApplying(true); 
     setTimeout(() => {
       setIsApplying(false); // ✅ Mở lại button sau 3 giây
     }, 3000);
+    if (!loggedInUserId){
+      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển")
+      nav("/login");
+      return;
+    }
+   
     const success = await applyForJob(JobId);
+
     if (success) {
       setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
       setIsAppliedSuccess(!isAppliedSuccess);
