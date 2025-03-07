@@ -11,7 +11,7 @@ import {
   API_DELETE_APPLIED_JOB,
 } from "../../Service/JobAPI";
 import { useNavigate, useParams } from "react-router-dom";
-import { ProfileUser, defaultProfile } from "../../Types/user";
+import { ProfileUser, EmployeeProfile, EmployerProfile } from "../../Types/user";
 import { JobAppliedList_Response } from "../../Types/job";
 import { useError } from "../../Context/ErrorProvider";
 import ProfileHeader from "../../Components/Profile/ProfileHeader";
@@ -26,8 +26,9 @@ const Profile: React.FC = () => {
   const { setError } = useError();
   const { id } = useParams<{ id?: string }>();
   const [profile, setProfile] = useState<ProfileUser | null>(null);
+  const [EmployeeProfile, setEmployeeProfile] = useState<EmployeeProfile | null>(null);
+  const [EmployerProfile, setEmployerProfile] = useState<EmployerProfile | null>(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [employeeData, setEmployeeData] = useState<ProfileUser>(defaultProfile);
   const [, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("personal");
   const [appliedJobs, setAppliedJobs] = useState<JobAppliedList_Response[]>([]);
@@ -60,8 +61,10 @@ const Profile: React.FC = () => {
         setProfile(userProfileData);
         if (userProfileData?.UserType === "Employee") {
           setUserType("Employee");
+          setEmployeeProfile(userProfileData.employee || null)
         } else {
           setUserType("Employer");
+          setEmployerProfile(userProfileData.employer || null)
         }
       } catch (error) {
         console.error("Error fetching profile:", error);
@@ -130,13 +133,17 @@ const Profile: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    if (userType === "Employee") {
-      setEmployeeData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+    if (userType === "Employee" && profile) {
+      setEmployeeProfile((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          [name]: value,
+        };
+      });
+      console.log(EmployeeProfile)
     } else if (userType === "Employer" && profile) {
-      setProfile((prev) => {
+      setEmployerProfile((prev) => {
         if (!prev) return prev;
         return {
           ...prev,
@@ -152,17 +159,18 @@ const Profile: React.FC = () => {
     (async () => {
       try {
         const formData = new FormData();
-        if (userType === "Employee") {
-          Object.entries(employeeData).forEach(([key, value]) => {
+        console.log(EmployeeProfile + "12123")
+        if (userType === "Employee" && EmployeeProfile) {
+          Object.entries(EmployeeProfile).forEach(([key, value]) => {
             if (value !== null && value !== undefined) {
               formData.append(key, value as Blob);
+              console.log(key, "   ", value)
             }
           });
           await API_UPDATE_EMPLOYEE(formData);
-        } else if (userType === "Employer" && profile) {
-          Object.entries(profile).forEach(([key, value]) => {
-            if (value !== null && value !== undefined)
-               {
+        } else if (userType === "Employer" && EmployerProfile) {
+          Object.entries(EmployerProfile).forEach(([key, value]) => {
+            if (value !== null && value !== undefined) {
               formData.append(key, value as Blob);
             }
           });
@@ -177,7 +185,7 @@ const Profile: React.FC = () => {
 
         setProfile(updatedProfile);
         if (userType === "Employee") {
-          setEmployeeData(updatedProfile as ProfileUser);
+          setProfile(updatedProfile as ProfileUser);
         }
         setIsEditing(false);
       } catch (error) {
@@ -189,10 +197,10 @@ const Profile: React.FC = () => {
   };
 
   const tabActions: Record<string, () => void> = {
-    personal: () => {}, // Không cần xử lý gì thêm
+    personal: () => { }, // Không cần xử lý gì thêm
     applied: fetchAppliedJobs,
     approved: fetchHiredJobs,
-    reviews: () => {}, // Không cần xử lý gì thêm
+    reviews: () => { }, // Không cần xử lý gì thêm
   };
 
   return (
@@ -201,6 +209,8 @@ const Profile: React.FC = () => {
         <>
           <ProfileHeader
             profile={profile}
+            employeeData={EmployeeProfile ?? {} as EmployeeProfile}
+            employerData={EmployerProfile ?? {} as EmployerProfile}
             userType={userType}
             isEditing={isEditing}
             handleInputChange={handleInputChange}
@@ -222,6 +232,8 @@ const Profile: React.FC = () => {
                 {activeTab === "personal" && (
                   <ProfilePersonalInfo
                     profile={profile}
+                    employeeData={EmployeeProfile ?? {} as EmployeeProfile}
+                    employerData={EmployerProfile ?? {} as EmployerProfile}
                     userType={userType}
                     isEditing={isEditing}
                     handleInputChange={handleInputChange}

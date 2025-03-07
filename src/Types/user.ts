@@ -1,6 +1,5 @@
 export interface EmployeeProfile {
   UserId: number;
-  Description: string;
   FirstName: string;
   LastName: string;
   Phone: string;
@@ -9,6 +8,9 @@ export interface EmployeeProfile {
   Region?: string;
   Country?: string;
   PostalCode?: string;
+  Image?: string;
+  Description?: string;
+  Resume?: string;
   Skills: string;
   Education: string;
   Experience: string;
@@ -16,13 +18,13 @@ export interface EmployeeProfile {
   Interest: string;
   SocialMedia: string;
   Status: string;
-  Avt?: File | null;
-  Cover?: File | null;
-  CV?: File | null;
-  CIFront?: File | null;
-  CIBehind?: File | null;
-  birthDate:string;
+  Avt?: string;
+  Cv?: string;
+  Cover?: string;
+  CIFront?: string;
+  CIBehind?: string;
 }
+
 export interface HiredEmployee {
   HireId: number;
   HireDate: string;  
@@ -32,26 +34,32 @@ export interface HiredEmployee {
   EmployeeId: number;
   JobApplyId: number;
 }
-export const defaultProfile: EmployeeProfile = {
-  UserId: 0,
-  Description: "",
-  FirstName: "",
-  LastName: "",
-  Phone: "",
-  Skills: "",
-  Education: "",
-  Experience: "",
-  Language: "",
-  Interest: "",
-  SocialMedia: "",
-  Status: "",
-  Avt: null,
-  Cover: null,
-  CV: null,
-  CIFront: null,
-  CIBehind: null,
-  birthDate:"",
-};
+// export const defaultProfile: EmployeeProfile = {
+//   UserId: 0,
+//   FirstName:" ",
+//   LastName: " ",
+//   Phone: "",
+//   Address:"",
+//   City: "",
+//   Region: "",
+//   Country: "",
+//   PostalCode: "",
+//   Image: "",
+//   Description: "",
+//   Resume: "",
+//   Skills: "",
+//   Education: "",
+//   Experience: "",
+//   Language: "",
+//   Interest: "",
+//   SocialMedia: "",
+//   Status: "",
+//   Avt: "",
+//   Cv: "",
+//   Cover: "",
+//   CIFront: "",
+//   CIBehind: null,
+// };
 export interface EmployerProfile {
   EmployerId: number;
   Name?: string;

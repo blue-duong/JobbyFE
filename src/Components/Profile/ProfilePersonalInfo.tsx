@@ -1,8 +1,10 @@
 import React from "react";
-import { ProfileUser } from "../../Types/user";
+import { ProfileUser, EmployeeProfile,EmployerProfile} from "../../Types/user";
 
 interface ProfilePersonalInfoProps {
   profile: ProfileUser;
+  employeeData: EmployeeProfile;
+    employerData:EmployerProfile;
   userType: "Employee" | "Employer" | null;
   isEditing: boolean;
   handleInputChange: (
@@ -15,6 +17,8 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
   userType,
   isEditing,
   handleInputChange,
+  employerData,
+  employeeData
 }) => {
   return (
     <div className="w-full max-w-5xl min-h-screen bg-gray-50 p-6">
@@ -25,12 +29,12 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
             {isEditing ? (
               <textarea
                 name="Skills"
-                value={profile.employee?.Skills}
+                value={employeeData.Skills}
                 onChange={handleInputChange}
                 className="w-full border p-2 rounded"
               />
             ) : (
-              <p className="text-gray-600">{profile.employee?.Skills}</p>
+              <p className="text-gray-600">{employeeData.Skills}</p>
             )}
           </div>
           <div className="bg-white p-4 rounded-lg shadow-md">
@@ -38,12 +42,12 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
             {isEditing ? (
               <textarea
                 name="Education"
-                value={profile.employee?.Education}
+                value={employeeData.Education}
                 onChange={handleInputChange}
                 className="w-full border p-2 rounded"
               />
             ) : (
-              <p className="text-gray-600">{profile.employee?.Education}</p>
+              <p className="text-gray-600">{employeeData.Education}</p>
             )}
           </div>
           <div className="bg-white p-4 rounded-lg shadow-md">
@@ -52,12 +56,12 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
               <input
                 type="text"
                 name="Phone"
-                value={profile.employee?.Phone}
+                value={employeeData.Phone}
                 onChange={handleInputChange}
                 className="w-full border p-2 rounded"
               />
             ) : (
-              <p className="text-gray-600">{profile.Phone}</p>
+              <p className="text-gray-600">{employeeData.Phone}</p>
             )}
           </div>
         </div>
@@ -70,25 +74,25 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
               <input
                 type="text"
                 name="CompanyName"
-                value={profile.employer?.CompanyName}
+                value={employerData.CompanyName}
                 onChange={handleInputChange}
                 className="w-full border p-2 rounded"
               />
             ) : (
-              <p className="text-gray-600">{profile.employer?.CompanyName}</p>
+              <p className="text-gray-600">{employerData.CompanyName}</p>
             )}
           </div>
           <div className="bg-white p-4 rounded-lg shadow-md">
             <h3 className="text-xl font-semibold text-gray-800">Mô tả</h3>
             {isEditing ? (
               <textarea
-                name="Description"
-                value={profile.employer?.Description}
+                name="CompanyDescription"
+                value={employerData.CompanyDescription}
                 onChange={handleInputChange}
                 className="w-full border p-2 rounded"
               />
             ) : (
-              <p className="text-gray-600">{profile.employer?.Description}</p>
+              <p className="text-gray-600">{employerData.Description}</p>
             )}
           </div>
         </div>

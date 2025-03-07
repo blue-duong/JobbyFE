@@ -1,9 +1,11 @@
 import React from "react";
-import { ProfileUser } from "../../Types/user";
+import { ProfileUser, EmployeeProfile,EmployerProfile} from "../../Types/user";
 import { Link } from "react-router-dom";
 
 interface ProfileHeaderProps {
   profile: ProfileUser;
+  employeeData: EmployeeProfile;
+  employerData:EmployerProfile;
   userType: "Employee" | "Employer" | null;
   isEditing: boolean;
   handleInputChange: (
@@ -24,6 +26,8 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   setIsEditing,
   loggedInUserId,
   id,
+  employerData,
+  employeeData
 }) => {
   return (
     <div className="pt-20 w-full max-w-5xl bg-gray-100">
@@ -50,21 +54,41 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           <div className="flex-1">
             <h1 className="text-2xl font-bold">
               {userType === "Employer"
-                ? profile?.employer?.Name
-                : `${profile?.employee?.FirstName} ${profile?.employee?.LastName}`}
+                ? employerData.Name
+                : `${employeeData.FirstName} ${employeeData.LastName}`}
             </h1>
-            {isEditing ? (
+  
+            { userType === "Employer"?
+                <>
+                {isEditing ? (
+                <textarea
+                  name="Description"
+                  value={employerData.Description}
+                  onChange={handleInputChange}
+                  className="bg-gray-100 rounded-l h-auto min-h-40 w-full mt-6 p-2 text-gray-700 shadow-md overflow-hidden text-ellipsis line-clamp-5 text-sm sm:text-base md:text-md lg:text-md"
+                />
+              ) : (
+                <div className="bg-gray-100 rounded-l h-auto min-h-40 mt-6 p-2 text-gray-700 shadow-md overflow-hidden text-ellipsis line-clamp-5 text-sm sm:text-base md:text-md lg:text-md">
+                  {employerData.Description}
+                </div>
+              )}
+              </> : 
+            <>
+              {isEditing ? (
               <textarea
                 name="Description"
-                value={profile.employee?.Description}
+                value={employeeData.Description}
                 onChange={handleInputChange}
                 className="bg-gray-100 rounded-l h-auto min-h-40 w-full mt-6 p-2 text-gray-700 shadow-md overflow-hidden text-ellipsis line-clamp-5 text-sm sm:text-base md:text-md lg:text-md"
               />
             ) : (
               <div className="bg-gray-100 rounded-l h-auto min-h-40 mt-6 p-2 text-gray-700 shadow-md overflow-hidden text-ellipsis line-clamp-5 text-sm sm:text-base md:text-md lg:text-md">
-                {profile.employee?.Description}
+                {employeeData.Description}
               </div>
             )}
+            </>
+
+            }
             <div className="flex justify-end">
               {!id || id == loggedInUserId ? (
                 <button
@@ -96,13 +120,13 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 {isEditing ? (
                   <textarea
                     name="Experience"
-                    value={profile.employee?.Experience}
+                    value={employeeData.Experience}
                     onChange={handleInputChange}
                     className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden"
                   />
                 ) : (
                   <div className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden">
-                    {profile.employee?.Experience}
+                    {employeeData.Experience}
                   </div>
                 )}
               </div>
@@ -111,13 +135,13 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 {isEditing ? (
                   <textarea
                     name="Interest"
-                    value={profile.employee?.Interest}
+                    value={employeeData.Interest}
                     onChange={handleInputChange}
                     className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden"
                   />
                 ) : (
                   <div className="bg-gray-100 rounded-l w-60 h-6 text-gray-500 text-sm shadow-md pl-4 overflow-hidden">
-                    {profile.employee?.Interest}
+                    {employeeData.Interest}
                   </div>
                 )}
               </div>
