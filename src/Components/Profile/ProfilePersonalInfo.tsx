@@ -13,7 +13,6 @@ interface ProfilePersonalInfoProps {
 }
 
 const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
-  profile,
   userType,
   isEditing,
   handleInputChange,

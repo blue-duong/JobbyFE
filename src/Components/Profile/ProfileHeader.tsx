@@ -18,7 +18,6 @@ interface ProfileHeaderProps {
 }
 
 const ProfileHeader: React.FC<ProfileHeaderProps> = ({
-  profile,
   userType,
   isEditing,
   handleInputChange,
