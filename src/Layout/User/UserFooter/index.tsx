@@ -44,8 +44,13 @@ const UserFooter: React.FC = () => {
               </a>
             </li>
             <li>
-              <a href="#" className="text-gray-400 hover:text-white">
-                Chính sách hỗ trợ
+              <a href="bao-mat" className="text-gray-400 hover:text-white">
+                Chính sách bảo mật
+              </a>
+            </li>
+            <li>
+              <a href="huong-dan-xoa-tai-khoan" className="text-gray-400 hover:text-white">
+                Hướng dẫn xóa tài khoản
               </a>
             </li>
           </ul>
