@@ -23,6 +23,7 @@ export interface EmployeeProfile {
   Cover?: string;
   CIFront?: string;
   CIBehind?: string;
+  User?: ProfileUser;
 }
 
 export interface HiredEmployee {
@@ -92,11 +93,11 @@ export interface EmployerProfile {
 export interface ProfileUser {
   employer?: EmployerProfile,
   employee?: EmployeeProfile,
-  Email?: String,
-  Phone?: String,
-  UserType?: String,
+  Email?: string,
+  Phone?: string,
+  UserType?: string,
   UserId?: number,
-  Username?: String,
-  UserGender?: String,
-  birthDate?:String
+  Username?: string,
+  UserGender?: string,
+  birthDate?:string
 }

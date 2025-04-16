@@ -51,11 +51,44 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             />
           </div>
           <div className="flex-1">
-            <h1 className="text-2xl font-bold">
-              {userType === "Employer"
-                ? employerData.Name
-                : `${employeeData.FirstName} ${employeeData.LastName}`}
-            </h1>
+            {isEditing ? (
+              <div className="space-y-2">
+                {userType === "Employer" ? (
+                  <input
+                    type="text"
+                    name="Name"
+                    value={employerData.Name}
+                    onChange={handleInputChange}
+                    className="text-2xl font-bold w-full border p-2 rounded"
+                  />
+                ) : (
+                  <div className="space-y-2">
+                    <input
+                      type="text"
+                      name="FirstName"
+                      value={employeeData.FirstName}
+                      onChange={handleInputChange}
+                      className="text-2xl font-bold w-full border p-2 rounded"
+                      placeholder="Tên"
+                    />
+                    <input
+                      type="text"
+                      name="LastName"
+                      value={employeeData.LastName}
+                      onChange={handleInputChange}
+                      className="text-2xl font-bold w-full border p-2 rounded"
+                      placeholder="Họ"
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <h1 className="text-2xl font-bold">
+                {userType === "Employer"
+                  ? employerData.Name
+                  : `${employeeData.FirstName} ${employeeData.LastName}`}
+              </h1>
+            )}
   
             { userType === "Employer"?
                 <>
