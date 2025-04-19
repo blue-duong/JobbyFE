@@ -339,7 +339,7 @@ const PostJob: React.FC = () => {
                 className="block text-gray-700 font-medium mb-2"
               >
                 Ngày kết thúc
-                {/* <span className="text-red-500">*</span> */}
+                <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
@@ -348,6 +348,7 @@ const PostJob: React.FC = () => {
                 value={formData.dateTo}
                 onChange={handleChange}
                 className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
+                required
               />
             </div>
             <div className="mb-4">

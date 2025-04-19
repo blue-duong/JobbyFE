@@ -7,7 +7,8 @@ import { applyForJob } from "../../utils/jobUtils";
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
 import defaultImg from "../../assets/carousel/2.png"
-import { SalaryUnit,JobLocation } from "../../Types/constant";
+import { SalaryUnit, JobLocation } from "../../Types/constant";
+import { JobAppliedList_Response } from "../../Types/job";
 
 const JobList: React.FC = () => {
   const navigate = useNavigate();
@@ -22,6 +23,13 @@ const JobList: React.FC = () => {
   const [jobCategories, setJobCategories] = useState<JobCategory_Response[]>(
     []
   );
+  const [appliedJobs, setAppliedJobs] = useState<JobAppliedList_Response[]>([]);
+  const [userType, setUserType] = useState<"Employee" | "Employer" | null>(null);
+  const [isAppliedSuccess, setIsAppliedSuccess] = useState(false);
+  const [isApplying, setIsApplying] = useState(false);
+  const loggedInUserId = JSON.parse(
+      localStorage.getItem("User") || "{}"
+    ).UserId;
   useEffect(() => {
     const fetchData = async () => {
       const searchJobs = (await API_GET_JOBS({
@@ -78,14 +86,32 @@ const JobList: React.FC = () => {
   const handleViewDetails = (jobId: number) => {
     navigate(`/job/${jobId}`);
   };
+  const isApplied = (jobId: number) => {
+    return appliedJobs.some((job) => job.JobId === jobId);
+  }
+  const handleApply = async (JobId: number) => {
+    if (isApplying) return;
+    if (isApplied(JobId)) return;
 
-  const handleApply = async (jobId: number) => {
-    const success = await applyForJob(jobId);
+    setIsApplying(true); // bắt đầu loading
+
+    if (!loggedInUserId) {
+      setIsApplying(false); // dừng loading nếu chưa login
+      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển");
+      navigate("/login");
+      return;
+    }
+
+    const success = await applyForJob(JobId); // đợi API chạy xong rồi mới tiếp tục
+    console.log(success)
     if (success) {
       setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
+      setIsAppliedSuccess(!isAppliedSuccess);
     } else {
       setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
+
+    setIsApplying(false); // ✅ chỉ tắt loading sau khi xử lý xong API
   };
   const getCategoryImage = (JobCategoryId?: number) => {
     if (!JobCategoryId) {
@@ -214,12 +240,25 @@ const JobList: React.FC = () => {
                 >
                   Xem chi tiết
                 </button>
-                <button
-                  className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-2 py-2 rounded-lg hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 ease-in-out"
-                  onClick={() => handleApply(job.JobId)}
-                >
-                  Ứng tuyển ngay
-                </button>
+                {userType === "Employer" ? <></> :
+                  <>
+                    {!!isApplied(job.JobId) ?
+                      <button
+                        className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg"
+                      >
+                        Đã ứng tuyển
+                      </button>
+                      :
+                      <button
+                        className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 ease-in-out"
+                        onClick={() => handleApply(job.JobId)}
+                        disabled={isApplying}
+                      >
+                        Ứng tuyển ngay
+                      </button>}
+
+                  </>
+                }
               </div>
             </div>
           ))}
