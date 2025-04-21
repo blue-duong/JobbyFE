@@ -53,18 +53,13 @@ export const API_GET_EMPLOYER_INFO = <T>(id: number): Promise<T> => {
     });
 };
 
-export const API_UPDATE_EMPLOYEE = async <T>(formData: FormDataOrOther<T>): Promise<T | null> => {
+export const API_UPDATE_EMPLOYEE = async <T>(data: T): Promise<T | null> => {
   try {
-    const response = await AxiosApi.put<T>(`/api/Employee/update`, formData);
-    
-    if (response.data) {
-      return response.data;
-    } else {
-      throw new Error("No data received from the update API");
-    }
+    const response = await AxiosApi.put<T>(`/api/Employee/update`, data);
+    return response.data; // Trả về dữ liệu nếu thành công
   } catch (error) {
-    
-    return null; 
+    console.error("Update error:", error); // Log lỗi để debug
+    return null;
   }
 };
 export const API_UPDATE_EMPLOYER = async <T>(formData: FormDataOrOther<T>): Promise<T | null> => {

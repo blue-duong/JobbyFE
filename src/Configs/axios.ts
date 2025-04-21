@@ -53,7 +53,7 @@ const AxiosApi = {
   put: async <T>(url: string, data: T): Promise<AxiosApiResponse<T>> => {
     try {
       const response = await api.put<T>(url, data);
-      if (response.status === 200) {
+      if (response.status === 200 || response.status === 204 ) {
         return { isSuccess: true, data: response.data, error: null };
       } else {
         return { isSuccess: false, data: null, error: null };

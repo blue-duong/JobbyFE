@@ -136,6 +136,13 @@ const Profile: React.FC = () => {
     if (userType === "Employee" && profile) {
       setEmployeeProfile((prev) => {
         if (!prev) return prev;
+        // Special handling for boolean values
+        if (name === 'IsIDCardVerified') {
+          return {
+            ...prev,
+            [name]: value === 'true',
+          };
+        }
         return {
           ...prev,
           [name]: value,
@@ -155,43 +162,41 @@ const Profile: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    (async () => {
-      try {
+    
+    try {
+      if (userType === "Employee" && EmployeeProfile) {
+        // Chuẩn bị dữ liệu dạng object thay vì FormData
+        const updateData = {
+          ...EmployeeProfile,
+          IsIDCardVerified: Boolean(EmployeeProfile.IsIDCardVerified), // Đảm bảo là boolean
+        };
+        
+        await API_UPDATE_EMPLOYEE(updateData); // Gửi dạng JSON
+      } else if (userType === "Employer" && EmployerProfile) {
+        // Phần Employer giữ nguyên dùng FormData nếu cần upload file
         const formData = new FormData();
-        if (userType === "Employee" && EmployeeProfile) {
-          Object.entries(EmployeeProfile).forEach(([key, value]) => {
-            if (value !== null && value !== undefined) {
-              formData.append(key, value as Blob);
-              console.log(key, "   ", value)
-            }
-          });
-          await API_UPDATE_EMPLOYEE(formData);
-        } else if (userType === "Employer" && EmployerProfile) {
-          Object.entries(EmployerProfile).forEach(([key, value]) => {
-            if (value !== null && value !== undefined) {
-              formData.append(key, value as Blob);
-            }
-          });
-          await API_UPDATE_EMPLOYER(formData);
-        }
-
-        const updatedProfile: ProfileUser = id
-          ? userType === "Employee"
-            ? await API_GET_EMPLOYEE_INFO(Number(id))
-            : await API_GET_EMPLOYER_INFO(Number(id))
-          : await API_GET_USER_PROFILE();
-
-        setProfile(updatedProfile);
-        if (userType === "Employee") {
-          setProfile(updatedProfile as ProfileUser);
-        }
-        setIsEditing(false);
-      } catch (error) {
-        console.error("Error updating profile:", error);
-      } finally {
-        setLoading(false);
+        Object.entries(EmployerProfile).forEach(([key, value]) => {
+          if (value !== null && value !== undefined) {
+            formData.append(key, value as Blob);
+          }
+        });
+        await API_UPDATE_EMPLOYER(formData);
       }
-    })();
+  
+      // Cập nhật lại profile sau khi chỉnh sửa
+      const updatedProfile: ProfileUser = id
+        ? userType === "Employee"
+          ? await API_GET_EMPLOYEE_INFO(Number(id))
+          : await API_GET_EMPLOYER_INFO(Number(id))
+        : await API_GET_USER_PROFILE();
+  
+      setProfile(updatedProfile);
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error updating profile:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const tabActions: Record<string, () => void> = {

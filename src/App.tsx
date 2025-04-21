@@ -19,23 +19,20 @@ import Policy from "./Pages/Policy";
 import Security from "./Pages/Security";
 import DeleteAccountPage from "./Pages/DeleteAccount"
 import SafetyStandardsPage from "./Pages/Policy/Satety";
-// import AdminLayout from "./Components/Admin/Layout";
-// import Dashboard from "./Pages/Admin/Dashboard";
-// import AdminUsers from "./Pages/Admin/Users";
-// import AdminPage404 from "./Pages/Admin/Page404";
-// import AdminJobs from "./Pages/Admin/Jobs";
-// import AdminOrders from "./Pages/Admin/Orders";
+import AdminLayout from "./Components/Admin/Layout";
+import Dashboard from "./Pages/Admin/Dashboard";
+import AdminUsers from "./Pages/Admin/Users";
+import AdminPage404 from "./Pages/Admin/Page404";
+import AdminJobs from "./Pages/Admin/Jobs";
+import AdminOrders from "./Pages/Admin/Orders";
+import Blogs from './Pages/Blogs';
+import BlogDetail from './Pages/Blogs/BlogDetail';
+import AdminBlogs from './Pages/Admin/Blogs';
+import ProtectedAdminRoute from './Components/Admin/ProtectedAdminRoute';
 
 const App = () => {
   return (
     <Routes>
-      {/* <Route path="/admin" element={<AdminLayout />}>
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="users" element={<AdminUsers />} />
-        <Route path="jobs" element={<AdminJobs />} />
-        <Route path="orders" element={<AdminOrders />} />
-        <Route path="*" element={<AdminPage404 />} />
-      </Route> */}
       <Route path="/" element={<UserLayout />}>
         <Route index element={<Home />} />
         <Route path="tim-cong-viec" element={<JobList />} />
@@ -52,11 +49,24 @@ const App = () => {
         <Route path="payment-fail" element={<PaymentFail />} />
         <Route path="chat" element={<ChatPage />} />
         <Route path="ve-chung-toi" element={<AboutUs />} />
+        <Route path="blogs" element={<Blogs />} />
+        <Route path="blogs/:id" element={<BlogDetail />} />
         <Route path="*" element={<Page404 />} />
         <Route path="chinh-sach" element={<Policy />} />
         <Route path="bao-mat" element={<Security/>}/>
         <Route path="huong-dan-xoa-tai-khoan" element = {<DeleteAccountPage/>}/>
         <Route path="tieu-chuan-an-toan" element = {<SafetyStandardsPage/>}/>
+      </Route>
+      
+      <Route element={<ProtectedAdminRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="jobs" element={<AdminJobs />} />
+          <Route path="orders" element={<AdminOrders />} />
+          <Route path="blogs" element={<AdminBlogs />} />
+          <Route path="*" element={<AdminPage404 />} />
+        </Route>
       </Route>
     </Routes>
   );

@@ -5,6 +5,7 @@ import {
   FiUsers,
   FiFolder,
   FiShoppingCart,
+  FiFileText, // Add this import for blog icon
 } from "react-icons/fi";
 import { Outlet, Link, useLocation } from "react-router-dom";
 
@@ -98,6 +99,22 @@ const AdminLayout = () => {
                 <FiShoppingCart className="w-5 h-5" />
                 <span className={`${!isSidebarOpen && "hidden"} ml-3`}>
                   Orders
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/admin/blogs"
+                className={`flex items-center p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 
+                                    ${
+                                      location.pathname === "/admin/blogs"
+                                        ? "bg-blue-50 text-blue-600"
+                                        : "text-gray-700"
+                                    }`}
+              >
+                <FiFileText className="w-5 h-5" />
+                <span className={`${!isSidebarOpen && "hidden"} ml-3`}>
+                  Blogs
                 </span>
               </Link>
             </li>

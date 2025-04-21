@@ -11,6 +11,7 @@ interface ProfilePersonalInfoProps {
   handleInputChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => void;
+  onVerificationSuccess?: (verified: boolean) => void; // Add this prop
 }
 
 const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
@@ -18,7 +19,8 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
   isEditing,
   handleInputChange,
   employerData,
-  employeeData
+  employeeData,
+  onVerificationSuccess
 }) => {
   const [frontImage, setFrontImage] = useState<File | null>(null);
   const [backImage, setBackImage] = useState<File | null>(null);
@@ -50,11 +52,10 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
         setFaceImage(`data:image/jpeg;base64,${result.face_img_base64}`);
       }
 
-      // Tự động cập nhật thông tin từ CCCD
+      // Update verification status
       if (result.information_extraction) {
         const info = result.information_extraction;
         
-        // Tạo một event giả để cập nhật thông tin
         const updateField = (name: string, value: string) => {
           const event = {
             target: { name, value }
@@ -62,19 +63,26 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
           handleInputChange(event);
         };
 
-        // Cập nhật thông tin cá nhân
         if (userType === "Employee") {
-          // Tách họ và tên
+          // Update existing fields
           const fullName = `${info.Surname} ${info.Name}`.trim();
           const nameParts = fullName.split(' ');
           const lastName = nameParts[0];
           const firstName = nameParts.slice(1).join(' ');
-
+          const [day, month, year] = info.DateOfBirth.split('/');
+          const centuryPrefix = info.YearRange.split('-')[0].slice(0, 2);
+          const fullYear = `${centuryPrefix}${year}`;
+          const formattedDate = `${fullYear}-${month}-${day}`;
           updateField('FirstName', firstName);
           updateField('LastName', lastName);
-          updateField('DateOfBirth', info.DateOfBirth);
-          updateField('Gender', info.Gender);
-          updateField('Address', info.PlaceOfBirth);
+          updateField('DayOfBirth', formattedDate);
+  updateField('Gender', info.Gender === 'Nam' ? '0' : '1');
+  updateField('Address', info.PlaceOfBirth);
+  updateField('IDCardNumber', info.FullPersonalIdentificationNumber);
+  updateField('IsIDCardVerified', 'true');
+          
+          // Notify parent component
+          onVerificationSuccess?.(true);
         }
       }
     } catch (err) {
@@ -82,6 +90,7 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
       setError(err instanceof Error ? err.message : "Xác thực CCCD thất bại. Vui lòng thử lại.");
       setVerificationResult(null);
       setFaceImage(null);
+      onVerificationSuccess?.(false);
     }
   };
 
@@ -143,18 +152,22 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
             <h3 className="text-xl font-semibold text-gray-800">Thông tin cá nhân</h3>
             <div className="space-y-4">
               
+            <div className="bg-white p-4 rounded-lg shadow-md">
+          <h3 className="text-xl font-semibold text-gray-800">Thông tin cá nhân</h3>
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700">Ngày sinh</label>
                 {isEditing ? (
                   <input
                     type="date"
-                    name="DateOfBirth"
-                    value={employeeData.User?.birthDate}
+                    name="DayOfBirth"
+                    value={employeeData.DayOfBirth}
                     onChange={handleInputChange}
                     className="w-full border p-2 rounded"
                   />
                 ) : (
-                  <p className="text-gray-600">{employeeData.User?.birthDate}</p>
+                  <p className="text-gray-600">{employeeData.DayOfBirth}</p>
                 )}
               </div>
               <div>
@@ -162,37 +175,42 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
                 {isEditing ? (
                   <select
                     name="Gender"
-                    value={employeeData.User?.UserGender}
+                    value={employeeData.Gender}
                     onChange={handleInputChange}
                     className="w-full border p-2 rounded"
                   >
+                    <option value="">Chọn giới tính</option>
                     <option value="Nam">Nam</option>
                     <option value="Nữ">Nữ</option>
                     <option value="Khác">Khác</option>
                   </select>
                 ) : (
-                  <p className="text-gray-600">{employeeData.User?.UserGender}</p>
+                  <p className="text-gray-600">{employeeData.Gender}</p>
                 )}
               </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Địa chỉ</label>
+              {isEditing ? (
+                <input
+                  type="text"
+                  name="Address"
+                  value={employeeData.Address}
+                  onChange={handleInputChange}
+                  className="w-full border p-2 rounded"
+                />
+              ) : (
+                <p className="text-gray-600">{employeeData.Address}</p>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Địa chỉ</label>
+                <label className="block text-sm font-medium text-gray-700">Số điện thoại</label>
                 {isEditing ? (
                   <input
-                    type="text"
-                    name="Address"
-                    value={employeeData.Address}
-                    onChange={handleInputChange}
-                    className="w-full border p-2 rounded"
-                  />
-                ) : (
-                  <p className="text-gray-600">{employeeData.Address}</p>
-                )}
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700">Điện thoại</label>
-                {isEditing ? (
-                  <input
-                    type="text"
+                    type="tel"
                     name="Phone"
                     value={employeeData.Phone}
                     onChange={handleInputChange}
@@ -208,16 +226,129 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
                   <input
                     type="email"
                     name="Email"
-                    value={employeeData.User?.Email}
+                    value={employeeData.Email}
                     onChange={handleInputChange}
                     className="w-full border p-2 rounded"
                   />
                 ) : (
-                  <p className="text-gray-600">{employeeData.User?.Email}</p>
+                  <p className="text-gray-600">{employeeData.Email}</p>
                 )}
               </div>
             </div>
+
+            {/* Existing fields for DateOfBirth, Gender, Address, Phone, Email remain unchanged */}
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Thành phố</label>
+              {isEditing ? (
+                <input
+                  type="text"
+                  name="City"
+                  value={employeeData.City}
+                  onChange={handleInputChange}
+                  className="w-full border p-2 rounded"
+                />
+              ) : (
+                <p className="text-gray-600">{employeeData.City}</p>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Quốc gia</label>
+              {isEditing ? (
+                <input
+                  type="text"
+                  name="Country"
+                  value={employeeData.Country}
+                  onChange={handleInputChange}
+                  className="w-full border p-2 rounded"
+                />
+              ) : (
+                <p className="text-gray-600">{employeeData.Country}</p>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Mã bưu chính</label>
+              {isEditing ? (
+                <input
+                  type="text"
+                  name="PostalCode"
+                  value={employeeData.PostalCode}
+                  onChange={handleInputChange}
+                  className="w-full border p-2 rounded"
+                />
+              ) : (
+                <p className="text-gray-600">{employeeData.PostalCode}</p>
+              )}
+            </div>
           </div>
+        </div>
+
+        {/* Existing sections for Skills, Education, Experience remain unchanged */}
+
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-lg shadow-md">
+          <h3 className="text-xl font-semibold text-gray-800">Ngôn ngữ</h3>
+          {isEditing ? (
+            <textarea
+              name="Language"
+              value={employeeData.Language}
+              onChange={handleInputChange}
+              className="w-full border p-2 rounded"
+              rows={3}
+            />
+          ) : (
+            <p className="text-gray-600 whitespace-pre-line">{employeeData.Language}</p>
+          )}
+        </div>
+
+        <div className="bg-white p-4 rounded-lg shadow-md">
+          <h3 className="text-xl font-semibold text-gray-800">Sở thích</h3>
+          {isEditing ? (
+            <textarea
+              name="Interest"
+              value={employeeData.Interest}
+              onChange={handleInputChange}
+              className="w-full border p-2 rounded"
+              rows={3}
+            />
+          ) : (
+            <p className="text-gray-600 whitespace-pre-line">{employeeData.Interest}</p>
+          )}
+        </div>
+
+        <div className="bg-white p-4 rounded-lg shadow-md">
+          <h3 className="text-xl font-semibold text-gray-800">Mạng xã hội</h3>
+          {isEditing ? (
+            <textarea
+              name="SocialMedia"
+              value={employeeData.SocialMedia}
+              onChange={handleInputChange}
+              className="w-full border p-2 rounded"
+              rows={3}
+            />
+          ) : (
+            <p className="text-gray-600 whitespace-pre-line">{employeeData.SocialMedia}</p>
+          )}
+        </div>
+
+        <div className="bg-white p-4 rounded-lg shadow-md">
+          <h3 className="text-xl font-semibold text-gray-800">Mô tả bản thân</h3>
+          {isEditing ? (
+            <textarea
+              name="Description"
+              value={employeeData.Description}
+              onChange={handleInputChange}
+              className="w-full border p-2 rounded"
+              rows={4}
+            />
+          ) : (
+            <p className="text-gray-600 whitespace-pre-line">{employeeData.Description}</p>
+          )}
+        </div>
           <div className="bg-white p-4 rounded-lg shadow-md">
             <h3 className="text-xl font-semibold text-gray-800">Kỹ năng</h3>
             {isEditing ? (

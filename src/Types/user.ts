@@ -1,8 +1,10 @@
 export interface EmployeeProfile {
   UserId: number;
+  EmployeeId: number;
   FirstName: string;
   LastName: string;
   Phone: string;
+  Email: string;
   Address?: string;
   City?: string;
   Region?: string;
@@ -18,14 +20,18 @@ export interface EmployeeProfile {
   Interest: string;
   SocialMedia: string;
   Status: string;
-  Avt?: string;
-  Cv?: string;
+  DayOfBirth?: string;
+  Gender?: string;
+  IsIDCardVerified?: boolean;
+  EmployeeCertifications?: string;
+  Reviews?: any[];
   Cover?: string;
   CIFront?: string;
   CIBehind?: string;
   User?: ProfileUser;
+  Avt?: string;
+  Cv?: string;
 }
-
 export interface HiredEmployee {
   HireId: number;
   HireDate: string;  

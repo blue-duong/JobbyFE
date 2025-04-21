@@ -43,12 +43,21 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         <div className="relative lg:flex items-center space-x-4">
           <div className="relative w-32 h-48">
             <img
-              src={
-                "https://i.pinimg.com/236x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg"
-              }
+              src={employeeData?.Avt || "https://i.pinimg.com/236x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg"}
               alt="Avatar"
               className="w-32 h-48 rounded-xl border-4 border-white object-cover"
             />
+            {/* Add verification badge */}
+            {userType === "Employee" && employeeData?.IsIDCardVerified && (
+              <div className="absolute -top-2 -right-2 bg-green-500 text-white p-1 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="absolute -right-20 top-0 bg-green-500 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                  Đã xác thực CCCD
+                </span>
+              </div>
+            )}
           </div>
           <div className="flex-1">
             {isEditing ? (
