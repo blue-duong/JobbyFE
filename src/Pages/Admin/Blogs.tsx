@@ -99,13 +99,13 @@ const AdminBlogs: React.FC = () => {
   };
 
   if (loading) {
-    return <div className="flex justify-center items-center h-screen">Loading...</div>;
+    return <div className="flex justify-center items-center h-screen">Đang tải...</div>;
   }
 
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Blog Posts</h1>
+        <h1 className="text-3xl font-bold">Bài viết</h1>
         <button
           onClick={() => {
             resetForm();
@@ -114,7 +114,7 @@ const AdminBlogs: React.FC = () => {
           className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
         >
           <FiPlus className="mr-2" />
-          New Blog
+          Bài viết mới
         </button>
       </div>
 
@@ -126,7 +126,7 @@ const AdminBlogs: React.FC = () => {
             )}
             <div className="p-4">
               <h2 className="text-xl font-semibold mb-2">{blog.Title}</h2>
-              <p className="text-gray-600 mb-4 line-clamp-3">{blog.Content}</p>
+              <p className="text-gray-600 mb-4 line-clamp-3"> <div dangerouslySetInnerHTML={{ __html: blog.Content }} /></p>
               <div className="flex justify-between items-center text-sm text-gray-500">
                 <div>
                   <span>{blog.User?.FullName}</span>
@@ -167,11 +167,11 @@ const AdminBlogs: React.FC = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded-lg w-full max-w-2xl">
             <h2 className="text-xl font-semibold mb-4">
-              {selectedBlog ? 'Edit Blog' : 'New Blog'}
+              {selectedBlog ? 'Chỉnh sửa bài viết' : 'Tạo mới bài viết'}
             </h2>
             <form onSubmit={handleSubmit}>
               <div className="mb-4">
-                <label className="block mb-2">Title</label>
+                <label className="block mb-2">Tiêu đề</label>
                 <input
                   type="text"
                   value={formData.Title}
@@ -181,7 +181,7 @@ const AdminBlogs: React.FC = () => {
                 />
               </div>
               <div className="mb-4">
-                <label className="block mb-2">Content</label>
+                <label className="block mb-2">Nội dung</label>
                 <ReactQuill
                   theme="snow"
                   value={formData.Content}
@@ -191,7 +191,7 @@ const AdminBlogs: React.FC = () => {
                 />
               </div>
               <div className="mb-4">
-                <label className="block mb-2">Image URL</label>
+                <label className="block mb-2">Đường dẫn hình ảnh</label>
                 <input
                   type="text"
                   value={formData.Image}
@@ -200,7 +200,7 @@ const AdminBlogs: React.FC = () => {
                 />
               </div>
               <div className="mb-4">
-                <label className="block mb-2">Tags (comma-separated)</label>
+                <label className="block mb-2">Thẻ (tách nhau bằng dấu ',')</label>
                 <input
                   type="text"
                   value={formData.Tags}
@@ -216,7 +216,7 @@ const AdminBlogs: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, IsPublished: e.target.checked })}
                     className="mr-2"
                   />
-                  Publish
+                  Công khai
                 </label>
               </div>
               <div className="flex justify-end space-x-2">
@@ -228,13 +228,13 @@ const AdminBlogs: React.FC = () => {
                   }}
                   className="px-4 py-2 text-gray-600 border rounded hover:bg-gray-100"
                 >
-                  Cancel
+                  Hủy
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
                 >
-                  Save
+                  Lưu
                 </button>
               </div>
             </form>

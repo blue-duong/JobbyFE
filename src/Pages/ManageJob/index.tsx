@@ -30,11 +30,11 @@ const ManageJobs: React.FC = () => {
             (await API_GET_JOB_EMPLOYER()) as JobList_Response[];
           setJobs(fetchedJobs);
         } else {
-          setError("You must be an employer to view this page.");
+          setError("Bạn phải là nhà tuyển dụng để xem trang này.");
         }
       } catch (error) {
-        console.error("Error fetching jobs:", error);
-        setError("Failed to fetch jobs. Please try again.");
+        console.error("Lỗi khi tải công việc: ", error);
+        setError("Không thể tải công việc, vui lòng thử lại sau.");
       } finally {
         setLoading(false);
       }
@@ -59,7 +59,7 @@ const ManageJobs: React.FC = () => {
       setHiredEmployees(employees);
       setIsHiredEmployeesModalOpen(true);
     } catch (error) {
-      console.error("Error fetching hired employees:", error);
+      console.error("Lỗi khi tải danh sách nhân viên đã tuyển:", error);
     }
   };
 
@@ -80,7 +80,7 @@ const ManageJobs: React.FC = () => {
   return (
     <div className="mt-5 pt-20 min-h-screen flex flex-col items-center bg-gray-100 ">
       {jobs.length === 0 ? (
-        <p className="text-lg text-gray-600">No jobs posted yet.</p>
+        <p className="text-lg text-gray-600">Chưa đăng công việc nào.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl p-4">
           {jobs.map((job) => (
@@ -106,13 +106,13 @@ const ManageJobs: React.FC = () => {
                   Delete
                 </button> */}
                 <button
-                  className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
+                  className="bg-greenlogo text-bluelogo py-2 px-4 rounded hover:bg-darkgreen transition duration-300"
                   onClick={() => openApplicantsModal(job.JobId)}
                 >
                   Ứng viên
                 </button>
                 <button
-                  className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
+                  className="bg-greenlogo text-bluelogo py-2 px-4 rounded hover:bg-darkgreen transition duration-300"
                   onClick={() => openHiredEmployeesModal(job.JobId)}
                 >
                   Đã tuyển

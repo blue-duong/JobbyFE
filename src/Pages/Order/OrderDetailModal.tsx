@@ -43,7 +43,7 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
         if (response.paymentUrl) {
           openCheckoutPopup(response.paymentUrl, "Thanh toán QR code");
         } else {
-          setError("Failed to generate payment link. Please try again.");
+          setError("Tạo đường dẫn thanh toán không thành công. Vui lòng thử lại.");
         }
       } else {
         response = (await API_GET_PAYMENT_VNPAY(
@@ -53,12 +53,12 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
         if (response.paymentUrl) {
           openCheckoutPopup(response.paymentUrl, "Thanh toán VNPay");
         } else {
-          setError("Failed to generate payment link. Please try again.");
+          setError("Tạo đường dẫn thanh toán không thành công. Vui lòng thử lại.");
         }
       }
     } catch (error) {
-      console.error("Payment error:", error);
-      setError("Error processing payment. " + error + ". Please try again.");
+      console.error("Lỗi thanh toán: ", error);
+      setError("Có lỗi xảy ra trong quá trình thanh toán " + error + ". Vui lòng thử lại sau.");
     }
   };
 

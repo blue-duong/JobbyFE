@@ -10,7 +10,7 @@ export const API_GET_JOBS = <T>(formData: FormDataOrOther<T>): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -30,7 +30,7 @@ export const API_GET_JOB_EMPLOYER = <T>(employerId?: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -45,7 +45,7 @@ export const API_COUNT_JOBS = <T>(): Promise<number> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -60,7 +60,7 @@ export const API_GET_JOB_DETAIL = <T>(jobId: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -74,7 +74,7 @@ export const API_POST_JOB = <T>(formData: FormDataOrOther<T>): Promise<T> => {
         return response.data;
       } else {
         const error = response.error as AxiosError;
-        throw new Error(error.status?.toString() || "Error to Post Job");
+        throw new Error(error.status?.toString() || "Có lỗi xảy ra khi đăng bài!");
       }
     })
   
@@ -87,7 +87,7 @@ export const API_PUT_JOB = <T>(formData: FormDataOrOther<T>): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -102,7 +102,7 @@ export const API_DELETE_JOB = <T>(jobId: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -117,7 +117,7 @@ export const API_GET_JOB_CATEGORIES = <T>(): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -134,7 +134,7 @@ export const API_POST_HIRE_EMPLOYEE = <T>(
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -149,7 +149,7 @@ export const API_GET_HIRE_EMPLOYEE = <T>(jobId: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Job not found!");
+        throw new Error(x.error || "Không tìm thấy công việc!");
       }
     })
     .catch((error) => {
@@ -165,17 +165,17 @@ export const API_POST_APPLY_JOB = <T>(
       if (response.data) {
         return response.data;
       } else {
-        throw new Error("No response data.");
+        throw new Error("Không có dữ liệu trả về.");
       }
     })
     .catch((error) => {
       if (error && error.response) {
         const x = error.response.data as errorData;
-        console.error("Error response data:", x.error || "Unknown error");
+        console.error("Dữ liệu trả về có lỗi: ", x.error || "Lỗi không xác định!");
       } else if (error.request) {
-        console.error("No response received from server:", error.message);
+        console.error("Không nhận được dữ liệu từ máy chủ: ", error.message);
       } else {
-        console.error("Request setup error:", error.message);
+        console.error("Gửi đi yêu cầu xảy ra lỗi:", error.message);
       }
       return null;
     });
@@ -191,7 +191,7 @@ export const API_GET_MY_APPLIED_JOBS = <T>(params?: { success?: string }): Promi
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "No applied jobs found!");
+        throw new Error(x.error || "Không tìm thấy công việc đã ứng tuyển!");
       }
     })
     .catch((error) => {
@@ -208,7 +208,7 @@ export const API_DELETE_APPLIED_JOB = <T>(jobApplyId: number): Promise<T | boole
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Cannot delete job application!");
+        throw new Error(x.error || "Không thể hủy ứng tuyển!");
       }
     })
     .catch((error) => {
@@ -223,7 +223,7 @@ export const API_GET_JOB_APPLY_DETAIL = <T>(jobApplyId: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Job application not found!");
+        throw new Error(x.error || "Không tìm thấy thông tin ứng tuyển!");
       }
     })
     .catch((error) => {
@@ -240,7 +240,7 @@ export const API_GET_JOB_APPLY_DETAIL_BY_JOB = <T>(
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "No job applications found for this job!");
+        throw new Error(x.error || "Không tìm thấy thông tin ứng tuyển!");
       }
     })
     .catch((error) => {

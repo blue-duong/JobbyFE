@@ -11,7 +11,7 @@ export const API_GET_BLOGS = async (): Promise<Blog[]> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Failed to fetch blogs");
+        throw new Error(x.error || "Tải bài viết thất bại");
       }
     })
     .catch((error) => {
@@ -27,7 +27,7 @@ export const API_GET_BLOG_BY_ID = async (id: number): Promise<Blog> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Failed to fetch blog");
+        throw new Error(x.error || "Tải bài viết thất bại");
       }
     })
     .catch((error) => {
@@ -43,7 +43,7 @@ export const API_CREATE_BLOG = async (blog: BlogViewModel): Promise<BlogViewMode
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Failed to create blog");
+        throw new Error(x.error || "Tạo bài viết thất bại");
       }
     })
     .catch((error) => {
@@ -69,7 +69,7 @@ export const API_DELETE_BLOG = async (id: number): Promise<boolean> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Failed to delete blog");
+        throw new Error(x.error || "Xóa bài viết thất bại");
       }
     })
     .catch((error) => {

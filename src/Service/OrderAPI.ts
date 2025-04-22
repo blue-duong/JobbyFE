@@ -10,7 +10,7 @@ export const API_GET_ORDERS = <T>(): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {

@@ -13,7 +13,7 @@ export const API_GET_USER_PROFILE = <T>(userId?: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -30,7 +30,7 @@ export const API_GET_EMPLOYEE_INFO = <T>(id: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -45,7 +45,7 @@ export const API_GET_EMPLOYER_INFO = <T>(id: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -84,7 +84,7 @@ export const API_GET_MEMBERS = <T>(): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -100,7 +100,7 @@ export const API_GET_CHATS = <T>(): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -116,7 +116,7 @@ export const API_START_CHAT = <T>(formData: FormDataOrOther<T>): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -132,7 +132,7 @@ export const API_GET_CHAT_ROOM = <T>(roomId: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {

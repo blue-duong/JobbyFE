@@ -89,7 +89,7 @@ const JobList: React.FC = () => {
   };
   const getCategoryImage = (JobCategoryId?: number) => {
     if (!JobCategoryId) {
-      console.warn("jobCategoryId undefined or empty!");
+      console.warn("Không xác định được danh mục công việc!");
       return defaultImg; // Ảnh mặc định
     }
 

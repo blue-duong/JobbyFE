@@ -97,7 +97,7 @@ const PostedJobs: React.FC = () => {
               </p>
               <div className="flex justify-between mt-4">
                 <button
-                  className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
+                  className="bg-darkgreen text-bluelogo py-2 px-4 rounded hover:bg-bluelogo hover:text-darkgreen transition duration-300"
                   onClick={() => {}}
                 >
                   Edit
@@ -106,13 +106,13 @@ const PostedJobs: React.FC = () => {
                   Delete
                 </button> */}
                 <button
-                  className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
+                  className="bg-darkgreen text-bluelogo py-2 px-4 rounded hover:bg-bluelogo hover:text-darkgreen transition duration-300"
                   onClick={() => openApplicantsModal(job.JobId)}
                 >
                   Applicants
                 </button>
                 <button
-                  className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300"
+                  className="bg-darkgreen text-bluelogo py-2 px-4 rounded hover:bg-bluelogo hover:text-darkgreen transition duration-300"
                   onClick={() => openHiredEmployeesModal(job.JobId)}
                 >
                   Hired

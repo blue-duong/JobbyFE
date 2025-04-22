@@ -11,7 +11,7 @@ import { SuccessProvider } from "./Context/SuccessProvider.tsx";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
     <BrowserRouter>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<div>Đang tải...</div>}>
         <ErrorProvider>
           <SuccessProvider>
             <App />

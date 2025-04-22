@@ -231,7 +231,7 @@ const Profile: React.FC = () => {
                 loggedInUserId={loggedInUserId}
                 profile={profile}
               />
-              <div className="p-4 bg-gray-100 rounded-lg mt-4 shadow-md">
+              <div className="p-4 bg-gray-100 rounded-lg shadow-md">
                 {activeTab === "personal" && (
                   <ProfilePersonalInfo
                     profile={profile}

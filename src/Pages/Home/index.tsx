@@ -19,7 +19,7 @@ import { ProfileUser } from "../../Types/user";
 import { API_GET_USER_PROFILE } from "../../Service/UserAPI";
 import JobFindBanner from "../../Components/Carousel/JobFindBanner";
 import { JobAppliedList_Response } from "../../Types/job";
-
+import Blogs from "../Blogs";
 
 const Home: React.FC = () => {
   const nav = useNavigate();
@@ -324,7 +324,7 @@ const Home: React.FC = () => {
             {jobCategories.map((category, index) => (
               <SwiperSlide key={index}>
                 <div
-                  className={`flex flex-col items-center justify-center border p-4 w-36 h-32 rounded-lg justify-between ${category.Selected ? "bg-green-500 text-white" : "bg-white"
+                  className={`flex flex-col items-center justify-center border p-4 w-36 h-32 rounded-lg justify-between ${category.Selected ? "bg-greenlogo text-bluelogo" : "bg-white"
                     }`}
                 >
                   <img
@@ -339,6 +339,18 @@ const Home: React.FC = () => {
           </Swiper>
         </div>
       </section>
+      <section>
+      <Blogs />
+      <div className="mb-10">
+        <Link
+          to="/blogs"
+          className="text-darkgreen hover:text-bluelogo hover:scale-105 transition duration-300 ease-in-out font-semibold text-lg mt-8"
+        >
+          Xem tất cả &rarr;
+        </Link>
+      </div>
+      </section>
+      
 
       {/* <section className="py-10">
         <div className="max-w-7xl mx-auto">
