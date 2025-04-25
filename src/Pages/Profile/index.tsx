@@ -21,6 +21,7 @@ import ProfileAppliedJobs from "../../Components/Profile/ProfileAppliedJobs";
 import ProfileHiredJobs from "../../Components/Profile/ProfileHiredJobs";
 import ProfileReviews from "../../Components/Profile/ProfileReviews";
 import ManageJobs from "../ManageJob";
+import { API_GET_CHAT_ROOM, API_CREATE_CHAT_ROOM } from "../../Service/ChatAPI";
 
 const Profile: React.FC = () => {
   const { setError } = useError();
@@ -198,6 +199,22 @@ const Profile: React.FC = () => {
       setLoading(false);
     }
   };
+  const handleStartChat = async (targetUserId: number) => {
+    try {
+      const response = await API_CREATE_CHAT_ROOM(targetUserId);
+      if (response && response.RoomId) {
+        navigate(`/chat?roomId=${response.RoomId}`);
+      } else {
+        setError("Không thể tạo phòng chat");
+      }
+    } catch (error) {
+      console.error("Error creating chat room:", error);
+      setError("Có lỗi xảy ra khi tạo phòng chat");
+    }
+  };
+  
+  // Pass this function to ProfileHeader
+  
 
   const tabActions: Record<string, () => void> = {
     personal: () => { }, // Không cần xử lý gì thêm
@@ -211,17 +228,18 @@ const Profile: React.FC = () => {
       {profile && (
         <>
           <ProfileHeader
-            profile={profile}
-            employeeData={EmployeeProfile ?? {} as EmployeeProfile}
-            employerData={EmployerProfile ?? {} as EmployerProfile}
-            userType={userType}
-            isEditing={isEditing}
-            handleInputChange={handleInputChange}
-            handleSubmit={handleSubmit}
-            setIsEditing={setIsEditing}
-            loggedInUserId={loggedInUserId}
-            id={id}
-          />
+    profile={profile}
+    employeeData={EmployeeProfile ?? {} as EmployeeProfile}
+    employerData={EmployerProfile ?? {} as EmployerProfile}
+    userType={userType}
+    isEditing={isEditing}
+    handleInputChange={handleInputChange}
+    handleSubmit={handleSubmit}
+    setIsEditing={setIsEditing}
+    loggedInUserId={loggedInUserId}
+    id={id}
+    onStartChat={handleStartChat}
+    />
           <div className="relative w-full max-w-5xl rounded-b-lg ">
             <div className="mx-auto">
               <ProfileTabs

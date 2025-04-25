@@ -52,7 +52,6 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
         setFaceImage(`data:image/jpeg;base64,${result.face_img_base64}`);
       }
 
-      // Update verification status
       if (result.information_extraction) {
         const info = result.information_extraction;
         

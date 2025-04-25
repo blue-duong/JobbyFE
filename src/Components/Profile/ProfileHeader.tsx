@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 interface ProfileHeaderProps {
   profile: ProfileUser;
   employeeData: EmployeeProfile;
-  employerData:EmployerProfile;
+  employerData: EmployerProfile;
   userType: "Employee" | "Employer" | null;
   isEditing: boolean;
   handleInputChange: (
@@ -15,6 +15,7 @@ interface ProfileHeaderProps {
   setIsEditing: (isEditing: boolean) => void;
   loggedInUserId: string;
   id?: string;
+  onStartChat: (targetUserId: number) => Promise<void>; // Add this line
 }
 
 const ProfileHeader: React.FC<ProfileHeaderProps> = ({
@@ -26,7 +27,8 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   loggedInUserId,
   id,
   employerData,
-  employeeData
+  employeeData,
+  onStartChat // Add this line
 }) => {
   return (
     <div className="pt-20 w-full max-w-5xl bg-gray-100">
@@ -139,12 +141,12 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                   {isEditing ? "Lưu thay đổi" : "Chỉnh sửa hồ sơ"}
                 </button>
               ) : (
-                <Link
-                  to={`/chat/${id}`}
+                <button
+                  onClick={() => onStartChat(Number(id))}
                   className="bg-green-500 text-white px-4 py-2 rounded m-4 text-sm sm:text-base md:text-md lg:text-md"
                 >
                   Nhắn tin
-                </Link>
+                </button>
               )}
             </div>
           </div>

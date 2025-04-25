@@ -93,7 +93,7 @@ export interface EmployerProfile {
   Cover?: string; // Cover image
   CiFront?: string; // Company Identification Front
   CiBehind?: string; // Company Identification Behind
-  UserId: number; 
+  UserID: number; 
   birthDate: string;
 }
 export interface ProfileUser {

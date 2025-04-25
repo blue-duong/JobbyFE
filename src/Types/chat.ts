@@ -8,21 +8,24 @@ export interface Room {
 }
 
 export interface Message {
-  MessageId?: number;
-  Content?: string;
-  Type?: string;
-  File?: string;
-  FromUserId?: number;
-  ToRoomId?: number;
-  Timestamp?: Date;
-  content?: string;
-  timestamp?: string;
+  MessageId: number;
+  RoomId: number;
+  FromUserId: number;
+  Content: string;
+  CreatedDate: Date;
+  Type: string;
 }
 
-export interface MessageReceived {
-  content: string;
-  fromName: number;
-  id: number;
-  room: number;
-  timestamp: Date;
+export interface Room {
+  RoomId: number;
+  Name: string;
+  CreatedDate: Date;
+  Messages: Message[];
+  Users: ChatUser[];
+}
+
+export interface ChatUser {
+  UserId: number;
+  FullName: string;
+  Avatar?: string;
 }

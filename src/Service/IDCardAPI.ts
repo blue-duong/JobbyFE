@@ -47,7 +47,7 @@ export const API_VERIFY_ID_CARD = async (frontImage: File, backImage: File): Pro
 
     const response = await axios({
       method: 'post',
-      url: '/api/process-id-card',
+      url: 'http://130.131.56.10:8000/process-id-card',
       data: formData,
       headers: {
         'Content-Type': 'multipart/form-data'

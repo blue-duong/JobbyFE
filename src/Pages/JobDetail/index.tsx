@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_GET_JOB_DETAIL } from "../../Service/JobAPI";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { applyForJob } from "../../utils/jobUtils";
 import Carousel from "../../Components/Carousel/carousel";
 import { API_GET_EMPLOYER_INFO } from "../../Service/UserAPI";
@@ -8,6 +8,7 @@ import { EmployerProfile } from "../../Types/user";
 import { SalaryUnit} from "../../Types/constant";
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
+import { Link } from 'react-router-dom';
 interface JobDetail_Response {
   EmployerId: number;
   JobId: number;
@@ -49,6 +50,7 @@ const JobDetail = () => {
           const employerInfo: EmployerProfile = await API_GET_EMPLOYER_INFO(
             jobDetail.EmployerId
           );
+          console.log("Employer Info:", employerInfo); // Add this line to debug
           setEmployer(employerInfo);
         } catch (err: any) {
           setErrorState(err.message);
@@ -185,13 +187,23 @@ const JobDetail = () => {
                 {employer?.CompanyLocation || "Không có thông tin"}
               </p>
 
-              <div className="mt-6">
+              <div className="mt-6 flex flex-col gap-3">
                 <button
-                  className="bg-greenlogo w-full text-bluelogo font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-bluelogo hover:text-white hover:scale-105  transition duration-300 ease-in-out"
+                  className="bg-greenlogo w-full text-bluelogo font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-bluelogo hover:text-white hover:scale-105 transition duration-300 ease-in-out"
                   onClick={() => handleApply(job.JobId)}
                 >
                   Ứng tuyển ngay
                 </button>
+                {employer && (employer.UserID) ? (
+    <Link
+      to={`/profile/${employer.UserID}`}
+      className="bg-white w-full text-bluelogo border-2 border-bluelogo font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-bluelogo hover:text-white hover:scale-105 transition duration-300 ease-in-out text-center"
+    >
+      Xem thông tin nhà tuyển dụng
+    </Link>
+  ) : (
+    <div className="text-gray-500 text-center">Loading employer information...</div>
+  )}
               </div>
             </div>
           </div>
