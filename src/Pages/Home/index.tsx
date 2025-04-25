@@ -69,9 +69,10 @@ const Home: React.FC = () => {
         pageNumber: 0,
         pageSize: 6,
       })) as unknown as JobList_Response[];
-
+      
       if (fetchJobs) {
-        setFeaturedJobs(fetchJobs);
+        const sortedJobs = fetchJobs.sort((a, b) => b.JobId - a.JobId);
+        setFeaturedJobs(sortedJobs);
       }
 
       const fetchJobCategories =

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { API_GET_JOB_CATEGORIES, API_GET_JOBS } from "../../Service/JobAPI";
+import { API_GET_JOB_CATEGORIES, API_GET_JOBS, API_GET_MY_APPLIED_JOBS, } from "../../Service/JobAPI";
 import { JobList_Response, JobCategory_Response, } from "../../Types/job";
 import dayjs from "dayjs";
 import { applyForJob } from "../../utils/jobUtils";
@@ -9,6 +9,8 @@ import { useSuccess } from "../../Context/SuccessProvider";
 import defaultImg from "../../assets/carousel/2.png"
 import { SalaryUnit, JobLocation } from "../../Types/constant";
 import { JobAppliedList_Response } from "../../Types/job";
+import { ProfileUser } from "../../Types/user";
+import { API_GET_USER_PROFILE } from "../../Service/UserAPI";
 
 const JobList: React.FC = () => {
   const navigate = useNavigate();
@@ -27,6 +29,7 @@ const JobList: React.FC = () => {
   const [userType, setUserType] = useState<"Employee" | "Employer" | null>(null);
   const [isAppliedSuccess, setIsAppliedSuccess] = useState(false);
   const [isApplying, setIsApplying] = useState(false);
+  const [, setProfile] = useState<ProfileUser | null>(null);
   const loggedInUserId = JSON.parse(
       localStorage.getItem("User") || "{}"
     ).UserId;
@@ -39,8 +42,11 @@ const JobList: React.FC = () => {
         pageSize: 8,
         pageNumber: 0,
       })) as unknown as JobList_Response[];
+      
       if (searchJobs) {
-        setJobs(searchJobs);
+        const sortedJobs = searchJobs.sort((a, b) => b.JobId - a.JobId);
+        // setJobs(searchJobs);
+        setJobs(sortedJobs);
         setCurrentPage(currentPage);
       }
       const fetchJobCategories =
@@ -83,6 +89,39 @@ const JobList: React.FC = () => {
     }
     setLoading(false);
   };
+  useEffect(() => {
+      const fetchAppliedJobs = async () => {
+        try {
+          const fetchJobs = (await API_GET_MY_APPLIED_JOBS({
+            success: "Pending",
+          })) as JobAppliedList_Response[];
+          if (fetchJobs) {
+            setAppliedJobs(fetchJobs);
+          }
+        } catch (error) {
+          console.error("Error fetching jobs:", error);
+        }
+      };
+      fetchAppliedJobs();
+    }, [isAppliedSuccess]);
+    useEffect(() => {
+        const fetchProfile = async () => {
+          try {
+            const userProfileData: ProfileUser = await API_GET_USER_PROFILE(
+              loggedInUserId ? Number(loggedInUserId) : undefined
+            );
+            setProfile(userProfileData);
+            if (userProfileData?.UserType === "Employee") {
+              setUserType("Employee");
+            } else {
+              setUserType("Employer");
+            }
+          } catch (error) {
+            setUserType(null)
+          }
+        };
+        fetchProfile();
+      }, [loggedInUserId, userType]);
   const handleViewDetails = (jobId: number) => {
     navigate(`/job/${jobId}`);
   };
