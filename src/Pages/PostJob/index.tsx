@@ -351,6 +351,11 @@ const PostJob: React.FC = () => {
                 required
               />
             </div>
+            <div className="mb-4 text-xs text-gray-500">
+              Nếu ở trên, bạn chọn Mức lương "Theo giờ", "Theo ngày" thì Ngày bắt đầu, Ngày kết thúc là dành cho thời gian làm việc của ứng viên.
+              <br />
+              Nếu ở trên, bạn chọn Mức lương "Theo tháng", "Theo năm", "Theo dự án" thì Ngày bắt đầu, Ngày kết thúc là thời gian bạn nhận hồ sơ.
+              </div>
             <div className="mb-4">
               <label
                 htmlFor="location"
