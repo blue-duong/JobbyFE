@@ -71,7 +71,9 @@ const Home: React.FC = () => {
       })) as unknown as JobList_Response[];
 
       if (fetchJobs) {
-        setFeaturedJobs(fetchJobs);
+        const sortedJobs = fetchJobs.sort((a, b) => b.JobId - a.JobId).slice(0,8);
+        setFeaturedJobs(sortedJobs);
+        // setFeaturedJobs(fetchJobs);
       }
 
       const fetchJobCategories =
@@ -88,7 +90,6 @@ const Home: React.FC = () => {
       }
 
     };
-
     fetchData();
   }, []);
   useEffect(() => {
