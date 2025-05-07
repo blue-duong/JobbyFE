@@ -1,6 +1,5 @@
 import { AxiosError } from "axios";
 import axios from "axios";
-import { errorData } from "../Types/constant";
 
 export interface IDCardResponse {
   status: string;

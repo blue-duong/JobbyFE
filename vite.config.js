@@ -8,12 +8,12 @@ export default defineConfig({
     },
     assetsInclude: ["**/*.jpg", "**/*.png"],
     server: {
-      proxy: {
-        '/api': {
-          target: 'http://20.205.137.46:8000',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
+        proxy: {
+            '/api': {
+                target: 'http://20.205.137.46:8000',
+                changeOrigin: true,
+                rewrite: function (path) { return path.replace(/^\/api/, ''); },
+            },
         },
-      },
     }
 });

@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
-import { API_GET_JOB_DETAIL } from "../../Service/JobAPI";
-import { useParams } from "react-router-dom";
+import { API_GET_JOB_DETAIL, API_GET_MY_APPLIED_JOBS } from "../../Service/JobAPI";
+import { useNavigate, useParams } from "react-router-dom";
 import { applyForJob } from "../../utils/jobUtils";
 import Carousel from "../../Components/Carousel/carousel";
-import { API_GET_EMPLOYER_INFO } from "../../Service/UserAPI";
-import { EmployerProfile } from "../../Types/user";
-import { SalaryUnit} from "../../Types/constant";
+import { API_GET_EMPLOYER_INFO, API_GET_USER_PROFILE } from "../../Service/UserAPI";
+import { EmployerProfile, ProfileUser } from "../../Types/user";
+import { SalaryUnit } from "../../Types/constant";
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
+import { JobAppliedList_Response } from "../../Types/job";
 interface JobDetail_Response {
   EmployerId: number;
   JobId: number;
@@ -37,6 +38,15 @@ const JobDetail = () => {
   const [, setUser] = useState<any>(null);
   const { setSuccess } = useSuccess();
   const { setError } = useError();
+  const [, setProfile] = useState<ProfileUser | null>(null);
+  const [userType, setUserType] = useState<string | null>(null);
+  const [appliedJobs, setAppliedJobs] = useState<JobAppliedList_Response[]>([]);
+  const [isAppliedSuccess, setIsAppliedSuccess] = useState<boolean>(false);
+  const [isApplying, setIsApplying] = useState(false);
+  const nav = useNavigate();
+  const loggedInUserId = JSON.parse(
+    localStorage.getItem("User") || "{}"
+  ).UserId;
   useEffect(() => {
     const fetchJobDetail = async () => {
       if (jobId) {
@@ -77,15 +87,70 @@ const JobDetail = () => {
     fetchJobDetail();
     fetchUser();
   }, [jobId]);
+  useEffect(() => {
+    const fetchAppliedJobs = async () => {
+      try {
+        const fetchJobs = (await API_GET_MY_APPLIED_JOBS({
+          success: "Pending",
+        })) as JobAppliedList_Response[];
+        if (fetchJobs) {
+          setAppliedJobs(fetchJobs);
+        }
+      } catch (error) {
+        console.error("Error fetching jobs:", error);
+      }
+    };
+    fetchAppliedJobs();
+  }, [isAppliedSuccess]);
 
-  const handleApply = async (jobId: number) => {
-    const success = await applyForJob(jobId);
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const userProfileData: ProfileUser = await API_GET_USER_PROFILE(
+          loggedInUserId ? Number(loggedInUserId) : undefined
+        );
+        setProfile(userProfileData);
+        if (userProfileData?.UserType === "Employee") {
+          setUserType("Employee");
+        } else {
+          setUserType("Employer");
+        }
+      } catch (error) {
+        setUserType(null)
+      }
+    };
+    fetchProfile();
+  }, [loggedInUserId, userType]);
+
+  const handleApply = async (JobId: number) => {
+
+    if (isApplying) return;
+    if (isApplied(JobId)) {
+      return
+    }
+    setIsApplying(true);
+    setTimeout(() => {
+      setIsApplying(false); // ✅ Mở lại button sau 3 giây
+    }, 3000);
+    if (!loggedInUserId) {
+      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển")
+      nav("/login");
+      return;
+    }
+
+    const success = await applyForJob(JobId);
+
     if (success) {
       setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
+      setIsAppliedSuccess(!isAppliedSuccess);
     } else {
-     setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
+      setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
+
   };
+  const isApplied = (jobId: number) => {
+    return appliedJobs.some((job) => job.JobId === jobId);
+  }
 
   if (loading) {
     return (
@@ -186,12 +251,25 @@ const JobDetail = () => {
               </p>
 
               <div className="mt-6">
-                <button
-                  className="bg-greenlogo w-full text-bluelogo font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-bluelogo hover:text-white hover:scale-105  transition duration-300 ease-in-out"
-                  onClick={() => handleApply(job.JobId)}
-                >
-                  Ứng tuyển ngay
-                </button>
+              {userType === "Employer" ? <></> :
+                  <>
+                    {!!isApplied(job.JobId) ?
+                      <button
+                        className="bg-greenlogo w-full text-sm font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg"
+                      >
+                        Đã ứng tuyển
+                      </button>
+                      :
+                      <button
+                        className="bg-greenlogo text-sm w-full font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 ease-in-out"
+                        onClick={() => handleApply(job.JobId)}
+                        disabled={isApplying}
+                      >
+                        Ứng tuyển ngay
+                      </button>}
+
+                  </>
+                }
               </div>
             </div>
           </div>
