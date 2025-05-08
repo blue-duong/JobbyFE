@@ -1,7 +1,5 @@
 import React from "react";
 import { ProfileUser, EmployeeProfile,EmployerProfile} from "../../Types/user";
-import { Link } from "react-router-dom";
-
 interface ProfileHeaderProps {
   profile: ProfileUser;
   employeeData: EmployeeProfile;

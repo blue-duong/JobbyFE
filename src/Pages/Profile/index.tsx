@@ -21,7 +21,7 @@ import ProfileAppliedJobs from "../../Components/Profile/ProfileAppliedJobs";
 import ProfileHiredJobs from "../../Components/Profile/ProfileHiredJobs";
 import ProfileReviews from "../../Components/Profile/ProfileReviews";
 import ManageJobs from "../ManageJob";
-import { API_GET_CHAT_ROOM, API_CREATE_CHAT_ROOM, ChatRoomResponse } from "../../Service/ChatAPI";
+import { API_CREATE_CHAT_ROOM} from "../../Service/ChatAPI";
 
 const Profile: React.FC = () => {
   const { setError } = useError();

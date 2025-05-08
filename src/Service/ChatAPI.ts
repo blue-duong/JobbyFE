@@ -26,9 +26,7 @@ interface ChatRoomDetail {
   messages: ChatMessage[];
 }
 
-interface StartChatRequest {
-  toUserId: number;
-}
+
 
 export interface ChatRoomResponse {
   roomId: number;

@@ -8,18 +8,12 @@ export default defineConfig({
     },
     assetsInclude: ["**/*.jpg", "**/*.png"],
     server: {
-      proxy: {
-        '/api': {
-          target: 'http://130.131.56.10:8000',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
+        proxy: {
+            '/api': {
+                target: 'http://130.131.56.10:8000',
+                changeOrigin: true,
+                rewrite: function (path) { return path.replace(/^\/api/, ''); },
+            },
         },
-        '/voice-api': {
-          target: 'http://130.131.56.10:5000',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/voice-api/, ''),
-        }
-      },
     }
 });
-

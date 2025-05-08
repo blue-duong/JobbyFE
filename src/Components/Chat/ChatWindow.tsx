@@ -5,7 +5,7 @@ import { API_GET_CHAT_ROOM } from "../../Service/ChatAPI";
 import dayjs from "dayjs";
 import { API_BASE_URL } from "../../Types/constant";
 const ChatWindow: React.FC<{ roomId: number, userName: string }> = ({ roomId, userName }) => {
-  const [room, setRoom] = useState<Room>();
+  const [, setRoom] = useState<Room>();
   const [messages, setMessages] = useState<Message[]>([]);
   const [message, setMessage] = useState<string>("");
   const [connection, setConnection] = useState<any>(null);

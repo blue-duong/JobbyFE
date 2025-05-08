@@ -8,7 +8,6 @@ import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
 import defaultImg from "../../assets/carousel/2.png"
 import { SalaryUnit, JobLocation } from "../../Types/constant";
-import { JobAppliedList_Response } from "../../Types/job";
 import { ProfileUser } from "../../Types/user";
 import { API_GET_USER_PROFILE } from "../../Service/UserAPI";
 
