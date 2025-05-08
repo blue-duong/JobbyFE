@@ -26,8 +26,10 @@ console.log("messages",messages);
         const response = (await API_GET_CHAT_ROOM(roomId)) as unknown as Room;
         if (response) {
           setRoom(response);
-          setMessages(response.messages);
-          console.log("Room data:", response);
+          const sortedMessages = [...response.messages].sort(
+            (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+          );
+          setMessages(sortedMessages);
         }
       } catch (error) {
         console.error("Error fetching messages:", error);
@@ -40,14 +42,13 @@ console.log("messages",messages);
           .withUrl(`${API_BASE_URL}/chatHub`, {
             accessTokenFactory: () => localStorage.getItem("Token") || "",
           })
-          .withAutomaticReconnect([0, 2000, 5000, 10000]) // Customize reconnection attempts
+          .withAutomaticReconnect([0, 2000, 5000, 10000])
           .build();
     
         newConnection.onclose((error) => {
           console.error("SignalR connection closed: ", error);
         });
     
-        // Optionally listen for reconnecting and reconnected events
         newConnection.onreconnecting((error) => {
           console.warn("SignalR reconnecting: ", error);
         });
@@ -56,16 +57,25 @@ console.log("messages",messages);
           console.log("SignalR reconnected");
         });
     
-        await newConnection.start();
-        console.log("Connected to SignalR Hub");
-    
-        // Join the room after connection is established
-        await newConnection.invoke("JoinRoom", roomId, userName)
-    
-        newConnection.on("ReceiveMessage", (message) => {
-          setMessages((prev) => [...prev, message]);
+        // Remove the ReceiveMessage handler from setupSignalR and replace with this
+        newConnection.on("ReceiveMessage", async () => {
+          // When receiving a new message, fetch fresh data from database
+          try {
+            const response = (await API_GET_CHAT_ROOM(roomId)) as unknown as Room;
+            if (response) {
+              const sortedMessages = [...response.messages].sort(
+                (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+              );
+              setMessages(sortedMessages);
+            }
+          } catch (error) {
+            console.error("Error fetching messages:", error);
+          }
         });
     
+        await newConnection.start();
+        await newConnection.invoke("JoinRoom", roomId, userName);
+        
         setConnection(newConnection);
       } catch (err) {
         console.error("SignalR Connection failed: ", err);
@@ -80,8 +90,8 @@ console.log("messages",messages);
         connection.stop();
       }
     };
-  }, [roomId]);
-
+  }, [roomId, userName]);
+console.log(message)
   const handleSendMessage = async () => {
     if (!message.trim() || connection?.state !== HubConnectionState.Connected) {
       console.log("Connection state:", connection?.state);
@@ -107,18 +117,18 @@ console.log("messages",messages);
       {messages.map((msg, index) => (
         <div
           key={index}
-          className={`mb-4 ${msg.fromUserName === user.UserName ? "text-right" : "text-left"}`} // Adjusted for fromUserName
+          className={`mb-4 ${msg.fromUserName === user.Username ? "text-right" : "text-left"}`}
         >
           <div
             className={`inline-block p-3 rounded-lg ${
-              msg.fromUserName === user.UserName
+              msg.fromUserName === user.Username
                 ? "bg-blue-500 text-white"
                 : "bg-gray-200 text-black"
             }`}
           >
             <p className="break-words">{msg.content}</p>
             <span className="text-xs opacity-75">
-              {dayjs(msg.timestamp).format("HH:mm")}  {/* Adjusted to use timestamp as string */}
+              {dayjs(msg.timestamp).format("HH:mm")}
             </span>
           </div>
         </div>
