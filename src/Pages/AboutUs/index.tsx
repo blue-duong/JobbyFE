@@ -1,6 +1,6 @@
 import React from "react";
-const AboutUs1 = new URL("../../assets/aboutUs/about-us1.JPG", import.meta.url)
-  .href;
+// const AboutUs1 = new URL("../../assets/aboutUs/about-us1.JPG", import.meta.url)
+//   .href;
 const AboutUs2 = new URL("../../assets/aboutUs/about-us2.JPG", import.meta.url)
   .href;
 const AboutUs3 = new URL("../../assets/aboutUs/about-us3.JPG", import.meta.url)

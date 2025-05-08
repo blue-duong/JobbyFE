@@ -247,3 +247,34 @@ export const API_GET_JOB_APPLY_DETAIL_BY_JOB = <T>(
       throw error;
     });
 };
+
+export const API_ALL_JOB_APPLIES = <T>(): Promise<number> => {
+  return AxiosApi.get<T>(`api/JobApply/all-job-applies`)
+    .then((response) => {
+      if (response.data) {
+        return response.data as unknown as number;
+      } else {
+        const error = response.error as AxiosError;
+        const x = error.response?.data as errorData;
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
+      }
+    })
+    .catch((error) => {
+      throw error;
+    });
+};
+export const API_ALL_JOB_HIRED = <T>(): Promise<number> => {
+  return AxiosApi.get<T>(`hire-daily`)
+    .then((response) => {
+      if (response.data) {
+        return response.data as unknown as number;
+      } else {
+        const error = response.error as AxiosError;
+        const x = error.response?.data as errorData;
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
+      }
+    })
+    .catch((error) => {
+      throw error;
+    });
+};

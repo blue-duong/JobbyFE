@@ -76,8 +76,8 @@ export const API_UPDATE_EMPLOYER = async <T>(formData: FormDataOrOther<T>): Prom
   }
 };
 
-export const API_GET_MEMBERS = <T>(): Promise<T> => {
-  return AxiosApi.get<T>(`/api/User/members`)
+export const API_GET_USERS = <T>(): Promise<T> => {
+  return AxiosApi.get<T>(`/api/User`)
     .then((response) => {
       if (response.data) {
         return response.data;

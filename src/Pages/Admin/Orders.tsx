@@ -1,22 +1,10 @@
 import { useState } from 'react';
 import { FiEdit2,  FiSearch } from 'react-icons/fi';
-
-interface Order {
-    orderId: number;
-    description: string;
-    price: number;
-    orderDate: string;
-    dateFrom: string;
-    dateTo: string;
-    jobServiceId: number;
-    userId: number;
-    orderStatus: 'pending' | 'confirmed' | 'cancelled' | 'completed';
-    paymentMethod: 'credit_card' | 'bank_transfer' | 'paypal' | 'other';
-    paymentDate: string | null;
-    paymentRef: string;
-    paymentStatus: 'pending' | 'paid' | 'failed' | 'refunded';
-}
-
+import { Order } from '../../Types/order';
+import { useOutletContext } from 'react-router-dom';
+type AdminContextType = {
+  orders: Order[];
+};
 const AdminOrders = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
@@ -24,32 +12,16 @@ const AdminOrders = () => {
     const [selectedOrders, setSelectedOrders] = useState<number[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+      const context = useOutletContext<AdminContextType>();
+    
+    const orders = (context?.orders ?? []).sort((a, b) => (a.OrderId < b.OrderId ? 1 : -1));;
 
-    // Mock data - replace with actual API calls
-    const [orders] = useState<Order[]>([
-        {
-            orderId: 1,
-            description: 'Premium Job Posting',
-            price: 299.99,
-            orderDate: '2024-03-20T10:30:00',
-            dateFrom: '2024-03-20',
-            dateTo: '2024-04-20',
-            jobServiceId: 1,
-            userId: 123,
-            orderStatus: 'confirmed',
-            paymentMethod: 'credit_card',
-            paymentDate: '2024-03-20T10:31:00',
-            paymentRef: 'PAY-123456',
-            paymentStatus: 'paid'
-        },
-        // Add more mock orders as needed
-    ]);
-
+ 
     // Filter orders based on search term
     const filteredOrders = orders.filter(order => 
-        order.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        order.paymentRef.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        order.orderId.toString().includes(searchTerm)
+        order.Description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        order.PaymentRef?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        order.OrderStatus.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     // Get current orders for pagination
@@ -76,7 +48,7 @@ const AdminOrders = () => {
         if (selectedOrders.length === currentOrders.length) {
             setSelectedOrders([]);
         } else {
-            setSelectedOrders(currentOrders.map(order => order.orderId));
+            setSelectedOrders(currentOrders.map(order => order.OrderId));
         }
     };
 
@@ -92,8 +64,8 @@ const AdminOrders = () => {
         }).format(price);
     };
 
-    const formatDateTime = (dateString: string) => {
-        return new Date(dateString).toLocaleString();
+    const formatDateTime = (DateString: string) => {
+        return new Date(DateString).toLocaleString();
     };
 
     const getStatusBadgeClass = (status: string) => {
@@ -169,34 +141,34 @@ const AdminOrders = () => {
                             </thead>
                             <tbody className="bg-white divide-y divide-gray-200">
                                 {currentOrders.map((order) => (
-                                    <tr key={order.orderId} className={selectedOrders.includes(order.orderId) ? 'bg-blue-50' : ''}>
+                                    <tr key={order.OrderId} className={selectedOrders.includes(order.OrderId) ? 'bg-blue-50' : ''}>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <input
                                                 type="checkbox"
-                                                checked={selectedOrders.includes(order.orderId)}
-                                                onChange={() => handleSelectOrder(order.orderId)}
+                                                checked={selectedOrders.includes(order.OrderId)}
+                                                onChange={() => handleSelectOrder(order.OrderId)}
                                                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                                             />
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{order.orderId}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{order.description}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{formatPrice(order.price)}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{formatDateTime(order.orderDate)}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{order.OrderId}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{order.Description}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{formatPrice(order.Price)}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap"> {order.OrderDate ? formatDateTime(order.OrderDate.toString()) : "N/A"}</td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            {order.dateFrom} - {order.dateTo}
+                                        {order.DateFrom?.toLocaleDateString("vi-VN")} - {order.DateTo?.toLocaleDateString("vi-VN")}
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{order.jobServiceId}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{order.userId}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{order.JobServiceId}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{order.UserId}</td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className={getStatusBadgeClass(order.orderStatus)}>
-                                                {order.orderStatus}
+                                            <span className={getStatusBadgeClass(order.OrderStatus)}>
+                                                {order.OrderStatus}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{order.paymentMethod}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{order.paymentRef}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{order.PaymentMethod}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{order.PaymentRef}</td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className={getStatusBadgeClass(order.paymentStatus)}>
-                                                {order.paymentStatus}
+                                            <span className={getStatusBadgeClass(order.PaymentStatus)}>
+                                                {order.PaymentStatus}
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -269,14 +241,14 @@ const OrderModal = ({ order, onClose, onSubmit }: OrderModalProps) => {
     return (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
             <div className="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-                <h2 className="text-xl font-semibold mb-4">Edit Order #{order?.orderId}</h2>
+                <h2 className="text-xl font-semibold mb-4">Edit Order #{order?.OrderId}</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Order Status</label>
                             <select
-                                name="orderStatus"
-                                defaultValue={order?.orderStatus}
+                                name="OrderStatus"
+                                defaultValue={order?.OrderStatus}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             >
@@ -290,8 +262,8 @@ const OrderModal = ({ order, onClose, onSubmit }: OrderModalProps) => {
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Payment Status</label>
                             <select
-                                name="paymentStatus"
-                                defaultValue={order?.paymentStatus}
+                                name="PaymentStatus"
+                                defaultValue={order?.PaymentStatus}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             >

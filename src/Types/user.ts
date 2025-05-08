@@ -21,7 +21,7 @@ export interface EmployeeProfile {
   SocialMedia: string;
   Status: string;
   DayOfBirth?: string;
-  Gender?: string;
+  Gender?: "Male" | "Female" | "Other";
   IsIDCardVerified?: boolean;
   EmployeeCertifications?: string;
   Reviews?: any[];
@@ -106,4 +106,14 @@ export interface ProfileUser {
   Username?: string,
   UserGender?: string,
   birthDate?:string
+}
+export interface User {
+  UserId: number;
+  Username: string;
+  PasswordHash: string;
+  Email: string;
+  Phone: string;
+  Gender: "Male" | "Female" | "Other";
+  IsBanned: boolean;
+  UserType: "Admin" | "Employee" | "Employer"; // thêm các loại user khác nếu có
 }

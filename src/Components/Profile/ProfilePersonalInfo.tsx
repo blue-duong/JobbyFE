@@ -63,24 +63,30 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
         };
 
         if (userType === "Employee") {
-          // Update existing fields
+          // Update existing fields with correct format
           const fullName = `${info.Surname} ${info.Name}`.trim();
           const nameParts = fullName.split(' ');
           const lastName = nameParts[0];
           const firstName = nameParts.slice(1).join(' ');
+          // Update the date display format
+          <p className="text-gray-600">
+            {employeeData.DayOfBirth ? new Date(employeeData.DayOfBirth).toLocaleDateString('vi-VN') : ''}
+          </p>
+          
+          // Update the date input handling in handleVerifyIDCard
           const [day, month, year] = info.DateOfBirth.split('/');
           const centuryPrefix = info.YearRange.split('-')[0].slice(0, 2);
           const fullYear = `${centuryPrefix}${year}`;
           const formattedDate = `${fullYear}-${month}-${day}`;
+          
           updateField('FirstName', firstName);
           updateField('LastName', lastName);
           updateField('DayOfBirth', formattedDate);
-  updateField('Gender', info.Gender === 'Nam' ? '0' : '1');
-  updateField('Address', info.PlaceOfBirth);
-  updateField('IDCardNumber', info.FullPersonalIdentificationNumber);
-  updateField('IsIDCardVerified', 'true');
+          updateField('Gender', info.Gender === 'Nam' ? 'Male' : 'Female');
+          updateField('Address', info.PlaceOfBirth);
+          updateField('IDCardNumber', info.FullPersonalIdentificationNumber);
+          updateField('IsIDCardVerified', 'true');
           
-          // Notify parent component
           onVerificationSuccess?.(true);
         }
       }
@@ -97,7 +103,8 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
     <div className="w-full max-w-5xl min-h-screen bg-gray-50 p-6">
       {userType === "Employee" && (
         <div className="space-y-6">
-          <div className="bg-white p-4 rounded-lg shadow-md">
+          {!employeeData.IsIDCardVerified && (
+            <div className="bg-white p-4 rounded-lg shadow-md">
             <h3 className="text-xl font-semibold text-gray-800">Xác thực CCCD</h3>
             <div className="space-y-4">
               <div>
@@ -147,6 +154,8 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
               )}
             </div>
           </div>
+          )}
+          
           <div className="bg-white p-4 rounded-lg shadow-md">
             <h3 className="text-xl font-semibold text-gray-800">Thông tin cá nhân</h3>
             <div className="space-y-4">
@@ -161,12 +170,14 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
                   <input
                     type="date"
                     name="DayOfBirth"
-                    value={employeeData.DayOfBirth}
+                    value={employeeData.DayOfBirth?.split('T')[0]}
                     onChange={handleInputChange}
                     className="w-full border p-2 rounded"
                   />
                 ) : (
-                  <p className="text-gray-600">{employeeData.DayOfBirth}</p>
+                  <p className="text-gray-600">
+                    {employeeData.DayOfBirth ? new Date(employeeData.DayOfBirth).toLocaleDateString('vi-VN') : ''}
+                  </p>
                 )}
               </div>
               <div>
@@ -179,9 +190,9 @@ const ProfilePersonalInfo: React.FC<ProfilePersonalInfoProps> = ({
                     className="w-full border p-2 rounded"
                   >
                     <option value="">Chọn giới tính</option>
-                    <option value="Nam">Nam</option>
-                    <option value="Nữ">Nữ</option>
-                    <option value="Khác">Khác</option>
+                    <option value="0">Nam</option>
+                    <option value="1">Nữ</option>
+                    <option value="2">Khác</option>
                   </select>
                 ) : (
                   <p className="text-gray-600">{employeeData.Gender}</p>

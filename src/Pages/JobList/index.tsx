@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { API_GET_JOB_CATEGORIES, API_GET_JOBS } from "../../Service/JobAPI";
-import { JobList_Response, JobCategory_Response, } from "../../Types/job";
+import { API_GET_JOB_CATEGORIES, API_GET_JOBS, API_GET_MY_APPLIED_JOBS } from "../../Service/JobAPI";
+import { JobList_Response, JobCategory_Response, JobAppliedList_Response, } from "../../Types/job";
 import dayjs from "dayjs";
 import { applyForJob } from "../../utils/jobUtils";
 import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
 import defaultImg from "../../assets/carousel/2.png"
-import { SalaryUnit,JobLocation } from "../../Types/constant";
-
+import { SalaryUnit, JobLocation } from "../../Types/constant";
+import { API_GET_USER_PROFILE } from "../../Service/UserAPI";
+import { ProfileUser } from "../../Types/user";
 const JobList: React.FC = () => {
   const navigate = useNavigate();
   const [jobs, setJobs] = useState<JobList_Response[]>([]);
@@ -16,12 +17,37 @@ const JobList: React.FC = () => {
   const [title, setTitle] = useState("");
   const [locationSearch, setLocationSearch] = useState("");
   const [category, setCategory] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const { setError } = useError();
   const { setSuccess } = useSuccess();
   const [jobCategories, setJobCategories] = useState<JobCategory_Response[]>(
     []
   );
+  const [, setProfile] = useState<ProfileUser | null>(null);
+  const [visibleCount, setVisibleCount] = useState(8);
+  const [isAppliedSuccess, setIsAppliedSuccess] = useState(false);
+  const [isApplying, setIsApplying] = useState(false);
+  const [appliedJobs, setAppliedJobs] = useState<JobAppliedList_Response[]>([]);
+  const loggedInUserId = JSON.parse(
+    localStorage.getItem("User") || "{}"
+  ).UserId;
+  const [userType, setUserType] = useState<"Employee" | "Employer" | null>(null);
+
+  useEffect(() => {
+    const fetchAppliedJobs = async () => {
+      try {
+        const fetchJobs = (await API_GET_MY_APPLIED_JOBS({
+          success: "Pending",
+        })) as JobAppliedList_Response[];
+        if (fetchJobs) {
+          setAppliedJobs(fetchJobs);
+        }
+      } catch (error) {
+        console.error("Error fetching jobs:", error);
+      }
+    };
+    fetchAppliedJobs();
+  }, [isAppliedSuccess]);
   useEffect(() => {
     const fetchData = async () => {
       const searchJobs = (await API_GET_JOBS({
@@ -33,6 +59,8 @@ const JobList: React.FC = () => {
       })) as unknown as JobList_Response[];
       if (searchJobs) {
         setJobs(searchJobs);
+        const sortedJobs = searchJobs.filter(job => job.IsClosed === false).sort((a, b) => b.JobId - a.JobId);
+        setJobs(sortedJobs);
         setCurrentPage(currentPage);
       }
       const fetchJobCategories =
@@ -49,43 +77,87 @@ const JobList: React.FC = () => {
       }
     };
     fetchData();
-  }, [title, locationSearch, category]);
+  }, []);
+  useEffect(() => {
+      const fetchProfile = async () => {
+        try {
+          const userProfileData: ProfileUser = await API_GET_USER_PROFILE(
+            loggedInUserId ? Number(loggedInUserId) : undefined
+          );
+          setProfile(userProfileData);
+          if (userProfileData?.UserType === "Employee") {
+            setUserType("Employee");
+          } else {
+            setUserType("Employer");
+          }
+        } catch (error) {
+          setUserType(null)
+        }
+      };
+      fetchProfile();
+    }, [loggedInUserId, userType]);
   const getJobLocationName = (locationKey?: string): string => {
     return locationKey && JobLocation[locationKey as keyof typeof JobLocation]
       ? JobLocation[locationKey as keyof typeof JobLocation]
       : "Địa điểm không xác định";
   };
-  const LoadMore = async () => {
-    if (loading) return;
-    setLoading(true);
-    const nextPage = currentPage + 1;
-    const searchJobs = (await API_GET_JOBS({
-      title,
-      location: locationSearch,
-      category,
-      pageSize: 6,
-      pageNumber: nextPage,
-    })) as unknown as JobList_Response[];
-    if (searchJobs) {
-      setJobs((prevJobs) => {
-        const jobIds = new Set(prevJobs.map((job) => job.JobId)); // Lấy danh sách ID cũ
-        const uniqueJobs = searchJobs.filter((job) => !jobIds.has(job.JobId)); // Lọc job mới không trùng
-        return [...prevJobs, ...uniqueJobs]; // Cập nhật state với danh sách không trùng
-      });
+  const getCategoryName = (JobCategoryId?: number) => {
+    if (!JobCategoryId) {
+      console.warn("Không xác định được danh mục công việc!");
+      return null; // Ảnh mặc định
     }
-    setLoading(false);
+
+    const category = jobCategories.find(
+      (cat) => cat.JobCategoryId === Number(JobCategoryId)
+    );
+
+    // console.log("Category found:", category);
+    return category?.JobCategoryName || null; // Nếu không tìm thấy thì trả về ảnh mặc định
   };
+  // Lọc danh sách job theo từ khóa
+  const filteredJobs = useMemo(() => {
+    return jobs.filter(job =>
+      (!title || job.Title?.toLowerCase().includes(title.toLowerCase())) &&
+      (!locationSearch || getJobLocationName(job.Location).toLowerCase().includes(locationSearch.toLowerCase())) &&
+      (!category || getCategoryName(Number(job.JobCategoryId))?.toLowerCase().includes(category.toLowerCase()))
+    );
+  }, [jobs, title, locationSearch, category]);
+
+
+  const visibleJobs = filteredJobs.slice(0, visibleCount);
+
+
   const handleViewDetails = (jobId: number) => {
     navigate(`/job/${jobId}`);
   };
+  const isApplied = (jobId: number) => {
+    return appliedJobs.some((job) => job.JobId === jobId);
+  }
+  const handleApply = async (JobId: number) => {
 
-  const handleApply = async (jobId: number) => {
-    const success = await applyForJob(jobId);
+    if (isApplying) return;
+    if (isApplied(JobId)) {
+      return
+    }
+    setIsApplying(true);
+    setTimeout(() => {
+      setIsApplying(false); // ✅ Mở lại button sau 3 giây
+    }, 3000);
+    if (!loggedInUserId) {
+      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển")
+      navigate("/login");
+      return;
+    }
+
+    const success = await applyForJob(JobId);
+
     if (success) {
       setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
+      setIsAppliedSuccess(!isAppliedSuccess);
     } else {
       setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
+
   };
   const getCategoryImage = (JobCategoryId?: number) => {
     if (!JobCategoryId) {
@@ -96,10 +168,11 @@ const JobList: React.FC = () => {
     const category = jobCategories.find(
       (cat) => cat.JobCategoryId === JobCategoryId
     );
-
     // console.log("Category found:", category);
     return category?.Image || defaultImg; // Nếu không tìm thấy thì trả về ảnh mặc định
   };
+
+
   return (
     <div className="pt-20 min-h-screen bg-white p-6">
       <div className="max-w-6xl mx-auto">
@@ -116,7 +189,9 @@ const JobList: React.FC = () => {
               type="text"
               placeholder="Nhập Tiêu đề Công việc"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+              }}
               className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 w-full sm:w-auto"
             />
             <input
@@ -151,7 +226,7 @@ const JobList: React.FC = () => {
         </div> */}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {jobs.map((job) => (
+          {visibleJobs.map((job) => (
             <div
               key={job.JobId}
               className="border max-w-80 rounded-lg shadow-md flex flex-col transition-all duration-300 ease-in-out hover:shadow-lg group overflow-hidden"
@@ -214,29 +289,43 @@ const JobList: React.FC = () => {
                 >
                   Xem chi tiết
                 </button>
-                <button
-                  className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-2 py-2 rounded-lg hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 ease-in-out"
-                  onClick={() => handleApply(job.JobId)}
-                >
-                  Ứng tuyển ngay
-                </button>
+                {userType === "Employer" ? <></> :
+                  <>
+                    {!!isApplied(job.JobId) ?
+                      <button
+                        className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg"
+                      >
+                        Đã ứng tuyển
+                      </button>
+                      :
+                      <button
+                        className="bg-greenlogo text-sm font-semibold md:text-md text-bluelogo px-4 py-2 rounded-lg hover:bg-bluelogo hover:text-greenlogo hover:scale-105 transition duration-300 ease-in-out"
+                        onClick={() => handleApply(job.JobId)}
+                        disabled={isApplying}
+                      >
+                        Ứng tuyển ngay
+                      </button>}
+
+                  </>
+                }
               </div>
             </div>
           ))}
         </div>
 
         {/* Load more button */}
-        {
-          <div className="flex justify-center mt-6">
-            <button
-              onClick={LoadMore}
+
+        <div className="flex justify-center mt-6">
+          {visibleCount < filteredJobs.length && (
+            <button onClick={() => setVisibleCount(visibleCount + 8)}
               className="text-darkgreen hover:text-bluelogo hover:scale-105 transition duration-300 underline"
-              disabled={loading}
-            >
+              disabled={loading}>
               {loading ? "Đang Tải..." : "Xem Thêm"}
             </button>
-          </div>
-        }
+          )}
+        </div>
+
+
       </div>
     </div>
   );

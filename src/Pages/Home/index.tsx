@@ -71,8 +71,14 @@ const Home: React.FC = () => {
       })) as unknown as JobList_Response[];
 
       if (fetchJobs) {
-        setFeaturedJobs(fetchJobs);
+        const sortedJobs = fetchJobs
+          .filter(job => job.IsClosed === false)             // lọc job đã đóng
+          .sort((a, b) => b.JobId - a.JobId)                // sắp xếp giảm dần theo JobId
+          .slice(0, 8);                                     // lấy 8 job đầu tiên
+      
+        setFeaturedJobs(sortedJobs);
       }
+      
 
       const fetchJobCategories =
         (await API_GET_JOB_CATEGORIES()) as unknown as JobCategory_Response[];
@@ -88,7 +94,6 @@ const Home: React.FC = () => {
       }
 
     };
-
     fetchData();
   }, []);
   useEffect(() => {
