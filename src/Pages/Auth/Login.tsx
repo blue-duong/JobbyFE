@@ -27,8 +27,8 @@ const Login: React.FC = () => {
       const formData = new FormData(e.currentTarget);
       const response = (await API_LOGIN(formData)) as unknown as Login_Response;
       if (response) {
-         setSuccess(String(response.Message) );
-        localStorage.setItem("Token",String(response.Token));
+        setSuccess(String(response.Message));
+        localStorage.setItem("Token", String(response.Token));
         localStorage.setItem("User", JSON.stringify(response.User));
         setState((prevState) => ({
           ...prevState,
@@ -37,9 +37,13 @@ const Login: React.FC = () => {
           error: null,
         }));
         setTimeout(() => {
-          window.location.href = "/";
+          if (response.User?.UserType === 'Admin') {
+            window.location.href = "/admin/dashboard";
+          } else {
+            window.location.href = "/";
+          }
         }, 3000);
-      } 
+      }
     } catch (error) {
       if (error instanceof Error) {
         setError(error.message);

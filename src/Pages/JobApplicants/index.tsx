@@ -49,7 +49,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
       nav(`/profile/${employeeData.UserID}`);
       window.scrollTo(0, 0);
     } catch (error) {
-      console.error("Error fetching employee details:", error);
+      console.error("Xảy ra lỗi khi lấy thông tin ứng viên", error);
       alert("Không thể lấy thông tin ứng viên. Vui lòng thử lại.");
     }
   };
@@ -66,7 +66,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
         const response = await API_GET_JOB_APPLY_DETAIL_BY_JOB(jobId);
         setApplicants(response as JobApplyDetail[]);
       } catch (error) {
-        console.error("Error fetching applicants:", error);
+        console.error("Có lỗi xảy ra khi lấy thông tin ứng viên!", error);
         setError("Không thể lấy danh sách ứng viên. Vui lòng thử lại.");
       } finally {
         setLoading(false);
@@ -88,7 +88,7 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
       // Kích hoạt useEffect để cập nhật danh sách ứng viên
       setUpdateList((prev) => !prev);
     } catch (error) {
-      console.error("Error hiring employee:", error);
+      console.error("Thuê ứng viên thất bại", error);
       setError("Không thể thuê ứng viên. Vui lòng thử lại.");
     }
   };
@@ -122,13 +122,13 @@ const JobApplicants: React.FC<JobApplicantsProps> = ({ jobId }) => {
               </p>
               <div className="flex justify-between mt-4">
                 <button
-                  className="py-2 px-4 rounded transition duration-300 bg-green-500 hover:bg-green-600 text-white"
+                  className="py-2 px-4 rounded transition duration-300 bg-greenlogo hover:darkgreen text-bluelogo"
                   onClick={() => handleHire(applicant.JobApplyId)}
                 >
                   Nhận
                 </button>
                 <button
-                  className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-300"
+                  className="bg-greenlogo text-bluelogo py-2 px-4 rounded hover:bg-darkgreen transition duration-300"
                   onClick={() => handleOpenProfile(applicant.EmployeeId)}
                 >
                   Xem Hồ Sơ

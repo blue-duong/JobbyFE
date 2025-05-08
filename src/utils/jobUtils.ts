@@ -6,7 +6,7 @@ export const applyForJob = async (jobId: number): Promise<boolean> => {
     const response = await API_POST_APPLY_JOB({ JobId: jobId });
     return !!response; 
   } catch (error) {
-    console.error("Error applying for job:", error);
+    console.error("Lỗi khi ứng tuyển", error);
     return false;
   }
 };

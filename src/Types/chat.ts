@@ -8,21 +8,22 @@ export interface Room {
 }
 
 export interface Message {
-  MessageId?: number;
-  Content?: string;
-  Type?: string;
-  File?: string;
-  FromUserId?: number;
-  ToRoomId?: number;
-  Timestamp?: Date;
-  content?: string;
-  timestamp?: string;
+  id: number;            // Adjust the ID field to match the response (id instead of MessageId)
+  content: string;
+  timestamp: string;     // Use timestamp as a string instead of Date (since it's in string format in your response)
+  fromUserName: string
 }
 
-export interface MessageReceived {
-  content: string;
-  fromName: number;
-  id: number;
-  room: number;
-  timestamp: Date;
+export interface Room {
+  RoomId: number;
+  Name: string;
+  CreatedDate: Date;
+  Messages: Message[];
+  Users: ChatUser[];
+}
+
+export interface ChatUser {
+  UserId: number;
+  FullName: string;
+  Avatar?: string;
 }

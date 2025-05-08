@@ -1,23 +1,24 @@
-import React, { useState, useEffect, ChangeEvent } from "react";
-import { API_GET_CHAT_ROOM } from "../../Service/UserAPI";
-import { Message, Room } from "../../Types/chat";
+import React, { useEffect, useState, useRef } from "react";
 import { HubConnectionBuilder, HubConnectionState } from "@microsoft/signalr";
-
-interface User {
-  Id: number;
-  Name: string;
-  Avatar: string;
-}
-
-const ChatWindow: React.FC<{ roomId: number }> = ({ roomId }) => {
-  const [Room, setRoom] = useState<Room>();
+import { Room, Message } from "../../Types/chat";
+import { API_GET_CHAT_ROOM } from "../../Service/ChatAPI";
+import dayjs from "dayjs";
+import { API_BASE_URL } from "../../Types/constant";
+const ChatWindow: React.FC<{ roomId: number, userName: string }> = ({ roomId, userName }) => {
+  const [room, setRoom] = useState<Room>();
   const [messages, setMessages] = useState<Message[]>([]);
   const [message, setMessage] = useState<string>("");
-
-  const user = JSON.parse(
-    localStorage.getItem("User") || "{}"
-  ) as unknown as User;
   const [connection, setConnection] = useState<any>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const user = JSON.parse(localStorage.getItem("User") || "{}");
+console.log("messages",messages);
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
 
   useEffect(() => {
     const fetchMessages = async () => {
@@ -25,121 +26,131 @@ const ChatWindow: React.FC<{ roomId: number }> = ({ roomId }) => {
         const response = (await API_GET_CHAT_ROOM(roomId)) as unknown as Room;
         if (response) {
           setRoom(response);
-          console.log("Messages:", response.messages);
           setMessages(response.messages);
+          console.log("Room data:", response);
         }
       } catch (error) {
         console.error("Error fetching messages:", error);
       }
     };
 
-    // Initialize SignalR connection
-    const newConnection = new HubConnectionBuilder()
-      .withUrl("https://localhost:7265/chatHub", {
-        accessTokenFactory: () => {
-          return localStorage.getItem("Token") || "";
-        },
-      })
-      .build();
-
-    // Start connection and handle JoinRoom
-    newConnection
-      .start()
-      .then(() => {
-        console.log("Connected to SignalR Hub");
-        newConnection
-          .invoke("JoinRoom", roomId, user.Name)
-          .then(() => {
-            console.log("Successfully joined the room");
+    const setupSignalR = async () => {
+      try {
+        const newConnection = new HubConnectionBuilder()
+          .withUrl(`${API_BASE_URL}/chatHub`, {
+            accessTokenFactory: () => localStorage.getItem("Token") || "",
           })
-          .catch((err) => {
-            console.error("Error invoking 'JoinRoom':", err);
-          });
-
-        // Listen for incoming messages
-        newConnection.on("ReceiveMessage", (message: Message) => {
-          console.log("Received message: ", message);
-          console.log("Received message: ", message.content);
-
-          setMessages((prevMessages) => [...prevMessages, message]);
+          .withAutomaticReconnect([0, 2000, 5000, 10000]) // Customize reconnection attempts
+          .build();
+    
+        newConnection.onclose((error) => {
+          console.error("SignalR connection closed: ", error);
         });
-
-        // Listen for new user notifications
-        newConnection.on("ReceiveNewUserNotification", (userName: string) => {
-          console.log(`${userName} has joined the room!`);
+    
+        // Optionally listen for reconnecting and reconnected events
+        newConnection.onreconnecting((error) => {
+          console.warn("SignalR reconnecting: ", error);
         });
-      })
-      .catch((err: any) => {
-        console.error("Connection failed: ", err);
-      });
-
-    setConnection(newConnection);
-    fetchMessages();
-
-    // Cleanup on component unmount
-    return () => {
-      if (newConnection) {
-        newConnection.stop();
+    
+        newConnection.onreconnected(() => {
+          console.log("SignalR reconnected");
+        });
+    
+        await newConnection.start();
+        console.log("Connected to SignalR Hub");
+    
+        // Join the room after connection is established
+        await newConnection.invoke("JoinRoom", roomId, userName)
+    
+        newConnection.on("ReceiveMessage", (message) => {
+          setMessages((prev) => [...prev, message]);
+        });
+    
+        setConnection(newConnection);
+      } catch (err) {
+        console.error("SignalR Connection failed: ", err);
       }
     };
-  }, [roomId, user.Name]);
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setMessage(e.target.value);
-  };
+    fetchMessages();
+    setupSignalR();
 
-  const handleSendMessage = () => {
-    if (
-      message.trim() &&
-      connection &&
-      connection.state === HubConnectionState.Connected
-    ) {
-      connection
-        .invoke("SendMessageToRoom", roomId, message)
-        .then(() => {
-          setMessage("");
-        })
-        .catch((err: any) => console.error("Message sending failed: ", err));
+    return () => {
+      if (connection?.state === HubConnectionState.Connected) {
+        connection.stop();
+      }
+    };
+  }, [roomId]);
+
+  const handleSendMessage = async () => {
+    if (!message.trim() || connection?.state !== HubConnectionState.Connected) {
+      console.log("Connection state:", connection?.state);
+      return;
+    }
+
+    try {
+      console.log("Sending message:", message, "to room:", roomId);
+      await connection.invoke("SendMessageToRoom", roomId, message.trim());
+      setMessage("");
+    } catch (error) {
+      console.error("Failed to send message:", error);
     }
   };
 
   return (
-    <div className="flex flex-col w-1/2 p-4 bg-gray-900 overflow-y-auto">
-      <div className="flex justify-between items-center border-b border-gray-700 pb-2 mb-4">
-        <h2 className="font-bold">{Room?.Name}</h2>
-        <div className="space-x-3 text-purple-500">
-          <span>📞</span>
-          <span>🎥</span>
-          <span>⋮</span>
-        </div>
-      </div>
-      <div className="flex flex-col space-y-2">
-        {messages.map((msg, index) => (
+    <div className="flex flex-col w-full h-full bg-white rounded-lg shadow-lg">
+    <div className="flex items-center p-4 border-b">
+      <h2 className="text-xl font-semibold text-black">{userName || "Chat Room"}</h2>
+    </div>
+
+    <div className="flex-1 p-4 overflow-y-auto">
+      {messages.map((msg, index) => (
+        <div
+          key={index}
+          className={`mb-4 ${msg.fromUserName === user.UserName ? "text-right" : "text-left"}`} // Adjusted for fromUserName
+        >
           <div
-            key={index}
-            className={`p-2 rounded-lg max-w-xs ${
-              msg.FromUserId === user.Id
-                ? "bg-blue-600 self-end"
-                : "bg-gray-700 self-start"
+            className={`inline-block p-3 rounded-lg ${
+              msg.fromUserName === user.UserName
+                ? "bg-blue-500 text-white"
+                : "bg-gray-200 text-black"
             }`}
           >
-            {msg.Content || msg.content}
+            <p className="break-words">{msg.content}</p>
+            <span className="text-xs opacity-75">
+              {dayjs(msg.timestamp).format("HH:mm")}  {/* Adjusted to use timestamp as string */}
+            </span>
           </div>
-        ))}
-      </div>
-      <div className="mt-auto flex items-center p-2 border-t border-gray-700">
+        </div>
+      ))}
+      <div ref={messagesEndRef} />
+    </div>
+
+    <div className="p-4 border-t">
+      <div className="flex gap-2">
         <input
           type="text"
-          placeholder="Aa"
           value={message}
-          onChange={handleInputChange}
-          className="w-full p-2 rounded bg-gray-800 text-gray-300 mr-2"
+          onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              handleSendMessage();
+            }
+          }}
+          placeholder="Nhập tin nhắn..."
+          className="flex-1 p-2 border rounded-lg focus:outline-none focus:border-blue-500 text-black"
         />
-        <button onClick={handleSendMessage} className="text-blue-500">
-          👍
+        <button
+          onClick={handleSendMessage}
+          disabled={!message.trim() || connection?.state !== HubConnectionState.Connected}
+          className="px-4 py-2 bg-blue-500 rounded-lg hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        >
+          Gửi
         </button>
       </div>
     </div>
+  </div>
   );
 };
 

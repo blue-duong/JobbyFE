@@ -29,10 +29,10 @@ const ProfileTabs: React.FC<ProfileTabsProps> = ({
             className={`lg:flex-1 md:flex-1 py-2 text-center text-md font-semibold
               ${
                 activeTab === tab.id
-                  ? "border-b-4 rounded-tl-xl rounded-tr-xl bg-green-500 border-green-500 text-white max-w-64"
-                  : "text-white border-gray-400 bg-gray-300 rounded-tl-xl rounded-tr-xl border max-w-64"
+                  ? "border-b-4 rounded-tl-xl rounded-tr-xl bg-darkgreen border-darkgreen text-bluelogo max-w-64"
+                  : "text-darkgreen border-gray-400 bg-greenlogo rounded-tl-xl rounded-tr-xl border max-w-64"
               }
-              sm:flex-1 sm:text-sm sm:min-w-24 
+              flex-1 text-sm min-w-24 
               md:flex-1 md:text-sm md:min-w-32
               lg:flex-1 lg:text-md lg:min-w-48
               xl:flex-1 xl:text-lg xl:min-w-64`}

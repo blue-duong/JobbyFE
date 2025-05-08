@@ -7,7 +7,7 @@ interface ChatListItem {
   lastMessage: string;
 }
 
-const ChatList: React.FC<{ onSelectChat: (roomId: number) => void }> = ({
+const ChatList: React.FC<{ onSelectChat: (roomId: number, userName: string) => void }> = ({
   onSelectChat,
 }) => {
   const [chats, setChats] = useState<ChatListItem[]>([]);
@@ -26,7 +26,7 @@ const ChatList: React.FC<{ onSelectChat: (roomId: number) => void }> = ({
   }, []);
   console.log(chats);
   return (
-    <div className="w-1/4 p-4 bg-gray-800 overflow-y-auto">
+    <div className="w-full p-4 bg-gray-800 overflow-y-auto">
       <h2 className="text-lg font-bold mb-4">Đoạn chat</h2>
       <input
         type="text"
@@ -37,7 +37,7 @@ const ChatList: React.FC<{ onSelectChat: (roomId: number) => void }> = ({
         {chats.map((item) => (
           <div
             key={item.id}
-            onClick={() => onSelectChat(item.id)}
+            onClick={() => onSelectChat(item.id ,item.name)}
             className="flex items-center p-2 bg-gray-700 rounded hover:bg-gray-600 cursor-pointer"
           >
             <div className="w-10 h-10 bg-blue-500 rounded-full"></div>

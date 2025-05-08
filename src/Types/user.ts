@@ -1,8 +1,10 @@
 export interface EmployeeProfile {
   UserId: number;
+  EmployeeId: number;
   FirstName: string;
   LastName: string;
   Phone: string;
+  Email: string;
   Address?: string;
   City?: string;
   Region?: string;
@@ -18,13 +20,18 @@ export interface EmployeeProfile {
   Interest: string;
   SocialMedia: string;
   Status: string;
-  Avt?: string;
-  Cv?: string;
+  DayOfBirth?: string;
+  Gender?: "Male" | "Female" | "Other";
+  IsIDCardVerified?: boolean;
+  EmployeeCertifications?: string;
+  Reviews?: any[];
   Cover?: string;
   CIFront?: string;
   CIBehind?: string;
+  User?: ProfileUser;
+  Avt?: string;
+  Cv?: string;
 }
-
 export interface HiredEmployee {
   HireId: number;
   HireDate: string;  
@@ -86,17 +93,27 @@ export interface EmployerProfile {
   Cover?: string; // Cover image
   CiFront?: string; // Company Identification Front
   CiBehind?: string; // Company Identification Behind
-  UserId: number; 
+  UserID: number; 
   birthDate: string;
 }
 export interface ProfileUser {
   employer?: EmployerProfile,
   employee?: EmployeeProfile,
-  Email?: String,
-  Phone?: String,
-  UserType?: String,
+  Email?: string,
+  Phone?: string,
+  UserType?: string,
   UserId?: number,
-  Username?: String,
-  UserGender?: String,
-  birthDate?:String
+  Username?: string,
+  UserGender?: string,
+  birthDate?:string
+}
+export interface User {
+  UserId: number;
+  Username: string;
+  PasswordHash: string;
+  Email: string;
+  Phone: string;
+  Gender: "Male" | "Female" | "Other";
+  IsBanned: boolean;
+  UserType: "Admin" | "Employee" | "Employer"; // thêm các loại user khác nếu có
 }

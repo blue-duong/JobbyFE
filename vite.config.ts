@@ -7,5 +7,14 @@ export default defineConfig({
     outDir: "build",
     chunkSizeWarningLimit: 1000,
   },
-  assetsInclude: ["**/*.jpg", "**/*.png"]
+  assetsInclude: ["**/*.jpg", "**/*.png"],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://130.131.56.10:8000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  }
 });

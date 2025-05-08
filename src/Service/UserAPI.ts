@@ -13,7 +13,7 @@ export const API_GET_USER_PROFILE = <T>(userId?: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -30,7 +30,7 @@ export const API_GET_EMPLOYEE_INFO = <T>(id: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -45,7 +45,7 @@ export const API_GET_EMPLOYER_INFO = <T>(id: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -53,18 +53,13 @@ export const API_GET_EMPLOYER_INFO = <T>(id: number): Promise<T> => {
     });
 };
 
-export const API_UPDATE_EMPLOYEE = async <T>(formData: FormDataOrOther<T>): Promise<T | null> => {
+export const API_UPDATE_EMPLOYEE = async <T>(data: T): Promise<T | null> => {
   try {
-    const response = await AxiosApi.put<T>(`/api/Employee/update`, formData);
-    
-    if (response.data) {
-      return response.data;
-    } else {
-      throw new Error("No data received from the update API");
-    }
+    const response = await AxiosApi.put<T>(`/api/Employee/update`, data);
+    return response.data; // Trả về dữ liệu nếu thành công
   } catch (error) {
-    
-    return null; 
+    console.error("Update error:", error); // Log lỗi để debug
+    return null;
   }
 };
 export const API_UPDATE_EMPLOYER = async <T>(formData: FormDataOrOther<T>): Promise<T | null> => {
@@ -81,15 +76,15 @@ export const API_UPDATE_EMPLOYER = async <T>(formData: FormDataOrOther<T>): Prom
   }
 };
 
-export const API_GET_MEMBERS = <T>(): Promise<T> => {
-  return AxiosApi.get<T>(`/api/User/members`)
+export const API_GET_USERS = <T>(): Promise<T> => {
+  return AxiosApi.get<T>(`/api/User`)
     .then((response) => {
       if (response.data) {
         return response.data;
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -105,7 +100,7 @@ export const API_GET_CHATS = <T>(): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -121,7 +116,7 @@ export const API_START_CHAT = <T>(formData: FormDataOrOther<T>): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {
@@ -137,7 +132,7 @@ export const API_GET_CHAT_ROOM = <T>(roomId: number): Promise<T> => {
       } else {
         const error = response.error as AxiosError;
         const x = error.response?.data as errorData;
-        throw new Error(x.error || "Input not correct!");
+        throw new Error(x.error || "Dữ liệu đầu vào không đúng!");
       }
     })
     .catch((error) => {

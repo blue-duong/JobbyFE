@@ -1,16 +1,10 @@
 import { useState } from "react";
 import { FiEdit2, FiTrash2, FiPlus, FiSearch } from "react-icons/fi";
-
-interface User {
-  id: number;
-  username: string;
-  phone: string;
-  birthday: string;
-  gender: "male" | "female" | "other";
-  isBanned: boolean;
-  userType: "admin" | "user" | "moderator";
-}
-
+import { User } from "../../Types/user";
+import { useOutletContext } from "react-router-dom";
+type AdminContextType = {
+  users: User[];
+};
 const AdminUsers = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"add" | "edit">("add");
@@ -19,27 +13,16 @@ const AdminUsers = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
   const [selectedUsers, setSelectedUsers] = useState<number[]>([]);
+  const context = useOutletContext<AdminContextType>();
+  const users = (context?.users ?? []).sort((a, b) => (a.UserId < b.UserId ? 1 : -1));;
 
-  // Mock data - replace with actual API calls
-  const [users] = useState<User[]>([
-    {
-      id: 1,
-      username: "john_doe",
-      phone: "+1234567890",
-      birthday: "1990-01-01",
-      gender: "male",
-      isBanned: false,
-      userType: "user",
-    },
-    // Add more mock users as needed
-  ]);
 
   // Filter users based on search term
   const filteredUsers = users.filter(
     (user) =>
-      user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.phone.includes(searchTerm) ||
-      user.userType.toLowerCase().includes(searchTerm.toLowerCase())
+      user.Username.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.Phone.includes(searchTerm) ||
+      user.UserType.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   // Get current users for pagination
@@ -94,7 +77,7 @@ const AdminUsers = () => {
     if (selectedUsers.length === currentUsers.length) {
       setSelectedUsers([]);
     } else {
-      setSelectedUsers(currentUsers.map((user) => user.id));
+      setSelectedUsers(currentUsers.map((user) => user.UserId));
     }
   };
 
@@ -102,10 +85,18 @@ const AdminUsers = () => {
     setCurrentPage(pageNumber);
     setSelectedUsers([]);
   };
+  const maxPageButtons = 10;
+  let startPage = Math.max(1, currentPage - Math.floor(maxPageButtons / 2));
+  let endPage = startPage + maxPageButtons - 1;
+
+  if (endPage > totalPages) {
+    endPage = totalPages;
+    startPage = Math.max(1, endPage - maxPageButtons + 1);
+  }
 
   return (
     <div className="flex-1 overflow-auto">
-      <header className="bg-white shadow-sm sticky top-0">
+      <header className="bg-white shadow-sm sticky top-0 z-10">
         <div className="flex items-center justify-between px-6 py-4">
           <h1 className="text-2xl font-semibold text-gray-800">Users</h1>
           <div className="flex space-x-3">
@@ -164,13 +155,10 @@ const AdminUsers = () => {
                     ID
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Username
+                  Gender
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Phone
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Birthday
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Gender
@@ -178,6 +166,9 @@ const AdminUsers = () => {
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Status
                   </th>
+                  {/* <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    
+                  </th> */}
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Type
                   </th>
@@ -189,45 +180,41 @@ const AdminUsers = () => {
               <tbody className="bg-white divide-y divide-gray-200">
                 {currentUsers.map((user) => (
                   <tr
-                    key={user.id}
+                    key={user.UserId}
                     className={
-                      selectedUsers.includes(user.id) ? "bg-blue-50" : ""
+                      selectedUsers.includes(user.UserId) ? "bg-blue-50" : ""
                     }
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <input
                         type="checkbox"
-                        checked={selectedUsers.includes(user.id)}
-                        onChange={() => handleSelectUser(user.id)}
+                        checked={selectedUsers.includes(user.UserId)}
+                        onChange={() => handleSelectUser(user.UserId)}
                         className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                       />
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">{user.id}</td>
+                    <td className="px-6 py-4 whitespace-nowrap">{user.UserId}</td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      {user.username}
+                      {user.Username}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      {user.phone}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      {user.birthday}
+                      {user.Phone}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap capitalize">
-                      {user.gender}
+                      {user.Gender}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
-                        className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                          user.isBanned
-                            ? "bg-red-100 text-red-800"
-                            : "bg-green-100 text-green-800"
-                        }`}
+                        className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.IsBanned
+                          ? "bg-red-100 text-red-800"
+                          : "bg-green-100 text-green-800"
+                          }`}
                       >
-                        {user.isBanned ? "Banned" : "Active"}
+                        {user.IsBanned ? "Banned" : "Active"}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap capitalize">
-                      {user.userType}
+                      {user.UserType}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
@@ -237,7 +224,7 @@ const AdminUsers = () => {
                         <FiEdit2 className="w-5 h-5" />
                       </button>
                       <button
-                        onClick={() => handleDelete(user.id)}
+                        onClick={() => handleDelete(user.UserId)}
                         className="text-red-600 hover:text-red-900"
                       >
                         <FiTrash2 className="w-5 h-5" />
@@ -248,31 +235,32 @@ const AdminUsers = () => {
               </tbody>
             </table>
           </div>
-
-          {/* Pagination */}
-          <div className="px-6 py-3 flex items-center justify-between border-t border-gray-200">
-            <div className="text-sm text-gray-700">
-              Showing {indexOfFirstItem + 1} to{" "}
-              {Math.min(indexOfLastItem, filteredUsers.length)} of{" "}
-              {filteredUsers.length} results
-            </div>
-            <div className="flex space-x-2">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                (page) => (
-                  <button
-                    key={page}
-                    onClick={() => handlePageChange(page)}
-                    className={`px-3 py-1 rounded ${
-                      currentPage === page
-                        ? "bg-blue-600 text-white"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+          <div className="px-6 py-3 flex items-center justify-center border-t border-gray-200">
+            {startPage > 1 && (
+              <button onClick={() => handlePageChange(1)} className="px-3 py-1">
+                «
+              </button>
+            )}
+            {/* Pagination */}
+            {Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i).map(
+              (page) => (
+                <button
+                  key={page}
+                  onClick={() => handlePageChange(page)}
+                  className={`px-3 py-1 rounded ${currentPage === page
+                    ? "bg-blue-600 text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
-                  >
-                    {page}
-                  </button>
-                )
-              )}
-            </div>
+                >
+                  {page}
+                </button>
+              )
+            )}
+            {endPage < totalPages && (
+              <button onClick={() => handlePageChange(totalPages)} className="px-3 py-1">
+                »
+              </button>
+            )}
           </div>
         </div>
       </main>
@@ -324,7 +312,7 @@ const UserModal = ({ mode, user, onClose, onSubmit }: UserModalProps) => {
               <input
                 type="text"
                 name="username"
-                defaultValue={user?.username}
+                defaultValue={user?.Username}
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                 required
               />
@@ -349,13 +337,13 @@ const UserModal = ({ mode, user, onClose, onSubmit }: UserModalProps) => {
               <input
                 type="tel"
                 name="phone"
-                defaultValue={user?.phone}
+                defaultValue={user?.Phone}
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                 required
               />
             </div>
 
-            <div>
+            {/* <div>
               <label className="block text-sm font-medium text-gray-700">
                 Birthday
               </label>
@@ -366,7 +354,7 @@ const UserModal = ({ mode, user, onClose, onSubmit }: UserModalProps) => {
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                 required
               />
-            </div>
+            </div> */}
 
             <div>
               <label className="block text-sm font-medium text-gray-700">
@@ -374,7 +362,7 @@ const UserModal = ({ mode, user, onClose, onSubmit }: UserModalProps) => {
               </label>
               <select
                 name="gender"
-                defaultValue={user?.gender}
+                defaultValue={user?.Gender}
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                 required
               >
@@ -390,7 +378,7 @@ const UserModal = ({ mode, user, onClose, onSubmit }: UserModalProps) => {
               </label>
               <select
                 name="userType"
-                defaultValue={user?.userType}
+                defaultValue={user?.UserType}
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                 required
               >
@@ -404,7 +392,7 @@ const UserModal = ({ mode, user, onClose, onSubmit }: UserModalProps) => {
               <input
                 type="checkbox"
                 name="isBanned"
-                defaultChecked={user?.isBanned}
+                defaultChecked={user?.IsBanned}
                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <label className="ml-2 block text-sm text-gray-900">Banned</label>

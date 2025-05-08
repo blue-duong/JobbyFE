@@ -87,6 +87,7 @@ const UserHeader: React.FC = () => {
             { path: '/tim-cong-viec', label: 'Tìm công việc' },
             { path: '/dang-tim-viec', label: 'Đăng công việc' },
             { path: '/dich-vu', label: 'Dịch vụ' },
+            { path: '/blogs', label: 'Blogs' },
             { path: '/ve-chung-toi', label: 'Về chúng tôi' }
           ].map(({ path, label }) => (
             <Link
@@ -253,6 +254,17 @@ const UserHeader: React.FC = () => {
               Dịch vụ
             </Link>
         
+            <Link
+              to="/blogs"
+              className={
+                isActive("/blogs")
+                  ? "text-darkgreen font-semibold"
+                  : "hover:text-darkgreen"
+              }
+              onClick={() => setIsMobileNavOpen(false)}
+            >
+              Blogs
+            </Link>
             <Link
               to="/ve-chung-toi"
               className={

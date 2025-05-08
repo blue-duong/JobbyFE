@@ -1,54 +1,27 @@
-import { useState } from 'react';
+import {  useState } from 'react';
 import { FiEdit2, FiTrash2, FiPlus, FiSearch } from 'react-icons/fi';
-
-interface Job {
-    id: number;
-    title: string;
-    description: string;
-    salary: number;
-    amount: number;
-    dateFrom: string;
-    dateTo: string;
-    jobType: 'full-time' | 'part-time' | 'contract' | 'freelance';
-    employer: string;
-    jobCategory: string;
-    location: string;
-    isClosed: boolean;
-}
-
+import { JobList_Response } from '../../Types/job';
+import { useOutletContext } from 'react-router-dom';
+import { User } from '../../Types/user';
+type AdminContextType = {
+    jobs: JobList_Response[];
+    users: User[];
+};
 const AdminJobs = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalMode, setModalMode] = useState<'add' | 'edit'>('add');
-    const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+    const [selectedJob, setSelectedJob] = useState<JobList_Response | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage] = useState(10);
     const [selectedJobs, setSelectedJobs] = useState<number[]>([]);
-
-    // Mock data - replace with actual API calls
-    const [jobs] = useState<Job[]>([
-        {
-            id: 1,
-            title: 'Senior React Developer',
-            description: 'We are looking for an experienced React developer...',
-            salary: 5000,
-            amount: 2,
-            dateFrom: '2024-03-20',
-            dateTo: '2024-04-20',
-            jobType: 'full-time',
-            employer: 'Tech Corp',
-            jobCategory: 'Development',
-            location: 'New York',
-            isClosed: false
-        },
-        // Add more mock jobs as needed
-    ]);
-
+    const context = useOutletContext<AdminContextType>();
+    const jobs = (context?.jobs ?? []).sort((a, b) => (a.JobId < b.JobId ? 1 : -1));
     // Filter jobs based on search term
-    const filteredJobs = jobs.filter(job => 
-        job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        job.employer.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        job.location.toLowerCase().includes(searchTerm.toLowerCase())
+    const filteredJobs = jobs.filter(job =>
+        job.Title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        // job.employer.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        job.Location?.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     // Get current jobs for pagination
@@ -63,14 +36,15 @@ const AdminJobs = () => {
         setIsModalOpen(true);
     };
 
-    const handleEdit = (job: Job) => {
+    const handleEdit = (job: JobList_Response) => {
         setModalMode('edit');
         setSelectedJob(job);
         setIsModalOpen(true);
     };
 
+
     const handleDelete = (jobId: number) => {
-        if (confirm('Are you sure you want to delete this job?')) {
+        if (confirm('Bạn chắc chắn xóa công việc này chứ?')) {
             // Add delete logic here
             console.log('Delete job:', jobId);
         }
@@ -78,10 +52,10 @@ const AdminJobs = () => {
 
     const handleBulkDelete = () => {
         if (selectedJobs.length === 0) {
-            alert('Please select jobs to delete');
+            alert('Vui lòng chọn ít nhất một công việc để xóa.');
             return;
         }
-        if (confirm(`Are you sure you want to delete ${selectedJobs.length} jobs?`)) {
+        if (confirm(`Bạn chắc chắn muốn xóa công việc ${selectedJobs.length}?`)) {
             // Add bulk delete logic here
             console.log('Delete jobs:', selectedJobs);
             setSelectedJobs([]);
@@ -101,7 +75,7 @@ const AdminJobs = () => {
         if (selectedJobs.length === currentJobs.length) {
             setSelectedJobs([]);
         } else {
-            setSelectedJobs(currentJobs.map(job => job.id));
+            setSelectedJobs(currentJobs.map(job => job.JobId));
         }
     };
 
@@ -119,7 +93,7 @@ const AdminJobs = () => {
 
     return (
         <div className="flex-1 overflow-auto">
-            <header className="bg-white shadow-sm sticky top-0">
+            <header className="bg-white shadow-sm sticky top-0 z-10">
                 <div className="flex items-center justify-between px-6 py-4">
                     <h1 className="text-2xl font-semibold text-gray-800">Jobs</h1>
                     <div className="flex space-x-3">
@@ -129,7 +103,7 @@ const AdminJobs = () => {
                                 className="flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
                             >
                                 <FiTrash2 className="w-5 h-5 mr-2" />
-                                Delete Selected ({selectedJobs.length})
+                                Xóa mục đã chọn ({selectedJobs.length})
                             </button>
                         )}
                         <button
@@ -137,7 +111,7 @@ const AdminJobs = () => {
                             className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                         >
                             <FiPlus className="w-5 h-5 mr-2" />
-                            Add Job
+                            Thêm công việc
                         </button>
                     </div>
                 </div>
@@ -173,7 +147,7 @@ const AdminJobs = () => {
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Salary</th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Salary Unit</th>
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date Range</th>
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Employer</th>
@@ -185,29 +159,32 @@ const AdminJobs = () => {
                             </thead>
                             <tbody className="bg-white divide-y divide-gray-200">
                                 {currentJobs.map((job) => (
-                                    <tr key={job.id} className={selectedJobs.includes(job.id) ? 'bg-blue-50' : ''}>
+                                    <tr key={job.JobId} className={selectedJobs.includes(job.JobId) ? 'bg-blue-50' : ''}>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <input
                                                 type="checkbox"
-                                                checked={selectedJobs.includes(job.id)}
-                                                onChange={() => handleSelectJob(job.id)}
+                                                checked={selectedJobs.includes(job.JobId)}
+                                                onChange={() => handleSelectJob(job.JobId)}
                                                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                                             />
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{job.id}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{job.title}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{formatSalary(job.salary)}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{job.amount}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{job.JobId}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{job.Title}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{formatSalary(Number(job.Salary))}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{job.SalaryUnit}</td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            {job.dateFrom} - {job.dateTo}
+                                            {(job.DateFrom ? new Date(job.DateFrom).toISOString().slice(0, 10) : "")}
+                                            {" to "}
+                                            {(job.DateTo ? new Date(job.DateTo).toISOString().slice(0, 10) : "")}
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap capitalize">{job.jobType}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{job.employer}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{job.jobCategory}</td>
-                                        <td className="px-6 py-4 whitespace-nowrap">{job.location}</td>
+
+                                        <td className="px-6 py-4 whitespace-nowrap capitalize">{job.JobType}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{job.EmployerId}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{job.JobCategoryId}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">{job.Location}</td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${job.isClosed ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}`}>
-                                                {job.isClosed ? 'Closed' : 'Active'}
+                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${job.IsClosed ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}`}>
+                                                {job.IsClosed ? 'Closed' : 'Active'}
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -218,7 +195,7 @@ const AdminJobs = () => {
                                                 <FiEdit2 className="w-5 h-5" />
                                             </button>
                                             <button
-                                                onClick={() => handleDelete(job.id)}
+                                                onClick={() => handleDelete(job.JobId)}
                                                 className="text-red-600 hover:text-red-900"
                                             >
                                                 <FiTrash2 className="w-5 h-5" />
@@ -240,11 +217,10 @@ const AdminJobs = () => {
                                 <button
                                     key={page}
                                     onClick={() => handlePageChange(page)}
-                                    className={`px-3 py-1 rounded ${
-                                        currentPage === page
+                                    className={`px-3 py-1 rounded ${currentPage === page
                                             ? 'bg-blue-600 text-white'
                                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                    }`}
+                                        }`}
                                 >
                                     {page}
                                 </button>
@@ -272,7 +248,7 @@ const AdminJobs = () => {
 
 interface JobModalProps {
     mode: 'add' | 'edit';
-    job: Job | null;
+    job: JobList_Response | null;
     onClose: () => void;
     onSubmit: (data: any) => void;
 }
@@ -295,8 +271,8 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                             <label className="block text-sm font-medium text-gray-700">Title</label>
                             <input
                                 type="text"
-                                name="title"
-                                defaultValue={job?.title}
+                                name="Title"
+                                defaultValue={job?.Title}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
@@ -307,18 +283,18 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                             <input
                                 type="number"
                                 name="salary"
-                                defaultValue={job?.salary}
+                                defaultValue={job?.Salary}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700">Amount</label>
+                            <label className="block text-sm font-medium text-gray-700">Salary Unit</label>
                             <input
                                 type="number"
                                 name="amount"
-                                defaultValue={job?.amount}
+                                defaultValue={job?.SalaryUnit}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
@@ -327,8 +303,8 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Job Type</label>
                             <select
-                                name="jobType"
-                                defaultValue={job?.jobType}
+                                name="JobType"
+                                defaultValue={job?.JobType}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             >
@@ -344,7 +320,7 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                             <input
                                 type="date"
                                 name="dateFrom"
-                                defaultValue={job?.dateFrom}
+                                defaultValue={job?.DateFrom}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
@@ -355,7 +331,7 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                             <input
                                 type="date"
                                 name="dateTo"
-                                defaultValue={job?.dateTo}
+                                defaultValue={job?.DateTo}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
@@ -366,7 +342,7 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                             <input
                                 type="text"
                                 name="employer"
-                                defaultValue={job?.employer}
+                                defaultValue={job?.EmployerId}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
@@ -377,7 +353,7 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                             <input
                                 type="text"
                                 name="jobCategory"
-                                defaultValue={job?.jobCategory}
+                                defaultValue={job?.JobCategoryId}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
@@ -388,13 +364,13 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                             <input
                                 type="text"
                                 name="location"
-                                defaultValue={job?.location}
+                                defaultValue={job?.Location}
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                 required
                             />
                         </div>
 
-                        <div className="flex items-center">
+                        {/* <div className="flex items-center">
                             <input
                                 type="checkbox"
                                 name="isClosed"
@@ -402,14 +378,14 @@ const JobModal = ({ mode, job, onClose, onSubmit }: JobModalProps) => {
                                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                             />
                             <label className="ml-2 block text-sm text-gray-900">Closed</label>
-                        </div>
+                        </div> */}
                     </div>
 
                     <div className="mt-4">
                         <label className="block text-sm font-medium text-gray-700">Description</label>
                         <textarea
                             name="description"
-                            defaultValue={job?.description}
+                            defaultValue={job?.Description}
                             rows={4}
                             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                             required

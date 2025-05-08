@@ -7,11 +7,11 @@ const Page404: React.FC = () => {
       <div className="text-center">
         <h1 className="font-extrabold dark:text-red-600">404</h1>
         <h1 className="text-indigo-600 dark:text-indigo-600">
-          Page not found!
-        </h1>
+          Không tìm thấy trang        
+          </h1>
 
         <p className="mt-6 text-base leading-7 text-white-600 dark:text-white-600">
-          Sorry, we couldn’t find the page you’re looking for.
+          Xin lỗi, Chúng tôi không thể tìm thấy trang bạn đang tìm kiếm.
         </p>
         <div className="mt-10 flex items-center justify-center gap-x-6">
           <Link id="goBack-btn" to="/" className="access-link">
@@ -21,7 +21,7 @@ const Page404: React.FC = () => {
           </Link>
           <Link id="contact-btn" to="/contact-us" className="access-link">
             <p>
-              Contact support <span aria-hidden="true">&rarr;</span>
+              Liên hệ hỗ trợ <span aria-hidden="true">&rarr;</span>
             </p>
           </Link>
         </div>

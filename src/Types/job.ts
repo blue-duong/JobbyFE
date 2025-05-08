@@ -17,6 +17,7 @@ export interface JobList_Response {
   CompanyLocation?: string;
   CompanyIndustry?: string;
   SalaryUnit: SalaryUnit;
+  IsClosed: boolean;
 }
 // src/Types/job.ts
 
