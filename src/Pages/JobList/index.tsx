@@ -8,8 +8,10 @@ import { useError } from "../../Context/ErrorProvider";
 import { useSuccess } from "../../Context/SuccessProvider";
 import defaultImg from "../../assets/carousel/2.png"
 import { SalaryUnit, JobLocation } from "../../Types/constant";
-import { API_GET_USER_PROFILE } from "../../Service/UserAPI";
+import { JobAppliedList_Response } from "../../Types/job";
 import { ProfileUser } from "../../Types/user";
+import { API_GET_USER_PROFILE } from "../../Service/UserAPI";
+
 const JobList: React.FC = () => {
   const navigate = useNavigate();
   const [jobs, setJobs] = useState<JobList_Response[]>([]);
@@ -57,9 +59,11 @@ const JobList: React.FC = () => {
         pageSize: 8,
         pageNumber: 0,
       })) as unknown as JobList_Response[];
+      
       if (searchJobs) {
         setJobs(searchJobs);
         const sortedJobs = searchJobs.filter(job => job.IsClosed === false).sort((a, b) => b.JobId - a.JobId);
+
         setJobs(sortedJobs);
         setCurrentPage(currentPage);
       }
@@ -126,7 +130,39 @@ const JobList: React.FC = () => {
 
   const visibleJobs = filteredJobs.slice(0, visibleCount);
 
-
+  useEffect(() => {
+      const fetchAppliedJobs = async () => {
+        try {
+          const fetchJobs = (await API_GET_MY_APPLIED_JOBS({
+            success: "Pending",
+          })) as JobAppliedList_Response[];
+          if (fetchJobs) {
+            setAppliedJobs(fetchJobs);
+          }
+        } catch (error) {
+          console.error("Error fetching jobs:", error);
+        }
+      };
+      fetchAppliedJobs();
+    }, [isAppliedSuccess]);
+    useEffect(() => {
+        const fetchProfile = async () => {
+          try {
+            const userProfileData: ProfileUser = await API_GET_USER_PROFILE(
+              loggedInUserId ? Number(loggedInUserId) : undefined
+            );
+            setProfile(userProfileData);
+            if (userProfileData?.UserType === "Employee") {
+              setUserType("Employee");
+            } else {
+              setUserType("Employer");
+            }
+          } catch (error) {
+            setUserType(null)
+          }
+        };
+        fetchProfile();
+      }, [loggedInUserId, userType]);
   const handleViewDetails = (jobId: number) => {
     navigate(`/job/${jobId}`);
   };
@@ -136,21 +172,19 @@ const JobList: React.FC = () => {
   const handleApply = async (JobId: number) => {
 
     if (isApplying) return;
-    if (isApplied(JobId)) {
-      return
-    }
-    setIsApplying(true);
-    setTimeout(() => {
-      setIsApplying(false); // ✅ Mở lại button sau 3 giây
-    }, 3000);
+    if (isApplied(JobId)) return;
+
+    setIsApplying(true); // bắt đầu loading
+
     if (!loggedInUserId) {
-      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển")
+      setIsApplying(false); // dừng loading nếu chưa login
+      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển");
       navigate("/login");
       return;
     }
 
-    const success = await applyForJob(JobId);
-
+    const success = await applyForJob(JobId); // đợi API chạy xong rồi mới tiếp tục
+    console.log(success)
     if (success) {
       setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
       setIsAppliedSuccess(!isAppliedSuccess);
@@ -158,6 +192,8 @@ const JobList: React.FC = () => {
       setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
 
+
+    setIsApplying(false); // ✅ chỉ tắt loading sau khi xử lý xong API
   };
   const getCategoryImage = (JobCategoryId?: number) => {
     if (!JobCategoryId) {

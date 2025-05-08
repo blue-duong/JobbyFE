@@ -339,7 +339,7 @@ const PostJob: React.FC = () => {
                 className="block text-gray-700 font-medium mb-2"
               >
                 Ngày kết thúc
-                {/* <span className="text-red-500">*</span> */}
+                <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
@@ -348,8 +348,14 @@ const PostJob: React.FC = () => {
                 value={formData.dateTo}
                 onChange={handleChange}
                 className="w-full p-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-darkgreen"
+                required
               />
             </div>
+            <div className="mb-4 text-xs text-gray-500">
+              Nếu ở trên, bạn chọn Mức lương "Theo giờ", "Theo ngày" thì Ngày bắt đầu, Ngày kết thúc là dành cho thời gian làm việc của ứng viên.
+              <br />
+              Nếu ở trên, bạn chọn Mức lương "Theo tháng", "Theo năm", "Theo dự án" thì Ngày bắt đầu, Ngày kết thúc là thời gian bạn nhận hồ sơ.
+              </div>
             <div className="mb-4">
               <label
                 htmlFor="location"

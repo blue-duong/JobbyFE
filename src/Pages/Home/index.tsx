@@ -36,32 +36,32 @@ const Home: React.FC = () => {
   ).UserId;
   const { setError } = useError();
   const { setSuccess } = useSuccess();
+
   const handleApply = async (JobId: number) => {
-    
     if (isApplying) return;
-    if (isApplied(JobId)) {
-      return
-    }
-    setIsApplying(true); 
-    setTimeout(() => {
-      setIsApplying(false); // ✅ Mở lại button sau 3 giây
-    }, 3000);
-    if (!loggedInUserId){
-      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển")
+    if (isApplied(JobId)) return;
+  
+    setIsApplying(true); // bắt đầu loading
+  
+    if (!loggedInUserId) {
+      setIsApplying(false); // dừng loading nếu chưa login
+      setError("Vui lòng đăng nhập với vai trò người tìm việc để ứng tuyển");
       nav("/login");
       return;
     }
-   
-    const success = await applyForJob(JobId);
-
+  
+    const success = await applyForJob(JobId); // đợi API chạy xong rồi mới tiếp tục
+    console.log(success)
     if (success) {
       setSuccess("Chúc mừng bạn đã ứng tuyển thành công!");
       setIsAppliedSuccess(!isAppliedSuccess);
     } else {
       setError("Có lỗi xảy ra trong quá trình ứng tuyển. Vui lòng thử lại.");
     }
-    
+  
+    setIsApplying(false); // ✅ chỉ tắt loading sau khi xử lý xong API
   };
+  
 
   useEffect(() => {
     const fetchData = async () => {
@@ -69,13 +69,13 @@ const Home: React.FC = () => {
         pageNumber: 0,
         pageSize: 6,
       })) as unknown as JobList_Response[];
-
+      
       if (fetchJobs) {
         const sortedJobs = fetchJobs
           .filter(job => job.IsClosed === false)             // lọc job đã đóng
           .sort((a, b) => b.JobId - a.JobId)                // sắp xếp giảm dần theo JobId
           .slice(0, 8);                                     // lấy 8 job đầu tiên
-      
+
         setFeaturedJobs(sortedJobs);
       }
       
@@ -109,9 +109,11 @@ const Home: React.FC = () => {
         console.error("Error fetching jobs:", error);
       }
     };
-    fetchAppliedJobs(); 
-  }, [isAppliedSuccess]); 
-  
+    fetchAppliedJobs();
+  }, [isAppliedSuccess]);
+
+
+
 
   useEffect(() => {
     const fetchProfile = async () => {
