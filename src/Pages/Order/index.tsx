@@ -18,7 +18,7 @@ const OrderHistory: React.FC = () => {
           setOrders(response);
         }
       } catch (err) {
-        setError("Failed to fetch orders. Please try again later.");
+        setError("Có lỗi xảy ra khi tải đơn hàng.");
       } finally {
         setLoading(false);
       }
@@ -37,7 +37,7 @@ const OrderHistory: React.FC = () => {
     setSelectedOrder(null);
   };
 
-  if (loading) return <div className="text-center">Loading...</div>;
+  if (loading) return <div className="text-center">Đang tải...</div>;
   if (error) return <div className="text-center text-red-500">{error}</div>;
 
   return (

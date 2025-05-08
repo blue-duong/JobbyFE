@@ -32,7 +32,7 @@ const ProfileHiredJobs: React.FC<ProfileHiredJobsProps> = ({
             <span
               className={`inline-block px-3 py-1 rounded-full text-xs ${
                 job.JobDetail.JobType === JobType.FullTime
-                  ? "bg-green-500 text-white"
+                  ? "bg-greenlogo text-bluelogo"
                   : "bg-yellow-500 text-white"
               }`}
             >

@@ -21,7 +21,7 @@ import ProfileAppliedJobs from "../../Components/Profile/ProfileAppliedJobs";
 import ProfileHiredJobs from "../../Components/Profile/ProfileHiredJobs";
 import ProfileReviews from "../../Components/Profile/ProfileReviews";
 import ManageJobs from "../ManageJob";
-import { API_GET_CHAT_ROOM, API_CREATE_CHAT_ROOM } from "../../Service/ChatAPI";
+import { API_GET_CHAT_ROOM, API_CREATE_CHAT_ROOM, ChatRoomResponse } from "../../Service/ChatAPI";
 
 const Profile: React.FC = () => {
   const { setError } = useError();
@@ -201,9 +201,10 @@ const Profile: React.FC = () => {
   };
   const handleStartChat = async (targetUserId: number) => {
     try {
-      const response = await API_CREATE_CHAT_ROOM(targetUserId);
-      if (response && response.RoomId) {
-        navigate(`/chat?roomId=${response.RoomId}`);
+      const response = await API_CREATE_CHAT_ROOM({ ToUserId: targetUserId });
+      if (response) {
+        console.log("Chat room created:", response);
+        navigate('/chat', { state: { roomId: response } });
       } else {
         setError("Không thể tạo phòng chat");
       }
@@ -249,7 +250,7 @@ const Profile: React.FC = () => {
                 loggedInUserId={loggedInUserId}
                 profile={profile}
               />
-              <div className="p-4 bg-gray-100 rounded-lg mt-4 shadow-md">
+              <div className="p-4 bg-gray-100 rounded-lg shadow-md">
                 {activeTab === "personal" && (
                   <ProfilePersonalInfo
                     profile={profile}

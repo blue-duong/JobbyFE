@@ -4,6 +4,7 @@ import UserHeader from "./UserHeader";
 import UserFooter from "./UserFooter";
 import MessengerButton from "../../Components/Redirect/messenger";
 import ZaloButton from "../../Components/Redirect/zalo"
+import AudioChatButton from '../../Components/AudioChat/AudioChatButton';
 const UserLayout = () => {
   const location = useLocation();
 
@@ -19,7 +20,7 @@ const UserLayout = () => {
       {!isChatPage && <MessengerButton/>}
       {!isChatPage && <ZaloButton/>}
       {/* Render Footer only if not on the chat page */}
-
+      {!isChatPage && <AudioChatButton/>}
       {!isChatPage && <UserFooter />}
     </div>
   );

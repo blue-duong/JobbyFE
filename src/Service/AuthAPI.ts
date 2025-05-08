@@ -27,7 +27,7 @@ export const API_LOGIN = async <T>(formData: FormDataOrOther<T>): Promise<T> => 
   const errorMessage =
   typeof response.data === "object" && response.data !== null && "Message" in response.data
     ? (response.data as { Message: string }).Message
-    : "Something went wrong!";
+    : "Đã có lỗi xảy ra!";
 
 throw new Error(errorMessage);
 }
@@ -56,7 +56,7 @@ export const API_REGISTER = async <T>(formData: FormDataOrOther<T>): Promise<T> 
     const errorMessage =
     typeof response.data === "object" && response.data !== null && "Message" in response.data
       ? (response.data as { Message: string }).Message
-      : "Something went wrong!";
+      : "Đã có lỗi xảy ra!";
 
   throw new Error(errorMessage);
 };

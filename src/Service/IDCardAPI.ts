@@ -38,16 +38,10 @@ export const API_VERIFY_ID_CARD = async (frontImage: File, backImage: File): Pro
   formData.append('back_image', backImage, backImage.name);
 
   try {
-    console.log('Đang gửi ảnh:', {
-      frontImage: frontImage.name,
-      backImage: backImage.name,
-      frontSize: frontImage.size,
-      backSize: backImage.size
-    });
-
     const response = await axios({
       method: 'post',
-      url: 'http://130.131.56.10:8000/process-id-card',
+      baseURL: '/api',
+      url: 'process-id-card',  
       data: formData,
       headers: {
         'Content-Type': 'multipart/form-data'
@@ -97,4 +91,4 @@ export const API_VERIFY_ID_CARD = async (frontImage: File, backImage: File): Pro
     }
     throw error;
   }
-}; 
+};

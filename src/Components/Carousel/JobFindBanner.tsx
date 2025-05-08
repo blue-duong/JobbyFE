@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const JobFindBanner = () => {
     return (
       <div className="bg-gradient-to-br from-green-100 to-blue-200 container mx-auto py-6 rounded-lg grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-8">
@@ -7,12 +9,12 @@ const JobFindBanner = () => {
           <p className="text-gray-600 mt-2">
            Tìm kiếm công việc để tiếp cận nhiều tin tuyển dụng hơn!
           </p>
-          <a
-            href="/tim-cong-viec"
+          <Link
+            to="/tim-cong-viec"
             className=" w-2/3 mx-auto mt-4 inline-block px-6 py-2 bg-bluelogo text-greenlogo  font-semibold rounded-lg shadow hover:bg-greenlogo hover:text-bluelogo hover:scale-105 transition  transition duration-300 "
           >
             Tìm công việc ngay
-          </a>
+          </Link>
         </div>
   
         {/* Hình ảnh bên phải */}

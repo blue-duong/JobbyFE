@@ -8,12 +8,10 @@ export interface Room {
 }
 
 export interface Message {
-  MessageId: number;
-  RoomId: number;
-  FromUserId: number;
-  Content: string;
-  CreatedDate: Date;
-  Type: string;
+  id: number;            // Adjust the ID field to match the response (id instead of MessageId)
+  content: string;
+  timestamp: string;     // Use timestamp as a string instead of Date (since it's in string format in your response)
+  fromUserName: string
 }
 
 export interface Room {

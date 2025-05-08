@@ -10,10 +10,16 @@ export default defineConfig({
     server: {
       proxy: {
         '/api': {
-          target: 'http://20.205.137.46:8000',
+          target: 'http://130.131.56.10:8000',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },
+        '/voice-api': {
+          target: 'http://130.131.56.10:5000',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/voice-api/, ''),
+        }
       },
     }
 });
+

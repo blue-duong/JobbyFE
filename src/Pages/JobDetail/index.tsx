@@ -93,7 +93,7 @@ const JobDetail = () => {
     return (
       <div className="flex justify-center items-center h-screen">
         <div className="spinner-border text-primary" role="status">
-          <span className="sr-only">Loading...</span>
+          <span className="sr-only">Đang tải...</span>
         </div>
       </div>
     );

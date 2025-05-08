@@ -70,7 +70,7 @@ const AdminJobs = () => {
     };
 
     const handleDelete = (jobId: number) => {
-        if (confirm('Are you sure you want to delete this job?')) {
+        if (confirm('Bạn chắc chắn xóa công việc này chứ?')) {
             // Add delete logic here
             console.log('Delete job:', jobId);
         }
@@ -78,10 +78,10 @@ const AdminJobs = () => {
 
     const handleBulkDelete = () => {
         if (selectedJobs.length === 0) {
-            alert('Please select jobs to delete');
+            alert('Vui lòng chọn ít nhất một công việc để xóa.');
             return;
         }
-        if (confirm(`Are you sure you want to delete ${selectedJobs.length} jobs?`)) {
+        if (confirm(`Bạn chắc chắn muốn xóa công việc ${selectedJobs.length}?`)) {
             // Add bulk delete logic here
             console.log('Delete jobs:', selectedJobs);
             setSelectedJobs([]);
@@ -129,7 +129,7 @@ const AdminJobs = () => {
                                 className="flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
                             >
                                 <FiTrash2 className="w-5 h-5 mr-2" />
-                                Delete Selected ({selectedJobs.length})
+                                Xóa mục đã chọn ({selectedJobs.length})
                             </button>
                         )}
                         <button
@@ -137,7 +137,7 @@ const AdminJobs = () => {
                             className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                         >
                             <FiPlus className="w-5 h-5 mr-2" />
-                            Add Job
+                            Thêm công việc
                         </button>
                     </div>
                 </div>
