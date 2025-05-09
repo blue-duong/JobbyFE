@@ -23,7 +23,7 @@ export const processAudio = async (audioFile: File): Promise<AudioResponse> => {
   try {
     const response = await axios({
       method: 'post',
-      url: 'https://130.131.56.10:5000/process-audio',
+      url: 'https://130.131.56.10/process-audio',
       data: formData,
       headers: {
         'Content-Type': 'multipart/form-data'
