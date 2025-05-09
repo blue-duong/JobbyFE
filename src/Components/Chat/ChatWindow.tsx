@@ -57,9 +57,7 @@ console.log("messages",messages);
           console.log("SignalR reconnected");
         });
     
-        // Remove the ReceiveMessage handler from setupSignalR and replace with this
         newConnection.on("ReceiveMessage", async () => {
-          // When receiving a new message, fetch fresh data from database
           try {
             const response = (await API_GET_CHAT_ROOM(roomId)) as unknown as Room;
             if (response) {
